@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2575,9 +2575,32 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-11-29",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-11-28",
+   "headline": "INEC's nationwide mock accreditation in 17,656 polling units: rated satisfactory despite low turnout and late deployment",
+   "source": "Channels TV",
+   "url": "https://www.channelstv.com/2026/11/28/2027-elections-inec-tests-readiness-as-low-turnout-operational-challenges-mar-mock-exercise/",
+   "impact": "low",
+   "model_change": "No model change. A rehearsal of the voting technology, not a signal about voters. The Court of Appeal has still not ruled on Atiku, so the removal chance stays at 25%."
+  },
   {
    "date": "2026-11-26",
    "headline": "INEC and the National Security Adviser hold an election security conference; INEC warns violence threatens polls in 9 states",
