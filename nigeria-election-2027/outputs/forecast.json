@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2590,9 +2590,32 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-11-30",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-11-29",
+   "headline": "Atiku, Obi and Makinde camps set to sign an opposition unity pact at an Abuja summit on 30 Nov; common candidate still unresolved",
+   "source": "The Sun / allAfrica",
+   "url": "https://thesun.ng/2027-atiku-obi-makinde-set-for-second-meeting-in-unified-move-against-apc/",
+   "impact": "medium",
+   "model_change": "No model change yet. Makinde calls it a strategic pact, not a merger. The model changes only if a candidate actually steps down; the next update checks the summit outcome."
+  },
   {
    "date": "2026-11-28",
    "headline": "INEC's nationwide mock accreditation in 17,656 polling units: rated satisfactory despite low turnout and late deployment",

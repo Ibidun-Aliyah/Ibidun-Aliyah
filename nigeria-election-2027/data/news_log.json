@@ -142,5 +142,13 @@
   "url": "https://www.channelstv.com/2026/11/28/2027-elections-inec-tests-readiness-as-low-turnout-operational-challenges-mar-mock-exercise/",
   "impact": "low",
   "model_change": "No model change. A rehearsal of the voting technology, not a signal about voters. The Court of Appeal has still not ruled on Atiku, so the removal chance stays at 25%."
+ },
+ {
+  "date": "2026-11-29",
+  "headline": "Atiku, Obi and Makinde camps set to sign an opposition unity pact at an Abuja summit on 30 Nov; common candidate still unresolved",
+  "source": "The Sun / allAfrica",
+  "url": "https://thesun.ng/2027-atiku-obi-makinde-set-for-second-meeting-in-unified-move-against-apc/",
+  "impact": "medium",
+  "model_change": "No model change yet. Makinde calls it a strategic pact, not a merger. The model changes only if a candidate actually steps down; the next update checks the summit outcome."
  }
 ]
