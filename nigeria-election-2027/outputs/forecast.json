@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2605,9 +2605,32 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-01",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-11-30",
+   "headline": "Opposition summit (Atiku, Obi, Makinde, Duke, Adebayo) adopts a unity framework and sets up a committee to pick a consensus presidential candidate",
+   "source": "Channels TV / ICIR",
+   "url": "https://channelstv.com/2026/11/30/2027-atiku-obi-makinde-duke-back-unity-as-opposition-coalition-sets-up-committe-to-pick-consensus-candidate",
+   "impact": "medium",
+   "model_change": "No model change yet: no candidate has stepped down. If the committee names one candidate and the others step down, their votes will be moved to that candidate (playbook rule for a major candidate stepping down)."
+  },
   {
    "date": "2026-11-29",
    "headline": "Atiku, Obi and Makinde camps set to sign an opposition unity pact at an Abuja summit on 30 Nov; common candidate still unresolved",
