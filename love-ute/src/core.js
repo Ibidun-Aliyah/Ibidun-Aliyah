@@ -51,7 +51,7 @@ const merge=x=>{const b=blank(),o=Object.assign(b,x||{});for(const k of ['pill',
 let S=blank();
 try{const t=localStorage.getItem(LSK);if(t)S=merge(JSON.parse(t))}catch(e){}
 let docRef=null,saveT,busy=false,again=false;
-function save(){S.updated=Date.now();try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,800)}
+function save(){S.updated=Date.now();try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,800);if(typeof scheduleNotifs==='function')scheduleNotifs()}
 async function flush(){if(!docRef||S.deviceOnly)return;if(busy){again=true;return}busy=true;try{await docRef.set({json:JSON.stringify(S),updated:S.updated})}catch(e){}busy=false;if(again){again=false;flush()}}
 async function dropRemote(){try{if(docRef)await docRef.delete()}catch(e){}}
 const claudeApi={};

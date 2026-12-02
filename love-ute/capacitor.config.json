@@ -1,0 +1,13 @@
+{
+  "appId": "com.loveute.app",
+  "appName": "Love, Ute",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f3ece1"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#9b2335"
+    }
+  }
+}

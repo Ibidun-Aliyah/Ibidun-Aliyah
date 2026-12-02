@@ -12,6 +12,7 @@ function render(){
  if(sub==='wrapped')wDraw();
  if(view==='ute'&&uteTab==='gc'&&!sub){const ch=$('#chat');if(ch&&ch.lastElementChild)ch.lastElementChild.scrollIntoView({block:'end'})}
  heatChip();
+ if(typeof setBars==='function')setBars();
 }
 
 /* ================= setup ================= */

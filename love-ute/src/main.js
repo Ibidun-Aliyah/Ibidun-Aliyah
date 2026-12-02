@@ -61,14 +61,14 @@ const ACT={
  goal:d=>{$('#sheetw').hidden=true;S.goal=d.v;if(d.v==='pregnant'&&!S.lmp){const c=C();S.lmp=c.last?c.last.start:today()}save();toast('Mode updated');sub=null;view='today';render()},
  saveCycle:()=>{const c=Math.round(+$('#cs-c').value),p=Math.round(+$('#cs-p').value),l=Math.round(+$('#cs-l').value);S.name=$('#cs-n').value.trim().slice(0,30);if(c>=15&&c<=60)S.cycle=c;if(p>=1&&p<=12)S.period=p;if(l>=8&&l<=18)S.luteal=l;S.units.temp=$('#cs-t').value;S.units.weight=$('#cs-w').value;save();toast('Saved');sub=null;render()},
  pillOn:()=>{S.pill.on=!S.pill.on;if(S.pill.on&&!S.pill.start)S.pill.start=today();save();render()},
- savePill:()=>{S.pill.type=$('#pl-t').value;S.pill.start=$('#pl-s').value||today();save();toast('Pill tracker saved');sub=null;render()},
+ savePill:()=>{S.pill.type=$('#pl-t').value;S.pill.start=$('#pl-s').value||today();S.pill.time=$('#pl-tm').value||'21:00';save();toast('Pill tracker saved');sub=null;render()},
  rem:d=>{S.rem[d.v]=!S.rem[d.v];save();render()},
  ics:async()=>{const t=ics();if(!t){toast('Log a period first');return}const r=await offer('cycle-predictions.ics',t,'text/calendar');if(r===true)toast('Open the file to add it to your calendar');else if(r!=='cancelled')$('#icsbox').innerHTML=`<p class="sm" style="margin-top:10px">The download was blocked. Copy this into a file named cycle.ics:</p><textarea readonly style="min-height:140px;font-size:12px">${esc(t)}</textarea>`},
  pinToggle:()=>{if(S.pin){pinPad('Enter PIN to turn it off',async p=>{if(p===null)return true;if(await hashPin(p,S.pin.salt)!==S.pin.hash)return 'Wrong PIN';S.pin=null;save();render();toast('PIN removed');return true});return}
   let first=null;pinPad('Choose a PIN',async p=>{if(p===null)return true;first=p;setTimeout(()=>pinPad('Repeat your PIN',async q=>{if(q===null)return true;if(q!==first)return 'PINs did not match. Cancel and try again.';const salt=crypto.getRandomValues(new Uint32Array(2)).join('-');S.pin={salt,hash:await hashPin(q,salt)};save();render();toast('PIN on');return true}),0);return true})},
  devOnly:async()=>{S.deviceOnly=!S.deviceOnly;save();if(S.deviceOnly){await dropRemote();toast('Saved on this device only')}else{flush();toast('Syncing to your account')}render()},
  shareFer:()=>{shareFer=!shareFer;render()},
- copyShare:async()=>{const t=shareText();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into any chat.')}catch(e){const ta=$('#sharetext');ta.focus();ta.select();toast('Select all and copy')}},
+ copyShare:async()=>{const t=shareText();if(typeof NATIVE!=='undefined'&&NATIVE){const r=await nativeShareText(t);if(r)return}try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into any chat.')}catch(e){const ta=$('#sharetext');ta.focus();ta.select();toast('Select all and copy')}},
  export:async d=>{const box=$('#exbox'),j=d.v==='json',r=j?await offer('love-ute-backup-'+today()+'.json',JSON.stringify(S,null,1),'application/json'):await offer('love-ute-log-'+today()+'.csv',csv(),'text/csv');if(r===true)toast('File ready');else if(r!=='cancelled')box.innerHTML=`<p class="sm">Copy this:</p><textarea readonly style="min-height:160px;font-size:12px">${esc(j?JSON.stringify(S):csv())}</textarea>`},
  report:async()=>{const h=reportHTML(),r=await offer('cycle-report-'+today()+'.html',h,'text/html');if(r===true){toast('Report ready. Open it to print or share.');return}if(r==='cancelled')return;openSheet('Doctor report',`<iframe title="Doctor report" srcdoc="${esc(h)}" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>`)},
  wipe1:()=>{$('#wipebox').innerHTML=`<p class="sm" style="margin-top:10px"><b>Are you sure?</b> This can't be undone.</p><div class="row"><button class="btn sm danger" data-act="wipe2">Yes, delete</button><button class="btn sm sec" data-act="sub" data-v="data">Cancel</button></div>`},
@@ -92,5 +92,5 @@ $('#app').addEventListener('change',e=>{
  if(e.target.id==='imp'&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{try{const x=JSON.parse(fr.result);if(!x||typeof x.logs!=='object')throw 0;S=merge(x);S.setup=true;save();sub=null;view='today';render();toast('Backup restored')}catch(err){toast("That file isn't a valid backup")}};fr.readAsText(e.target.files[0])}
 });
 const ro=new ResizeObserver(()=>document.querySelectorAll('[data-fig]').forEach(drawFig));ro.observe($('#view'));
-function boot(){render();lockIfNeeded()}
+function boot(){render();lockIfNeeded();if(typeof nativeInit==='function')nativeInit()}
 boot();
