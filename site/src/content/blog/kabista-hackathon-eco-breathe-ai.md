@@ -3,6 +3,7 @@ title: "EcoBreathe AI: tracking air pollution in real time"
 description: "At the Kabista Hackathon I prototyped EcoBreathe AI, a smart environmental monitor that uses embedded gas sensors and predictive analytics to track local air pollution."
 date: 2026-02-15
 kind: build
+topics: ["embedded", "ai-ml"]
 ---
 
 In February 2026 I took part in the **Kabista Hackathon** and prototyped **EcoBreathe AI**.

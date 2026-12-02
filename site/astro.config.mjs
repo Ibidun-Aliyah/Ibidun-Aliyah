@@ -24,6 +24,6 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://ibidun-aliyah.github.io',
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
   markdown: { rehypePlugins: [prefixImages] },
 });

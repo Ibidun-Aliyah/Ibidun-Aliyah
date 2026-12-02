@@ -9,6 +9,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     // What kind of post it is (see src/lib/kinds.ts).
     kind: z.enum(['work', 'compete', 'build', 'learn', 'teach', 'organise', 'life']).default('life'),
+    // Topic pages this post shows up on (see src/lib/topics.ts).
+    topics: z.array(z.string()).default([]),
     cover: z.string().optional(),
     draft: z.boolean().default(false),
   }),

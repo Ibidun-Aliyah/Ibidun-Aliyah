@@ -26,6 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { background: var(--paper); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--body); }
 img { max-width: 100%; height: auto; display: block; }
@@ -133,6 +134,23 @@ h1 em, h2 em { font-style: normal; color: var(--pink-ink); }
 .project .tech { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .project .tech span { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; }
 .project .when { font-size: 14px; font-weight: 600; color: var(--pink-ink); margin-top: 4px; }
+
+/* topics */
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+.topic-card {
+  display: grid; gap: 10px; align-content: start; text-decoration: none; padding: 26px; min-height: 190px;
+  border: 2.5px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--ink); background: var(--card);
+  transition: transform .18s, box-shadow .18s;
+}
+.topic-card:hover { transform: translate(-3px, -3px) rotate(-.8deg); box-shadow: 10px 10px 0 var(--ink); }
+.topic-card.t0 { background: var(--sun-soft); } .topic-card.t1 { background: var(--pink-soft); }
+.topic-card.t2 { background: color-mix(in srgb, var(--sky) 35%, #fff); } .topic-card.t3 { background: var(--card); }
+.topic-card h2 { font-size: clamp(26px, 3vw, 34px); }
+.topic-card p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.45; }
+.topic-card .count { font-weight: 700; color: var(--pink-ink); font-size: 15px; margin-top: auto; }
+.chip-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-links a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 13px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); transition: background .15s, transform .15s; }
+.chip-links a:hover { background: var(--sun); transform: rotate(-2deg); }
 
 /* post rows (the log) */
 .rows { display: grid; }

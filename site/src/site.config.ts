@@ -11,6 +11,8 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/AliyahIbidun',
   instagram: '',
   github: 'https://github.com/ibidun-aliyah',
+  // Where your posting page saves things. Leave as is unless the repo moves.
+  repo: { owner: 'Ibidun-Aliyah', name: 'Ibidun-Aliyah', branch: 'main', posts: 'site/src/content/blog', images: 'site/public/images' },
   // From Google Search Console → "HTML tag" verification. Paste only the content="..." value.
   googleVerification: '',
 };

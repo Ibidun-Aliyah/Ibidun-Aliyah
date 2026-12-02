@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getPosts } from '../../lib/posts';
 import { KINDS } from '../../lib/kinds';
+import { TOPICS } from '../../lib/topics';
 import { SITE } from '../../site.config';
 import { u, formatDate } from '../../lib/url';
 
@@ -35,6 +36,11 @@ const jsonLd = {
     </header>
     {post.data.cover && <img class="cover" src={u(post.data.cover)} alt="" />}
     <article class="prose"><Content /></article>
+    {post.data.topics.length > 0 && (
+      <div class="chip-links" style="margin-top:28px" aria-label="Topics">
+        {post.data.topics.filter((t) => t in TOPICS).map((t) => <a href={u(`/topics/${t}/`)}>{TOPICS[t as keyof typeof TOPICS].label}</a>)}
+      </div>
+    )}
     <div class="share">
       <a class="btn" href={linkedin} target="_blank" rel="noopener">Share on LinkedIn</a>
       <a class="link" href={u('/log/')}>Back to the log</a>

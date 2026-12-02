@@ -1,0 +1,28 @@
+---
+import Sparkle from '../../components/Sparkle.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { TOPICS, topicKeys } from '../../lib/topics';
+import { u } from '../../lib/url';
+const posts = await getPosts();
+const count = (k: string) => posts.filter((p) => p.data.topics.includes(k)).length;
+---
+<Base title="Topics" description="Aliyah Ibidun's work by topic: AI and machine learning, robotics, embedded systems and IoT, industrial engineering, community, and things built for fun.">
+  <div class="wrap">
+    <section class="hero">
+      <Sparkle class="twinkle" style="width:30px;right:6%;top:30%" />
+      <p class="kicker"><Sparkle />Topics</p>
+      <h1 class="page">Pick a <em>rabbit hole.</em></h1>
+      <p class="lede">Everything I build and learn, sorted by what it’s about.</p>
+    </section>
+    <div class="topic-grid">
+      {topicKeys.map((k, i) => (
+        <a class={`topic-card t${i % 4}`} href={u(`/topics/${k}/`)}>
+          <h2>{TOPICS[k].label}</h2>
+          <p>{TOPICS[k].blurb}</p>
+          <span class="count">{count(k) === 0 ? 'Coming soon ✦' : `${count(k)} ${count(k) === 1 ? 'post' : 'posts'} →`}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,34 +1,39 @@
 # My site: how to use it
 
-## Write a post (no code)
+## Your posting page ("Aliyah's desk")
 
-1. Go to **https://app.pagescms.org** and log in with GitHub (first time only: allow it to access this repo).
-2. Open this repo, then **Posts**, then **Add an entry**.
-3. Fill in the title, a one-line summary, the date, and what kind of post it is
-   (competition, build, learning, teaching, community or life). Add a cover photo if you like, then write the post.
-   You can drop photos straight into the post too.
-4. **Hide this post (draft)** starts switched on, so nobody sees it yet.
-   Switch it off when you're ready, press **Save**, and the post goes live about a minute later.
+Go to your site's address plus `/admin/` (for example `ibidun-aliyah.github.io/Ibidun-Aliyah/admin/`).
+It isn't linked anywhere, Google is told not to list it, and it only works on devices you've connected.
+Bookmark it.
 
-Works on your phone's browser too.
+**First time on a device:** follow the steps on the page to make a GitHub key (it only lets the page
+edit this one repo), paste it in, and press Connect. Do this on your own phone and laptop only,
+never on a shared computer. "Disconnect this device" removes the key.
 
-Posting old things? Set the date to when it actually happened. The log sorts itself by date.
+**Writing a post:** New post → title, one-line summary, date, type, topics → write → Publish.
+"Keep this hidden for now" saves it as a draft that only you can see.
+Posting something from the past? Set the date to when it happened.
 
-Every post has a **Share on LinkedIn** button at the bottom. Use it after publishing.
+**Photos:** "Add cover photo" for the top of the post, or "Add photo here" to drop one into the text.
+Big photos are shrunk automatically.
 
-## Change your details
+The public site updates about a minute after you press Publish.
+Every post has a **Share on LinkedIn** button at the bottom.
 
-`site/src/site.config.ts` holds your email, LinkedIn, Instagram and the Google verification code.
-The big numbers on the home page are in `site/src/pages/index.astro`.
+## Topics
+
+Topic pages (AI & ML, Robotics, Embedded & IoT, Industry, Community, For fun) live in
+`site/src/lib/topics.ts`. Add a line there to create a new topic. It shows up on the site
+and as a tick box on your posting page.
 
 ## Get on Google (free)
 
 1. Go to https://search.google.com/search-console and add your site's address.
 2. Choose "HTML tag", copy only the `content="..."` value into `googleVerification`
-   in `site.config.ts`, wait a minute, then press Verify.
+   in `site/src/site.config.ts`, wait a minute, then press Verify.
 3. Under "Sitemaps", submit `sitemap-index.xml`.
 4. Put your site link on LinkedIn, Instagram and your GitHub profile.
 
 ## Note
 
-The repo is public, so drafts are hidden from the website but still readable on GitHub.
+The repo is public, so hidden drafts don't appear on the website but can still be read on GitHub.

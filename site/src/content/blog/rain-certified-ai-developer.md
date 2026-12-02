@@ -3,6 +3,7 @@ title: "I'm a certified AI developer (and a competition finalist)"
 description: "I completed the Robotics and Artificial Intelligence Nigeria (RAIN) AI development training, got certified, and made it to the finals of their competition."
 date: 2025-12-15
 kind: learn
+topics: ["ai-ml"]
 ---
 
 In December 2025 I completed the **AI development training by Robotics and Artificial Intelligence Nigeria (RAIN)** and earned my certificate. I'm officially a **certified AI developer**.

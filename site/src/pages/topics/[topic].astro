@@ -1,0 +1,30 @@
+---
+import Sparkle from '../../components/Sparkle.astro';
+import Base from '../../layouts/Base.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPosts } from '../../lib/posts';
+import { TOPICS, topicKeys } from '../../lib/topics';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return topicKeys.map((topic) => ({ params: { topic } }));
+}
+const { topic } = Astro.params as { topic: keyof typeof TOPICS };
+const t = TOPICS[topic];
+const posts = (await getPosts()).filter((p) => p.data.topics.includes(topic));
+---
+<Base title={t.label} description={`${t.label}: ${t.blurb} Projects and posts by Aliyah Ibidun, Mechatronics Engineering student in Lagos.`}>
+  <div class="wrap">
+    <section class="hero">
+      <Sparkle class="twinkle" style="width:30px;right:6%;top:30%" />
+      <Sparkle class="twinkle pink" style="width:18px;right:14%;top:58%;animation-delay:-1s" />
+      <p class="kicker"><Sparkle /><a href={u('/topics/')} style="text-decoration:none">Topics</a> · {posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+      <h1 class="page">{t.label}</h1>
+      <p class="lede">{t.blurb}</p>
+    </section>
+    {posts.length > 0
+      ? <div class="rows">{posts.map((p) => <PostRow post={p} />)}</div>
+      : <p class="lede">Nothing here yet. Something is definitely brewing. ✦</p>}
+    <p style="margin-top:32px"><a class="link" href={u('/topics/')}>See all topics</a></p>
+  </div>
+</Base>

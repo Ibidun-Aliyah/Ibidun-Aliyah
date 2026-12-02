@@ -3,6 +3,7 @@ title: "Three months inside a factory: my engineering internship at Olam Agri"
 description: "From August to October 2026 I interned at Olam Agri in Lagos, working around automated production lines, SCADA/HMI systems and real equipment faults."
 date: 2026-10-31
 kind: work
+topics: ["industry"]
 ---
 
 From **August to October 2026** I was an **Engineering Intern at Olam Agri** in Lagos. It was my first time seeing industrial automation up close, at full scale.

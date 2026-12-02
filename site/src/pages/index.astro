@@ -7,6 +7,7 @@ import PostRow from '../components/PostRow.astro';
 import { getPosts } from '../lib/posts';
 import { SITE } from '../site.config';
 import { u } from '../lib/url';
+import { TOPICS, topicKeys } from '../lib/topics';
 
 const posts = (await getPosts()).slice(0, 6);
 const topics = ['Robotics', 'Embedded systems', 'ESP32', 'Edge AI', 'Industrial automation', 'Sensors', 'Community', 'Lagos'];
@@ -65,6 +66,11 @@ const ticker = [...topics, ...topics];
           </a>
         ))}
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="topics-h">
+      <div class="section-head"><h2 id="topics-h">Explore by topic</h2><a class="link" href={u('/topics/')}>All topics</a></div>
+      <div class="chip-links">{topicKeys.map((k) => <a href={u(`/topics/${k}/`)}>{TOPICS[k].label}</a>)}</div>
     </section>
 
     <section class="section" aria-labelledby="latest-h">

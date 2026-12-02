@@ -55,6 +55,8 @@ const person = {
         <a class="brand" href={u('/')}><Gear />{SITE.name}</a>
         <nav aria-label="Main">
           <a href={u('/log/')} aria-current={isActive('/log') ? 'page' : undefined}>Log</a>
+          <a href={u('/topics/')} aria-current={isActive('/topics') && !isActive('/topics/fun') ? 'page' : undefined}>Topics</a>
+          <a href={u('/topics/fun/')} aria-current={isActive('/topics/fun') ? 'page' : undefined}>For fun</a>
           <a href={u('/about/')} aria-current={isActive('/about') ? 'page' : undefined}>About</a>
           <a href={u('/#say-hi')}>Contact</a>
         </nav>

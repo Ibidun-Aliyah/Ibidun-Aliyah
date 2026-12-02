@@ -3,6 +3,7 @@ title: "PharmaLlama: turning prescriptions into plain language"
 description: "An AI agent powered by Llama 3 that converts complex prescription data into clear patient guidance, with dosage schedules, safety alerts and drug interaction notices."
 date: 2025-06-01
 kind: build
+topics: ["ai-ml"]
 ---
 
 **PharmaLlama** is an intelligent pharmaceutical CRM agent I designed in 2025, powered by **Llama 3**.

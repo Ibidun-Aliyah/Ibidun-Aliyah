@@ -3,6 +3,7 @@ title: "FleetGuard: edge AI for driver safety"
 description: "An ESP32-based telematics system that uses GPS and an MPU-6050 accelerometer to detect risky driving, fatigue patterns and abnormal engine vibration in real time."
 date: 2025-09-01
 kind: build
+topics: ["embedded", "ai-ml"]
 ---
 
 **FleetGuard** is an **edge AI telematics and driver safety system** I developed in 2025.

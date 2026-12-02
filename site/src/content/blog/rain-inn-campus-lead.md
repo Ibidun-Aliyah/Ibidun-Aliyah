@@ -3,6 +3,7 @@ title: "Building a robotics and AI community at LASUSTECH"
 description: "What I did as campus lead for the Robotics and Artificial Intelligence Innovators Network (RAIN-INN)."
 date: 2026-11-25
 kind: organise
+topics: ["community", "ai-ml"]
 ---
 
 From 2025 to 2026 I was campus lead for the **Robotics and Artificial Intelligence Innovators Network (RAIN-INN)** at LASUSTECH. The goal was simple to say and harder to do: build a student-driven robotics and AI community on campus. We **scaled engagement to more than 250 students** through hands-on workshops and innovation events.
