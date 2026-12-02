@@ -2,102 +2,61 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
 import { u } from '../lib/url';
-const year = new Date().getFullYear();
 ---
-<Base title="About" description="The datasheet for Aliyah Ibidun Ibiwunmi: Mechatronics Engineering at LASUSTECH, RAIN-INN campus lead, Microsoft Learn Student Ambassador, and builder of AI and robotics projects.">
+<Base title="About" description="About Aliyah Ibidun Ibiwunmi: Mechatronics Engineering student at LASUSTECH, WRO Nigeria national finals 3rd place, certified AI developer, and RAIN-INN campus lead.">
   <div class="wrap">
-    <section class="section" aria-labelledby="about-h">
-      <div class="titles" style="display:grid;gap:8px">
-        <span class="silk">About · datasheet</span>
-        <h1 id="about-h">Engineering is a tool for <mark>solving human problems.</mark></h1>
+    <section class="hero">
+      <p class="kicker">About</p>
+      <h1 class="page">Engineering is a tool for solving <em>human problems.</em></h1>
+      <p class="lede">I’m Aliyah Ibidun Ibiwunmi, a Mechatronics Engineering student at LASUSTECH in Lagos. I care about AI, robotics and embedded systems, and about technology that works for people in places like home. I don’t wait for the classroom. I build my own learning paths and mix coursework with projects, competitions and community work.</p>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><p class="label">Highlights</p><div>
+        <div class="item"><b>3rd place, WRO Nigeria national finals</b><span>World Robot Olympiad, competing with Akrova · 2026</span></div>
+        <div class="item"><b>Certified AI developer</b><span>AI development training, Robotics and Artificial Intelligence Nigeria (RAIN) · Dec 2025</span></div>
+        <div class="item"><b>Finalist, RAIN competition</b><span>Robotics and Artificial Intelligence Nigeria · 2025</span></div>
+        <div class="item"><b>Built Eco Breathe AI</b><span>Kabista Hackathon · Feb 2026</span></div>
+      </div></div>
+
+      <div class="fact"><p class="label">Education</p><div>
+        <div class="item"><b>B.Eng. Mechatronics Engineering</b><span>Lagos State University of Science and Technology (LASUSTECH) · 2024 to present</span></div>
+        <p>CGPA 4.24 / 5.00, the highest in my 200-level cohort. Courses so far include Engineering Mathematics II, Strength of Materials, Thermodynamics, Engineering Materials, and Philosophy &amp; Logic.</p>
+      </div></div>
+
+      <div class="fact"><p class="label">Leadership</p><div>
+        <div class="item"><b>Campus Lead, RAIN-INN</b><span>Robotics and Artificial Intelligence Innovators Network · 2025 to present. AI and ML workshops for beginners, a student robotics community, and the first LASUSTECH hackathon in planning.</span></div>
+        <div class="item"><b>Microsoft Learn Student Ambassador</b><span>2025 to present</span></div>
+        <div class="item"><b>Campus Ambassador, Cowrywise</b><span>2025 to present. Financial literacy for students.</span></div>
+        <div class="item"><b>Assistant General Secretary, NAMES LASUSTECH</b><span>2025 to present</span></div>
+      </div></div>
+
+      <div class="fact"><p class="label">What I work on</p><div class="pills">
+        <span>AI for robotics and automation</span><span>Smart systems for urban safety and mobility</span><span>Embedded hardware and IoT</span><span>Human-centred tech for developing contexts</span><span>AI for education</span>
+      </div></div>
+
+      <div class="fact"><p class="label">Skills</p><div><ul>
+        <li>Arduino prototyping with sensors, actuators and breadboard circuits</li>
+        <li>Robotics and embedded systems (growing fast)</li>
+        <li>AI development, plus Microsoft Learn AI and cloud tools</li>
+        <li>Running workshops, leading teams and managing projects</li>
+      </ul></div></div>
+
+      <div class="fact"><p class="label">Currently learning</p><div class="pills">
+        <span>Embedded systems</span><span>Robotics fundamentals</span><span>Microsoft AI and cloud</span><span>Blockchain basics</span>
+      </div></div>
+
+      <div class="fact"><p class="label">Field experience</p><div>
+        <p>Student Work Experience Program (SWEP): workshop and lab risk assessments, safety inspections and housekeeping across the Agricultural, Chemical and Civil Engineering departments.</p>
+      </div></div>
+    </div>
+
+    <section class="section">
+      <div class="hi">
+        <p class="label">Open to internships, collaborations and projects</p>
+        <span class="email">{SITE.email}</span>
+        <div class="actions"><a class="btn" href={`mailto:${SITE.email}`}>Email me</a><a class="link" href={u('/log/')}>Read the log</a></div>
       </div>
-
-      <article class="sheet">
-        <div class="sheet-head"><span>Datasheet · AIB-2024</span><span>Rev. {year} · Lagos, Nigeria</span></div>
-        <div style="display:grid;gap:10px">
-          <h2>{SITE.name}</h2>
-          <p class="lede">Mechatronics engineer in progress. I don’t wait for the classroom: I build my own learning paths and mix coursework with personal projects, community leadership and self-study.</p>
-        </div>
-
-        <div class="cols">
-          <div>
-            <h3>Features</h3>
-            <ul>
-              <li>B.Eng. Mechatronics Engineering, LASUSTECH (2024 to present)</li>
-              <li>CGPA 4.24 / 5.00, highest in the 200-level cohort</li>
-              <li>Base across mechanical, electrical, computer science and control systems</li>
-              <li>Builds structured self-learning roadmaps and shares them with peers</li>
-              <li>Runs workshops and grows student tech communities</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Applications</h3>
-            <ul>
-              <li>AI for robotics and automation</li>
-              <li>Smart systems for urban safety and mobility</li>
-              <li>Embedded hardware and IoT</li>
-              <li>Human-centred tech for developing contexts</li>
-              <li>AI for education and infrastructure</li>
-            </ul>
-          </div>
-        </div>
-
-        <div style="display:grid;gap:10px">
-          <h3>Pin descriptions · leadership</h3>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Pin</th><th>Role</th><th>Function</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td><b>Campus Lead</b>, Robotics and Artificial Intelligence Innovators Network (RAIN-INN) · 2025 to present</td><td>Hands-on AI and ML workshops for beginners, a student robotics and AI community, hackathons and peer learning.</td></tr>
-                <tr><td>2</td><td><b>Microsoft Learn Student Ambassador</b> · 2025 to present</td><td>Learning and sharing Microsoft technologies through workshops and challenges.</td></tr>
-                <tr><td>3</td><td><b>Campus Ambassador</b>, Cowrywise · 2025 to present</td><td>Financial literacy and a saving culture among students.</td></tr>
-                <tr><td>4</td><td><b>Assistant General Secretary</b>, NAMES LASUSTECH · 2025 to present</td><td>Serving mechatronics engineering students.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div style="display:grid;gap:10px">
-          <h3>Typical characteristics · skills</h3>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
-              <tbody>
-                <tr><td>Prototyping</td><td>Arduino with sensors, actuators and breadboard circuits</td></tr>
-                <tr><td>Robotics</td><td>Beginner robotics and embedded systems</td></tr>
-                <tr><td>AI and cloud</td><td>Microsoft Learn AI and cloud tools</td></tr>
-                <tr><td>People</td><td>Leadership, team coordination, project management, community engagement</td></tr>
-                <tr><td>Tools</td><td>Google Workspace, Notion, spreadsheets</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="cols">
-          <div>
-            <h3>Field testing · SWEP</h3>
-            <ul>
-              <li><b>Agricultural Engineering:</b> workshop risk assessments and safety housekeeping</li>
-              <li><b>Chemical Engineering:</b> safety inspections and lab housekeeping</li>
-              <li><b>Civil Engineering:</b> lab risk assessments and safe work areas</li>
-            </ul>
-          </div>
-          <div>
-            <h3>In development · currently learning</h3>
-            <ul>
-              <li>Embedded systems and hardware development</li>
-              <li>Robotics fundamentals</li>
-              <li>Microsoft AI and cloud learning paths</li>
-              <li>Blockchain development basics</li>
-            </ul>
-          </div>
-        </div>
-
-        <div style="display:grid;gap:8px">
-          <h3>Ordering information</h3>
-          <p style="margin:0">Open to collaborations, internships and projects. Email <b>{SITE.email}</b> or <a href={u('/#say-hi')}>find all my links here</a>.</p>
-        </div>
-      </article>
     </section>
   </div>
 </Base>

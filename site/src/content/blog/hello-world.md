@@ -16,4 +16,4 @@ I've always tried to learn in the open. I write down coursework takeaways, share
 - **Coursework notes.** The ideas from class that actually stuck.
 - **Lessons learned.** Including the ones I learned the hard way.
 
-One small thing: this site is drawn like a circuit board, because that's how my brain works. Every post is an LED on the board, and the colour tells you what kind of post it is. Scroll the log and watch them light up.
+I also do a lot of things and then forget to post about them. So I'm going back through the last year or so and writing those up too: competitions, certifications, hackathons and builds. You'll find them in the log, dated when they actually happened.

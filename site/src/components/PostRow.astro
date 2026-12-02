@@ -1,0 +1,13 @@
+---
+import { KINDS } from '../lib/kinds';
+import { u } from '../lib/url';
+const { post } = Astro.props;
+const d = post.data.date as Date;
+const short = d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+---
+<a class="row" href={u(`/log/${post.id}/`)} data-kind={post.data.kind}>
+  <time datetime={d.toISOString()}>{short}</time>
+  <span class="t"><strong>{post.data.title}{post.data.draft && ' (draft)'}</strong>{post.data.description && <small>{post.data.description}</small>}</span>
+  <span class="tag">{KINDS[post.data.kind].label}</span>
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+</a>

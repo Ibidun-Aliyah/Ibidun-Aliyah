@@ -11,7 +11,7 @@ content:
     path: site/src/content/blog
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
-      fields: [title, kind, date, draft]
+      fields: [title, date, kind, draft]
       primary: title
       sort: [date, title]
       default:
@@ -30,16 +30,17 @@ content:
         type: date
         required: true
       - name: kind
-        label: What kind of post is it? (sets the LED colour)
+        label: What kind of post is it?
         type: select
         default: build
         options:
           values:
-            - { value: build, label: "Build (amber)" }
-            - { value: teach, label: "Teach (green)" }
-            - { value: organise, label: "Organise (blue)" }
-            - { value: learn, label: "Learn (pink)" }
-            - { value: life, label: "Life (white)" }
+            - { value: compete, label: "Competition" }
+            - { value: build, label: "Build" }
+            - { value: learn, label: "Learning (courses, certificates)" }
+            - { value: teach, label: "Teaching (workshops)" }
+            - { value: organise, label: "Community" }
+            - { value: life, label: "Life" }
       - name: cover
         label: Cover photo (optional)
         type: image

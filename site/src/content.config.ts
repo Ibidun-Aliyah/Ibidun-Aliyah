@@ -7,8 +7,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().default(''),
     date: z.coerce.date(),
-    // Which colour LED the post gets on the board.
-    kind: z.enum(['build', 'teach', 'organise', 'learn', 'life']).default('life'),
+    // What kind of post it is (see src/lib/kinds.ts).
+    kind: z.enum(['compete', 'build', 'learn', 'teach', 'organise', 'life']).default('life'),
     cover: z.string().optional(),
     draft: z.boolean().default(false),
   }),

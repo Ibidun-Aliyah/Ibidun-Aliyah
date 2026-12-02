@@ -4,7 +4,7 @@ export const SITE = {
   short: 'aliyah',
   title: 'Aliyah Ibidun Ibiwunmi · Mechatronics Engineering Student',
   description:
-    'Aliyah Ibidun Ibiwunmi is a Mechatronics Engineering student at LASUSTECH in Lagos, building in AI, robotics and embedded systems, and documenting everything along the way.',
+    'Aliyah Ibidun Ibiwunmi is a Mechatronics Engineering student at LASUSTECH in Lagos: 3rd place at the WRO Nigeria national finals, certified AI developer, and RAIN-INN campus lead. Her log covers robotics, AI and everything she builds.',
   email: 'aliyahibidun@gmail.com',
   // Paste your full profile links here. Empty ones are hidden.
   linkedin: '',

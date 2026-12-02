@@ -1,0 +1,14 @@
+---
+// A little workshop gear, drawn in code.
+const { class: cls = 'gear', teeth = 10 } = Astro.props;
+const c = 50, ro = 46, ri = 36, hole = 13, step = (Math.PI * 2) / teeth, pts: string[] = [];
+for (let i = 0; i < teeth; i++) {
+  const a = i * step;
+  for (const [r, f] of [[ri, 0], [ro, 0.18], [ro, 0.42], [ri, 0.6]]) {
+    const t = a + step * f;
+    pts.push(`${(c + r * Math.cos(t)).toFixed(1)} ${(c + r * Math.sin(t)).toFixed(1)}`);
+  }
+}
+const d = `M${pts.join('L')}Z M${c + hole} ${c}a${hole} ${hole} 0 1 0 ${-2 * hole} 0a${hole} ${hole} 0 1 0 ${2 * hole} 0Z`;
+---
+<svg class={cls} viewBox="-4 -4 108 108" aria-hidden="true"><path d={d} fill-rule="evenodd" /></svg>
