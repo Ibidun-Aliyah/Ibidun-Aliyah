@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2620,9 +2620,32 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-02",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-01",
+   "headline": "Opposition plans joint rallies and a joint election-protection committee; six-member steering committee has no deadline for a consensus candidate",
+   "source": "Vanguard / Guardian Nigeria",
+   "url": "https://www.vanguardngr.com/2026/12/2027-atiku-obi-makinde-others-unite-plan-joint-rallies-against-tinubu/",
+   "impact": "medium",
+   "model_change": "No model change. Joint campaigning is not a withdrawal; Guardian reports the coalition 'falters on consensus'. Atiku's appeal is still pending, so the removal chance stays at 25%."
+  },
   {
    "date": "2026-11-30",
    "headline": "Opposition summit (Atiku, Obi, Makinde, Duke, Adebayo) adopts a unity framework and sets up a committee to pick a consensus presidential candidate",
