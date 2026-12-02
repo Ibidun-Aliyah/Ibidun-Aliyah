@@ -1,18 +1,26 @@
 ---
-title: "Building Eco Breathe AI at the Kabista Hackathon"
-description: "What I built at the Kabista Hackathon in February 2026, and what I learned from building fast under pressure."
+title: "EcoBreathe AI: tracking air pollution in real time"
+description: "At the Kabista Hackathon I prototyped EcoBreathe AI, a smart environmental monitor that uses embedded gas sensors and predictive analytics to track local air pollution."
 date: 2026-02-15
 kind: build
 ---
 
-In February 2026 I took part in the **Kabista Hackathon** and built **Eco Breathe AI**.
+In February 2026 I took part in the **Kabista Hackathon** and prototyped **EcoBreathe AI**.
 
-We didn't make it to the finalist round this time. But a hackathon isn't only about the result. You get a short window to turn an idea into something that actually works, and that is a skill you can only build by doing it.
+## The idea
 
-## What I learned
+The air we breathe changes from street to street, but most people have no way of knowing how polluted their local air is right now. EcoBreathe AI is a **smart environmental monitoring device** that:
 
-- **Scope is everything.** The first version of the idea is always too big. Cutting it down to what can be built in time is half the work.
-- **Ship something that runs.** A simple working demo beats an impressive plan.
-- **Every hackathon sharpens the next one.** I came out with a clearer sense of how to plan, build and pitch under pressure.
+- Uses **embedded gas sensors** to measure air pollution where you are
+- Tracks those **air pollution metrics in real time**
+- Applies **predictive analytics** to the readings, so the data can point to what's coming, not just what already happened
 
-Eco Breathe AI was a project I cared about, and I'm not done with it.
+## How the hackathon went
+
+We didn't make it to the finalist round this time. But a hackathon gives you a short window to turn an idea into something that actually works, and you only get better at that by doing it.
+
+- **Scope is everything.** The first version of an idea is always too big.
+- **Ship something that runs.** A working prototype beats an impressive plan.
+- **Every hackathon sharpens the next one.**
+
+EcoBreathe AI is a project I care about, and I'm not done with it.

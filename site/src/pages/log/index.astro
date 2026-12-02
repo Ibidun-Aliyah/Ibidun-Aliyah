@@ -9,7 +9,7 @@ const posts = await getPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 const used = Object.entries(KINDS).filter(([k]) => posts.some((p) => p.data.kind === k));
 ---
-<Base title="The log" description="Aliyah Ibidun Ibiwunmi's log: robotics competitions, AI certifications, hackathon builds, workshops and lessons from a Mechatronics Engineering student in Lagos.">
+<Base title="The log" description="Aliyah Ibidun's log: robotics competitions, embedded and AI projects, an industrial internship, workshops and lessons from a Mechatronics Engineering student in Lagos.">
   <div class="wrap">
     <section class="hero">
       <Sparkle class="twinkle" style="width:30px;right:6%;top:30%" />

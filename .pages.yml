@@ -35,6 +35,7 @@ content:
         default: build
         options:
           values:
+            - { value: work, label: "Experience (internships, jobs)" }
             - { value: compete, label: "Competition" }
             - { value: build, label: "Build" }
             - { value: learn, label: "Learning (courses, certificates)" }

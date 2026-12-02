@@ -18,8 +18,9 @@ const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, 
 const isActive = (p: string) => path.startsWith(p);
 const sameAs = [SITE.linkedin, SITE.instagram, SITE.github].filter(Boolean);
 const person = {
-  '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, url: new URL(u('/'), Astro.site).href,
-  jobTitle: 'Mechatronics Engineering Student', sameAs,
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, alternateName: SITE.fullName, url: new URL(u('/'), Astro.site).href,
+  jobTitle: 'Mechatronics Engineering Student', email: SITE.email, sameAs,
+  knowsAbout: ['Robotics', 'Embedded systems', 'ESP32', 'Artificial intelligence', 'Industrial automation', 'SCADA'],
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Lagos State University of Science and Technology (LASUSTECH)' },
 };
 ---
@@ -30,7 +31,7 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={SITE.name} />
+    <meta name="author" content={SITE.fullName} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
@@ -62,7 +63,7 @@ const person = {
     <main><slot /></main>
     <footer class="foot">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE.name} · Lagos, Nigeria</span>
+        <span>© {new Date().getFullYear()} {SITE.fullName} · Lagos, Nigeria</span>
         <nav aria-label="Elsewhere">
           {SITE.linkedin && <a class="link" href={SITE.linkedin} rel="me">LinkedIn</a>}
           {SITE.instagram && <a class="link" href={SITE.instagram} rel="me">Instagram</a>}

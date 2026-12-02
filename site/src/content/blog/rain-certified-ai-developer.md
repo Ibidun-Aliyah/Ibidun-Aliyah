@@ -15,4 +15,4 @@ RAIN also ran a competition alongside the training, and I made it to the **final
 
 ## Why it matters to me
 
-AI is at the centre of what I want to do: robotics and automation, smart systems, and tech that helps people in places like Lagos. This certification is a solid foundation, and it's also part of why I now lead RAIN-INN on my campus.
+AI is at the centre of what I want to do: robotics and automation, smart systems, and tech that helps people in places like Lagos. This certification is a solid foundation, and it's also part of why I went on to lead RAIN-INN on my campus.
