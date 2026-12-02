@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Love, Ute</string>
+    <string name="title_activity_main">Love, Ute</string>
+    <string name="package_name">com.loveute.app</string>
+    <string name="custom_url_scheme">com.loveute.app</string>
+</resources>
