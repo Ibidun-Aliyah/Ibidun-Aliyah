@@ -1,0 +1,2007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L Wrapped</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="LinkedIn shows the wins. L Wrapped shows the rest. Paste your rejection emails and get your year in Ls, wrapped. Nothing leaves your browser.">
+<meta property="og:title" content="L Wrapped: your year in rejections">
+<meta property="og:description" content="LinkedIn shows the wins. This shows the rest. Get your year in Ls, wrapped, privately in your browser.">
+<meta property="og:image" content="https://ibidun-aliyah.github.io/l-wrapped/og.png">
+<meta property="og:url" content="https://ibidun-aliyah.github.io/l-wrapped/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L Wrapped: your year in rejections">
+<meta name="twitter:image" content="https://ibidun-aliyah.github.io/l-wrapped/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: intake (two modes) on an ink ground, then a full-screen auto-playing story of colour-blocked slides, ending in a share studio. Single deliberate look (no light/dark switch). */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#1d0f14}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#fff4e8}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#ff9ecf}
+@property --b1{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --b2{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --b3{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --o1{syntax:'<color>';inherits:true;initial-value:#e8392b}
+@property --o2{syntax:'<color>';inherits:true;initial-value:#6b4eff}
+@property --o3{syntax:'<color>';inherits:true;initial-value:#ffd23f}
+@property --gobg{syntax:'<color>';inherits:true;initial-value:#e8392b}
+@property --gofg{syntax:'<color>';inherits:true;initial-value:#f6efe3}
+:root{
+  --ink:#1d0f14; --ink-2:#2b1a21; --paper:#f6efe3; --stamp:#e8392b;
+  --legal:#ffd23f; --violet:#6b4eff; --pink:#ff9ecf; --moss:#0f5c45;
+  --muted:#b9a7ad; --line:#4a3239;
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--legal);outline-offset:3px}
+
+/* ---------- intake ---------- */
+.intake{max-width:1120px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+@media (max-width:860px){.intake{grid-template-columns:1fr;gap:32px;padding-block:24px 48px}}
+.intro{min-width:0;position:sticky;top:32px}
+@media (max-width:860px){.intro{position:static}}
+.brand{display:flex;align-items:center;gap:12px;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand .mark{width:40px;height:40px;border-radius:10px;background:var(--stamp);display:grid;place-items:center;font:800 28px/1 var(--display);color:var(--paper)}
+h1{font:800 clamp(52px,8vw,96px)/.9 var(--display);letter-spacing:-.035em;margin:24px 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--stamp);display:inline-block;transform:rotate(-3deg)}
+.lede{font-size:19px;color:#e7dccf;max-width:36ch;margin:0 0 16px}
+.manifesto{font:600 15px/1.5 var(--body);color:var(--legal);margin:0 0 28px;max-width:40ch}
+.how{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;counter-reset:s}
+.how li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;color:#e7dccf}
+.how li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 13px var(--mono);color:var(--legal)}
+.how b{color:var(--paper)}
+.search{margin-top:10px;display:grid;gap:8px;justify-items:start;min-width:0}
+.search code{display:block;width:100%;min-width:0;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 12.5px/1.7 var(--mono);color:var(--legal);white-space:pre-line;overflow-wrap:anywhere}
+.mini{border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 14px;font:600 13px var(--body);cursor:pointer;color:var(--paper)}
+.mini:hover{border-color:var(--paper)}
+.privacy{display:flex;gap:12px;align-items:flex-start;border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:#e7dccf}
+.privacy svg{flex:none;margin-top:2px}
+
+.card{min-width:0;background:var(--paper);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+@media (max-width:480px){.card{padding:18px;border-radius:16px}}
+.lbl,.card label.lbl{display:block;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6d5960;margin-bottom:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e8dcc8;border-radius:14px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;border-radius:10px;padding:10px 8px;background:transparent;font:700 14px var(--body);cursor:pointer;color:#6d5960}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tabs small{display:block;font:500 11px var(--mono);letter-spacing:.04em;opacity:.8}
+.dropzone{position:relative}
+textarea#emails{width:100%;min-height:300px;resize:vertical;border:2px solid #d9cdbb;border-radius:12px;background:#fffaf2;padding:14px 16px;font:500 13px/1.6 var(--mono);color:var(--ink)}
+textarea#emails:focus{border-color:var(--ink);outline:none}
+.dropzone.drag textarea{border-color:var(--stamp);background:#fff0ea}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ghost{border:1.5px solid #cbbda9;background:transparent;border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer;color:var(--ink)}
+.ghost:hover{border-color:var(--ink)}
+.hint{font-size:13px;color:#6d5960}
+.live{margin-top:14px;border-radius:12px;background:#efe5d4;padding:12px 14px;font-size:14px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;min-height:48px}
+.live .pill{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--mono);letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--paper)}
+.dot{width:8px;height:8px;border-radius:50%}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+.fields input,.fields select{width:100%;border:2px solid #d9cdbb;border-radius:10px;background:#fffaf2;padding:10px 12px;color:var(--ink)}
+.fields input:focus,.fields select:focus{border-color:var(--ink);outline:none}
+.fields small{display:block;margin-top:6px;font-size:12px;color:#6d5960}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:560px){.qgrid{grid-template-columns:1fr 1fr}}
+.qgrid label{display:block;font:700 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6d5960;margin-bottom:6px;min-height:2.6em}
+.qgrid input,.qsel{width:100%;border:2px solid #d9cdbb;border-radius:10px;background:#fffaf2;padding:10px 12px;color:var(--ink);font:800 22px var(--display)}
+.qgrid input:focus,.qsel:focus{border-color:var(--ink);outline:none}
+.qsel{font:600 15px var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;border:1.5px solid #cbbda9;border-radius:999px;padding:6px 12px;font:600 13px var(--body);cursor:pointer;user-select:none}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip input:focus-visible + span{outline:3px solid var(--stamp);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink)}
+.go{margin-top:16px;width:100%;border:0;border-radius:14px;background:var(--gobg);color:var(--gofg);padding:18px;font:800 22px var(--display);letter-spacing:-.01em;cursor:pointer;display:flex;justify-content:center;gap:10px;align-items:center;transition:transform .15s,--gobg .8s ease,--gofg .8s ease}
+.go:hover{transform:translateY(-2px)}
+.go:disabled{background:#b8a9a0;cursor:not-allowed;transform:none}
+.err{color:var(--stamp);font-size:14px;margin-top:10px;min-height:1em}
+
+/* ---------- story ---------- */
+.story{position:fixed;inset:0;z-index:50;overflow:hidden;overflow:clip;display:grid;grid-template-columns:1fr;place-items:center;background:radial-gradient(60% 55% at 18% 22%,var(--b1),transparent 70%),radial-gradient(55% 60% at 85% 80%,var(--b2),transparent 70%),color-mix(in srgb,var(--bg) 28%,#0c0709);color:var(--fg);transition:--bg .9s cubic-bezier(.4,0,.2,1),--fg .6s ease,--acc .9s ease,--b1 1.4s ease,--b2 1.4s ease,--b3 1.4s ease;user-select:none;-webkit-user-select:none}
+.stage{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;background:var(--bg);isolation:isolate}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.navbtn{display:none}
+@media (min-width:700px) and (min-aspect-ratio:4/5){
+  .story{grid-template-columns:1fr auto 1fr;gap:28px;padding:24px}
+  .stage{height:min(calc(100vh - 48px),940px);width:auto;aspect-ratio:9/16;border-radius:30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+  .navbtn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,244,232,.12);color:#fff4e8;transition:background .2s,transform .2s}
+  .navbtn:hover{background:rgba(255,244,232,.22);transform:scale(1.06)}
+  .navbtn.prev{justify-self:end}.navbtn.next{justify-self:start}
+  .navbtn[hidden]{display:grid!important;visibility:hidden}
+}
+.stage::before{content:"L";position:absolute;right:-8vh;bottom:-28vh;font:800 120vh/1 var(--display);color:var(--fg);opacity:.07;transform:rotate(-8deg);pointer-events:none;transition:transform 6s linear}
+.story.on-slide .stage::before{transform:rotate(-4deg) scale(1.06)}
+.story.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
+.t-red{--bg:var(--stamp);--fg:#fff4e8;--acc:var(--ink)}
+.t-legal{--bg:var(--legal);--fg:var(--ink);--acc:var(--stamp)}
+.t-violet{--bg:var(--violet);--fg:#f5f0ff;--acc:var(--legal)}
+.t-pink{--bg:var(--pink);--fg:var(--ink);--acc:var(--violet)}
+.t-moss{--bg:var(--moss);--fg:#e9ffe0;--acc:var(--legal)}
+.t-ink{--bg:var(--ink);--fg:#fff4e8;--acc:var(--pink)}
+.t-paper{--bg:var(--paper);--fg:var(--ink);--acc:var(--stamp)}
+.bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:4px;z-index:6}
+.bars span{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--fg) 28%,transparent);overflow:hidden}
+.bars span i{display:block;height:100%;width:0;background:var(--fg)}
+.bars span.done i{width:100%}
+.topbar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 26px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:6;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.topbar .tools{display:flex;gap:8px}
+.x{border:0;background:color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg);min-width:36px;height:36px;border-radius:18px;cursor:pointer;font:700 13px/1 var(--body);display:inline-grid;place-items:center;padding:0 10px;letter-spacing:0;text-transform:none}
+.x svg{display:block}
+.paused{position:absolute;top:calc(env(safe-area-inset-top,0px) + 74px);left:0;right:0;text-align:center;font:700 11px var(--mono);letter-spacing:.2em;opacity:.7;z-index:6;pointer-events:none}
+.zone{position:absolute;top:70px;bottom:0;z-index:1;cursor:pointer;border:0;padding:0;margin:0;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.zone.prev{left:0;width:30%}.zone.next{right:0;width:70%}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;padding:calc(env(safe-area-inset-top,0px) + 84px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 100px) max(24px,env(safe-area-inset-left,0px));z-index:2;pointer-events:none}
+.slide.scroll{justify-content:flex-start;overflow-y:auto;pointer-events:auto;z-index:3}
+.slide > .content{max-width:560px;width:100%;margin:0 auto;min-width:0;position:relative;z-index:1}
+.slide .interactive{pointer-events:auto}
+.tapnote{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:0;right:0;text-align:center;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.6;z-index:2;pointer-events:none}
+.eyebrow{font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin:0 0 14px}
+.big{font:800 clamp(52px,12.5vw,108px)/.9 var(--display);letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance;overflow-wrap:normal}
+.huge{font:800 clamp(140px,40vw,260px)/.8 var(--display);letter-spacing:-.06em;margin:0;font-variant-numeric:tabular-nums}
+.say{font:600 clamp(23px,5.4vw,34px)/1.12 var(--display);letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.sub{font-size:clamp(16px,3.8vw,19px);opacity:.9;margin:0;max-width:40ch}
+.acc{color:var(--acc)}
+.stamp{display:inline-block;border:5px solid currentColor;color:var(--acc);padding:4px 14px;border-radius:8px;font:800 clamp(28px,7vw,44px)/1 var(--mono);letter-spacing:.06em;transform:rotate(-11deg);margin:10px 0 22px;opacity:0}
+.on-screen .stamp{animation:slam .5s .55s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-11deg) scale(2.4)}100%{opacity:.95;transform:rotate(-11deg) scale(1)}}
+.rise{opacity:0;transform:translateY(18px)}
+.on-screen .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.on-screen .rise:nth-child(2){animation-delay:.12s}.on-screen .rise:nth-child(3){animation-delay:.24s}.on-screen .rise:nth-child(4){animation-delay:.36s}.on-screen .rise:nth-child(5){animation-delay:.48s}.on-screen .rise:nth-child(6){animation-delay:.6s}.on-screen .rise:nth-child(7){animation-delay:.72s}
+@keyframes rise{to{opacity:1;transform:none}}
+.words span{display:inline-block;opacity:0;transform:translateY(.4em) rotate(4deg)}
+.on-screen .words span{animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
+.toplist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
+.toplist li{display:grid;grid-template-columns:34px auto 1fr auto;gap:12px;align-items:center;min-width:0}
+.toplist .n{font:800 44px/1 var(--display);color:var(--acc)}
+.toplist .p{font:600 clamp(19px,4.6vw,26px)/1.15 var(--display);min-width:0;overflow-wrap:anywhere}
+.toplist .c{font:700 13px var(--mono);opacity:.8;white-space:nowrap}
+.split{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:18px 0 18px;background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.split span{display:block;height:100%;transform-origin:left;transform:scaleX(0)}
+.on-screen .split span{animation:grow .9s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:none}}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.legend div{display:flex;gap:10px;align-items:baseline;min-width:0}
+.legend b{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.legend i{font-style:normal;font-size:15px;opacity:.85}
+.legend .sw{width:12px;height:12px;border-radius:3px;flex:none;align-self:center}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:200px;margin:24px 0 10px}
+.months div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.months span{width:100%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--fg) 30%,transparent);transform-origin:bottom;transform:scaleY(0)}
+.months span.peak{background:var(--acc)}
+.on-screen .months span{animation:growy .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes growy{to{transform:none}}
+.months small{font:700 11px var(--mono);opacity:.75}
+.months em{font:700 12px var(--mono);font-style:normal}
+.quote{font:500 clamp(18px,4.4vw,23px)/1.4 var(--body);border-left:4px solid var(--acc);padding:4px 0 4px 18px;margin:18px 0;overflow-wrap:anywhere}
+.meta{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.tier{display:flex;gap:6px;margin:18px 0 8px}
+.tier span{flex:1;height:14px;border-radius:4px;background:color-mix(in srgb,var(--fg) 22%,transparent)}
+.tier span.lit{background:var(--acc)}
+.tiernames{display:flex;justify-content:space-between;font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75;gap:4px}
+/* guess */
+.guess{display:grid;gap:10px;margin-top:22px}
+.guess button{border:2px solid var(--fg);background:transparent;color:var(--fg);border-radius:14px;padding:14px 18px;font:700 clamp(18px,4.4vw,22px) var(--display);text-align:left;cursor:pointer;transition:transform .15s,background .2s}
+.guess button:hover{transform:translateX(4px)}
+.guess button.right{background:var(--fg);color:var(--bg)}
+.guess button.wrong{opacity:.4}
+.verdict{font:700 15px var(--mono);letter-spacing:.06em;margin-top:16px;min-height:1.4em}
+/* bingo */
+.bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 14px;max-width:min(100%,52vh)}
+.bingo div{aspect-ratio:1;max-width:100%;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--fg) 40%,transparent);display:grid;place-items:center;text-align:center;padding:4px;font:600 clamp(9px,2.4vw,13px)/1.15 var(--body);position:relative;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal}
+.bingo div.hit{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bingo div.hit::after{content:"";position:absolute;inset:18%;border:3px solid var(--acc);border-radius:50%;opacity:0;transform:scale(1.6)}
+.on-screen .bingo div.hit::after{animation:dab .35s forwards;animation-delay:inherit}
+@keyframes dab{to{opacity:.45;transform:scale(1)}}
+.bingo div.free{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:800}
+/* reel */
+.reel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
+@media (max-width:520px){.reel{grid-template-columns:1fr}}
+.post,.real{border-radius:16px;padding:14px;min-width:0;position:relative}
+.post{background:#fff;color:#1b1b1b;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.post .ph{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.post .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--legal),var(--pink));flex:none}
+.post b{display:block;font:700 14px var(--body)}
+.post small{font-size:11px;color:#777}
+.post p{margin:0 0 10px;font-size:13.5px;line-height:1.4}
+.post .react{font-size:12px;color:#666;border-top:1px solid #eee;padding-top:8px}
+.real{background:var(--fg);color:var(--bg)}
+.real ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.real li{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.real li b{font:800 26px/1 var(--display);min-width:2.2ch}
+.tag{display:inline-block;font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.post .tag{background:#eef3f8;color:#3b5a78}
+.real .tag{background:var(--bg);color:var(--fg)}
+/* ratio */
+.loadbar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--fg) 20%,transparent);overflow:hidden;margin:6px 0 18px;max-width:360px}
+.loadbar i{display:block;height:100%;width:8%;background:var(--acc);border-radius:7px}
+.on-screen .loadbar i{animation:load 5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes load{to{width:87%}}
+/* eras */
+.eras{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.eras li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;border-top:1.5px solid color-mix(in srgb,var(--fg) 25%,transparent);padding-top:12px}
+.eras .when{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.eras b{display:block;font:800 clamp(22px,5.6vw,32px)/1.05 var(--display);letter-spacing:-.02em}
+.eras span{font-size:14px;opacity:.85}
+/* aura */
+.aura{width:min(100%,300px);aspect-ratio:1;border-radius:50%;margin:6px 0 22px;filter:blur(2px);animation:spin 14s linear infinite;box-shadow:0 0 80px -10px var(--a1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* personality badge */
+.badge{width:120px;height:120px;border-radius:30px;display:grid;place-items:center;background:var(--acc);color:var(--bg);margin-bottom:18px;transform:rotate(-6deg)}
+.on-screen .badge{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:rotate(-30deg) scale(.2);opacity:0}}
+.badge svg{width:64px;height:64px}
+.rising{font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:14px;opacity:.85}
+/* final */
+.final{display:grid;gap:14px;justify-items:center;text-align:center;padding-bottom:24px}
+.final img,.sheet img{max-width:100%;border-radius:14px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default;display:block}
+.final img{width:auto;max-height:46vh}
+.fmt{display:inline-flex;gap:4px;background:color-mix(in srgb,var(--fg) 14%,transparent);padding:4px;border-radius:999px}
+.fmt button{border:0;border-radius:999px;padding:6px 12px;background:transparent;color:var(--fg);font:700 13px var(--body);cursor:pointer}
+.fmt button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{border:0;border-radius:999px;padding:12px 18px;font:700 15px var(--body);cursor:pointer;background:var(--fg);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.composer{width:100%;text-align:left;background:color-mix(in srgb,var(--ink) 30%,transparent);border-radius:18px;padding:16px;display:grid;gap:12px}
+.composer h3{margin:0;font:800 24px/1.1 var(--display)}
+.composer textarea{width:100%;min-height:200px;border-radius:12px;border:0;padding:12px 14px;font:500 14px/1.5 var(--body);background:#fff4e8;color:var(--ink);resize:vertical;user-select:text;-webkit-user-select:text}
+.small{font-size:13px;opacity:.85;max-width:44ch;margin:0}
+/* share sheet */
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(15,8,11,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px));color:#fff4e8;--fg:#fff4e8;--bg:var(--ink)}
+.sheet-panel{display:grid;gap:14px;justify-items:center;max-width:420px;width:100%;max-height:100%;overflow-y:auto}
+.sheet img{max-height:58vh;width:auto}
+.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 60px);transform:translateX(-50%);background:#fff4e8;color:var(--ink);padding:10px 16px;border-radius:999px;font:700 14px var(--body);z-index:30;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.fluid{position:absolute;inset:-15%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.75;transform:translate(calc(var(--px,0) * -40px),calc(var(--py,0) * -40px));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fluid i{position:absolute;width:62vmax;height:62vmax;border-radius:50%}
+.fluid i:nth-child(1){background:var(--b1);left:-12%;top:-14%;animation:drift1 21s ease-in-out infinite alternate}
+.fluid i:nth-child(2){background:var(--b2);right:-18%;top:22%;animation:drift2 26s ease-in-out infinite alternate}
+.fluid i:nth-child(3){background:var(--b3);left:8%;bottom:-24%;animation:drift3 18s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(24vmax,18vmax) scale(1.25)}}
+@keyframes drift2{to{transform:translate(-22vmax,-10vmax) scale(.85)}}
+@keyframes drift3{to{transform:translate(16vmax,-22vmax) scale(1.15)}}
+.slide.entering{animation:enter .65s cubic-bezier(.2,.8,.2,1) both}
+.slide.entering.back{animation-name:enterback}
+@keyframes enter{from{opacity:0;transform:translateY(34px) scale(.98);filter:blur(8px)}}
+@keyframes enterback{from{opacity:0;transform:translateY(-34px) scale(.98);filter:blur(8px)}}
+.slide.leaving{opacity:0;transform:translateY(-40px) scale(.96);filter:blur(10px);transition:opacity .42s ease,transform .5s cubic-bezier(.4,0,.2,1),filter .42s ease;pointer-events:none!important}
+.slide.leaving.back{transform:translateY(40px) scale(.96)}
+.orbrow{display:flex;gap:14px;align-items:center;margin-top:20px;padding:12px 14px;border-radius:14px;background:#efe5d4;min-width:0}
+.orb{width:54px;height:54px;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 30%,var(--o1),transparent 66%),radial-gradient(circle at 75% 40%,var(--o2),transparent 66%),radial-gradient(circle at 45% 80%,var(--o3),transparent 72%),#2b1a21;transition:--o1 .9s ease,--o2 .9s ease,--o3 .9s ease;animation:spin 9s linear infinite}
+.orbrow div{min-width:0}
+.orbrow b{display:block;font:800 18px/1.15 var(--display);transition:opacity .3s}
+.orbrow span{font-size:13px;color:#6d5960}
+.invite{margin-top:16px;display:grid;gap:10px;font-size:14px;color:#e7dccf}
+.invite .links{display:flex;flex-wrap:wrap;gap:8px}
+.invite a,.invite button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font:600 13px var(--body);color:var(--paper);text-decoration:none;cursor:pointer}
+.invite a:hover,.invite button:hover{border-color:var(--paper)}
+.projs{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
+.projs li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--fg) 12%,transparent);border-radius:14px;padding:12px 14px;min-width:0}
+.projs li div{min-width:0}
+.projs b{display:block;font:800 clamp(18px,4.8vw,24px)/1.1 var(--display);overflow-wrap:anywhere}
+.projs span{font-size:14px;opacity:.85}
+.projs em{font:700 11px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--acc);color:var(--bg);white-space:nowrap}
+.projs em.st-building,.projs em.st-retired{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.projs em.st-retired{opacity:.65}
+.builds{margin-top:20px;border:2px dashed #d9cdbb;border-radius:14px;padding:12px 14px}
+.builds summary{cursor:pointer;font-size:14px}
+.builds[open] summary{margin-bottom:10px}
+.projlist{display:grid;gap:10px;margin-bottom:10px}
+.proj{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"n s x" "d d d" "u u u";gap:6px;align-items:center;padding-bottom:10px;border-bottom:1px solid #e3d7c4}
+.proj .pname{grid-area:n}.proj .pdesc{grid-area:d}.proj .purl{grid-area:u}.proj .pstat{grid-area:s}.proj .prm{grid-area:x}
+.plink{display:inline-flex;margin-top:6px;font:700 13px var(--mono);color:var(--fg);text-decoration:underline;text-underline-offset:3px;pointer-events:auto;overflow-wrap:anywhere}
+.cardshare{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 42px);z-index:4;border:0;border-radius:999px;padding:10px 18px;background:var(--fg);color:var(--bg);font:700 14px var(--body);cursor:pointer;display:inline-flex;gap:8px;align-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);white-space:nowrap}
+.sheet .send{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sheet .send a,.sheet .send button{border:0;border-radius:999px;padding:9px 14px;font:700 14px var(--body);cursor:pointer;background:rgba(255,244,232,.14);color:#fff4e8;text-decoration:none}
+.proj input,.proj select{border:2px solid #d9cdbb;border-radius:10px;background:#fffaf2;padding:8px 10px;color:var(--ink);min-width:0;font-size:14px;width:100%}
+.proj input:focus,.proj select:focus{border-color:var(--ink);outline:none}
+.prm{border:0;background:transparent;cursor:pointer;font-size:18px;line-height:1;color:#6d5960;padding:6px}
+.launch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-radius:12px;padding:10px 14px;margin-bottom:22px;background:var(--legal);color:var(--ink);font:600 14px/1.4 var(--body)}
+.launch b{font:800 15px var(--display)}
+.launch .cd{font:700 13px var(--mono);letter-spacing:.04em;background:var(--ink);color:var(--legal);border-radius:8px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.challenge{border-radius:14px;background:var(--ink);color:var(--paper);padding:14px 16px;margin-bottom:18px;font-size:14px;line-height:1.45}
+.challenge b{font:800 18px/1.2 var(--display);display:block;margin-bottom:4px;color:var(--legal)}
+.vs{display:grid;grid-template-columns:1fr auto auto;gap:8px 14px;align-items:baseline;margin:14px 0 18px;font-variant-numeric:tabular-nums}
+.vs .h{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9ch}
+.vs span{font-size:15px}
+.vs b{font:800 clamp(24px,6vw,34px)/1 var(--display);text-align:right}
+.vs b.win{color:var(--acc)}
+.club{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 14px 6px 6px;background:var(--fg);color:var(--bg);font:700 14px var(--body);margin-bottom:16px}
+.club i{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:800 16px var(--display);font-style:normal;color:var(--bg)}
+.insights{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.insights li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:14px;align-items:baseline;border-top:1.5px solid color-mix(in srgb,var(--fg) 25%,transparent);padding-top:12px}
+.insights b{font:800 clamp(26px,7vw,38px)/1 var(--display);color:var(--acc)}
+.insights span{font-size:clamp(15px,3.8vw,18px);line-height:1.4}
+.plan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;counter-reset:p}
+.plan li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font:600 clamp(16px,4vw,20px)/1.35 var(--body)}
+.plan li::before{counter-increment:p;content:counter(p);width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font:800 18px var(--display)}
+.yoy{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
+.yoy b{font:800 clamp(64px,18vw,120px)/.9 var(--display);letter-spacing:-.04em}
+.yoy span{font:700 14px var(--mono);opacity:.8}
+#vidprev{width:min(100%,260px);border-radius:14px;background:#000}
+.remember{font-size:13px}
+.marquee{position:absolute;left:-10%;right:-10%;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:1;transform:rotate(-4deg);background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;padding:9px 0;pointer-events:none;box-shadow:0 12px 30px -14px rgba(0,0,0,.45)}
+.marquee div{display:inline-flex;animation:marq 16s linear infinite}
+.marquee span{font:800 22px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding-right:22px}
+.marquee span b{color:var(--acc);font-weight:800}
+@keyframes marq{to{transform:translateX(-50%)}}
+.slide.has-marquee{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 168px)}
+.huge{text-shadow:.045em .045em 0 var(--acc)}
+.slide.scroll{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 58px,#000 92px);mask-image:linear-gradient(to bottom,transparent 0,transparent 58px,#000 92px)}
+/* landing preview fan */
+.fan{position:relative;height:250px;margin:4px 0 30px;max-width:420px}
+.fan .cap{position:absolute;top:-2px;right:0;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pcard{position:absolute;top:18px;width:clamp(124px,38%,156px);aspect-ratio:9/13;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -20px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.pcard span{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.pcard b{font:800 clamp(30px,9vw,46px)/.9 var(--display);letter-spacing:-.04em}
+.pcard b.sm{font-size:clamp(20px,5.6vw,26px);line-height:1}
+.pcard i{font-style:normal;font-size:12px;line-height:1.3;opacity:.9}
+.pcard em{align-self:flex-start;font:700 12px var(--mono);font-style:normal;letter-spacing:.08em;border:2.5px solid currentColor;border-radius:6px;padding:2px 6px;transform:rotate(-10deg)}
+.pcard.m1{left:0;background:var(--stamp);color:#fff4e8;transform:rotate(-8deg)}
+.pcard.m2{left:31%;background:var(--violet);color:#f5f0ff;transform:rotate(-1deg) translateY(-8px);z-index:2}
+.pcard.m3{left:62%;background:var(--legal);color:var(--ink);transform:rotate(7deg)}
+.pcard.m3{align-items:flex-end;text-align:right}
+.pcard.m3 em{align-self:flex-end}
+@media (max-width:360px){.pcard{width:118px}.pcard.m2{left:28%}.pcard.m3{left:56%}}
+.fan:hover .m1{transform:rotate(-12deg) translateX(-10px)}.fan:hover .m3{transform:rotate(11deg) translateX(10px)}
+.jump{display:none}
+@media (max-width:860px){.jump{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--stamp);color:var(--paper);padding:13px 20px;font:800 17px var(--display);cursor:pointer;margin:0 0 26px}}
+/* data as art */
+.art{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pile{position:absolute;left:4%;right:4%;bottom:calc(env(safe-area-inset-bottom,0px) + 178px);height:44%}
+.pile i{position:absolute;font:800 clamp(30px,8.4vw,48px)/1 var(--display);font-style:normal;color:var(--fg);opacity:0;transform:translateY(-110vh) rotate(var(--r))}
+.pile i.a{color:var(--acc)}
+.on-screen .pile i{animation:drop .75s cubic-bezier(.3,1.35,.5,1) forwards}
+@keyframes drop{to{opacity:var(--o,.22);transform:translateY(0) rotate(var(--r))}}
+.echo{position:absolute;inset:-4% -30%;display:flex;flex-direction:column;justify-content:space-around;opacity:.16}
+.echo span{display:block;white-space:nowrap;font:800 clamp(90px,26vw,190px)/.85 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--fg);text-transform:uppercase;animation:slide-x 18s linear infinite alternate}
+.echo span:nth-child(even){animation-direction:alternate-reverse;-webkit-text-stroke-color:var(--acc)}
+@keyframes slide-x{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.bubbles{position:absolute;right:6%;top:13%;display:grid;gap:10px;justify-items:end;width:min(70%,300px)}
+.bubbles div{background:color-mix(in srgb,var(--fg) 14%,transparent);border-radius:18px 18px 4px 18px;padding:10px 14px;font:600 13px var(--body);color:var(--fg);opacity:0;transform:translateY(14px)}
+.bubbles div small{display:block;font:700 10px var(--mono);letter-spacing:.06em;opacity:.7;margin-top:3px;text-align:right}
+.on-screen .bubbles div{animation:ghostin 2.6s ease forwards}
+@keyframes ghostin{0%{opacity:0;transform:translateY(14px)}25%{opacity:.75;transform:none}100%{opacity:.2;transform:none}}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0 18px;max-width:420px}
+.tiles i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px/1 var(--display);font-style:normal;background:color-mix(in srgb,var(--fg) 18%,transparent);color:var(--fg);opacity:0;transform:scale(.4)}
+.tiles i.w{width:54px;height:54px;border-radius:12px;font-size:30px;background:#ffd23f;color:#1d0f14;box-shadow:0 0 0 4px rgba(255,210,63,.3),0 0 40px 8px rgba(255,210,63,.55)}
+.tiles i.q{width:54px;height:54px;border-radius:12px;font-size:26px;background:transparent;border:2.5px dashed var(--fg)}
+.tiles i.more{width:auto;padding:0 8px;font:700 12px var(--mono)}
+.on-screen .tiles i{animation:tile .35s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes tile{to{opacity:1;transform:none}}
+.cover{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;font:800 16px/1 var(--display);color:#fff4e8;position:relative;overflow:hidden;box-shadow:0 8px 16px -8px rgba(0,0,0,.5);align-self:center}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 45%)}
+.holo{position:relative;border-radius:24px;padding:22px 22px 20px;background:var(--fg);color:var(--bg);box-shadow:0 30px 60px -24px rgba(0,0,0,.6);transform:perspective(900px) rotateY(calc(var(--px,0) * 16deg)) rotateX(calc(var(--py,0) * -14deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:hidden;max-width:420px}
+.holo::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 30%,rgba(255,90,90,.35) 38%,rgba(255,220,90,.35) 44%,rgba(90,255,180,.35) 50%,rgba(90,160,255,.35) 56%,rgba(220,90,255,.35) 62%,transparent 70%);mix-blend-mode:color-dodge;animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
+.holo .top{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;opacity:.8}
+.holo .badge{margin:4px 0 14px;background:var(--acc);color:var(--fg)}
+.holo .big{font-size:clamp(40px,10.5vw,68px);margin-bottom:10px}
+.holo .say{font-size:clamp(17px,4.4vw,22px);margin:0}
+.holo .rising{margin-top:14px;padding-top:12px;border-top:1.5px dashed currentColor;opacity:.8}
+.wipe{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:circle(0% at var(--wx,85%) var(--wy,50%));animation:wipe .62s cubic-bezier(.65,0,.3,1) forwards,wipeout .35s .85s ease forwards}
+@keyframes wipe{to{clip-path:circle(150% at var(--wx,85%) var(--wy,50%))}}
+@keyframes wipeout{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pile i,.tiles i,.bubbles div{opacity:.22;transform:none}.tiles i{opacity:1}.holo,.echo span{animation:none;transform:none}.wipe{display:none}}
+/* L Quiz scratch-off */
+.guess button.picked{outline:3px solid var(--fg);outline-offset:3px}
+.scratch{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;min-height:128px;background:var(--fg);color:var(--bg);display:grid;place-items:center;text-align:center;padding:18px;touch-action:none;box-shadow:0 18px 36px -18px rgba(0,0,0,.55)}
+.scratch .ans b{display:block;font:800 clamp(34px,10vw,58px)/1 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
+.scratch .ans span{display:block;margin-top:6px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.reveal-btn{position:absolute;right:8px;bottom:8px;z-index:2;border:0;border-radius:999px;padding:6px 11px;font:700 11px var(--mono);letter-spacing:.06em;background:rgba(29,15,20,.78);color:#fff4e8;cursor:pointer}
+.qscore{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.qscore i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--fg) 25%,transparent)}
+.qscore i.ok{background:var(--acc)}.qscore i.no{background:var(--fg);opacity:.5}
+/* L scrapbook */
+.scrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin:14px 0 16px}
+.pol{position:relative;background:#fffaf2;color:#1d0f14;border-radius:3px;padding:7px 7px 9px;box-shadow:0 14px 24px -14px rgba(0,0,0,.6);transform:rotate(var(--r));opacity:0}
+.on-screen .pol{animation:polin .55s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes polin{from{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) * 3)) scale(1.1)}to{opacity:1;transform:rotate(var(--r))}}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--acc) 55%,rgba(255,255,255,.5));opacity:.85}
+.pol .ph{aspect-ratio:1;border-radius:2px;display:grid;place-items:center;color:#fff4e8;font:800 clamp(26px,8vw,40px)/1 var(--display);letter-spacing:-.03em}
+.pol .ph small{display:block;font:700 10px var(--mono);letter-spacing:.08em;margin-top:2px;opacity:.9}
+.pol .yr{font:800 15px var(--display);margin-top:6px}
+.pol .lab{font:600 10.5px/1.2 var(--body);opacity:.75}
+.pol.now{outline:3px solid var(--acc);outline-offset:3px}
+.pastgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;margin-top:8px}
+.pastgrid .h{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6d5960}
+.pastgrid b{font:800 15px var(--display)}
+.pastgrid input{border:2px solid #d9cdbb;border-radius:10px;background:#fffaf2;padding:7px 10px;color:var(--ink);min-width:0;width:100%;font-size:14px}
+.pastgrid input:focus{border-color:var(--ink);outline:none}
+canvas.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+@media (max-width:360px){.cover{width:40px;height:40px}.slide{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}.topbar>span:first-child{font-size:10px;letter-spacing:.1em}.legend b{font-size:28px}.toplist li{grid-template-columns:36px 1fr auto;gap:10px}.toplist .n{font-size:34px}}
+@media (max-height:700px){.huge{font-size:clamp(110px,30vw,180px)}.months{height:140px}.aura{width:min(100%,200px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.aura,.orb,.fluid i{animation:none}}
+</style>
+</head>
+<body>
+<main class="intake" id="intake">
+  <section class="intro">
+    <div class="launch" id="launch" hidden></div>
+    <div class="brand"><span class="mark">L</span>L Wrapped · <span id="yr">2026</span></div>
+    <h1>Your year in <em>rejections,</em> wrapped.</h1>
+    <p class="lede">LinkedIn shows the wins. This shows the rest: every no, every ghost, every final round that didn't land.</p>
+    <button class="jump" id="jump" type="button">Make mine <span aria-hidden="true">↓</span></button>
+    <div class="fan" aria-hidden="true"><span class="cap">Example cards</span>
+      <div class="pcard m1"><span>Total Ls taken</span><b>14</b><em>REJECTED</em></div>
+      <div class="pcard m2"><span>Your L club</span><b class="sm">Club Final Round</b><i>Role: Closer. You keep making it into the room.</i></div>
+      <div class="pcard m3"><span>L-to-W ratio</span><b>14:1</b><i>It took 14 Ls to get 1 W.</i></div>
+    </div>
+    <p class="manifesto">Behind every "thrilled to announce" is a pile of Ls nobody posts. Post yours. Someone scrolling past everyone's wins today needs to see it.</p>
+    <ol class="how">
+      <li><span><b>Search your inbox</b> for rejections, interviews and offers from this year.
+        <span class="search"><code id="q"></code><button class="mini" id="copyq" type="button">Copy search</button></span></span></li>
+      <li><span><b>Copy each email</b> into the box with <b>---</b> on its own line between emails, or drop .eml files on it.</span></li>
+      <li><span><b>Deleted them all?</b> No wahala. Tap <b>Just my numbers</b> and type them in.</span></li>
+    </ol>
+    <div class="privacy">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span><b>Nothing leaves this page.</b> There is no server and no tracking. Your emails are read by code running in your own browser, and they disappear when you close the tab.</span>
+    </div>
+    <div class="invite"><span>Know someone collecting Ls this year? Send it to them.</span><div class="links"><a id="i-wa" target="_blank" rel="noopener">WhatsApp</a><a id="i-x" target="_blank" rel="noopener">X</a><a id="i-li" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="i-copy">Copy link</button></div></div>
+  </section>
+
+  <form class="card" id="form" autocomplete="off" novalidate>
+    <div class="challenge" id="challenge" hidden></div>
+    <div class="tabs" role="tablist" aria-label="How do you want to make your Wrapped?">
+      <button type="button" role="tab" id="tab-emails" aria-selected="true" aria-controls="mode-emails">Paste emails<small>full story</small></button>
+      <button type="button" role="tab" id="tab-quick" aria-selected="false" aria-controls="mode-quick">Just my numbers<small>30 seconds</small></button>
+    </div>
+
+    <div id="mode-emails" role="tabpanel" aria-labelledby="tab-emails">
+      <label class="lbl" for="emails">Your emails</label>
+      <div class="dropzone" id="drop">
+        <textarea id="emails" spellcheck="false" placeholder="From: Brightloom Careers &lt;careers@brightloom.example&gt;
+Subject: Your application to Brightloom
+Date: Mar 14, 2026, 9:12 AM
+
+Hi Aliyah, thank you for applying... Unfortunately...
+---
+From: ...
+(paste the next one)"></textarea>
+      </div>
+      <div class="row">
+        <button type="button" class="ghost" id="sample">Try it with sample Ls</button>
+        <label class="ghost" for="files">Add .eml / .txt files</label>
+        <input type="file" id="files" accept=".eml,.txt,message/rfc822,text/plain" multiple hidden>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+      <div class="live" id="live" aria-live="polite"><span class="hint">Paste something and we'll show what we detect here.</span></div>
+      <div class="fields">
+        <div><label class="lbl" for="name">Name on your card</label><input id="name" maxlength="28" placeholder="Optional"></div>
+        <div><label class="lbl" for="total">Total applications sent</label><input id="total" type="number" min="0" max="5000" inputmode="numeric" placeholder="Optional, e.g. 80"><small>Lets us count who never replied.</small></div>
+      </div>
+      <label class="check"><input type="checkbox" id="hide" checked><span><b>Hide company names</b> in my Wrapped and share cards. Recommended before you post.</span></label>
+    </div>
+
+    <div id="mode-quick" role="tabpanel" aria-labelledby="tab-quick" hidden>
+      <p class="lbl">Your numbers for the year</p>
+      <div class="qgrid">
+        <div><label for="q-apps">Applications sent</label><input id="q-apps" type="number" min="0" max="5000" inputmode="numeric" placeholder="80"></div>
+        <div><label for="q-ls">Rejections (Ls)</label><input id="q-ls" type="number" min="0" max="5000" inputmode="numeric" placeholder="30"></div>
+        <div><label for="q-ghost">Ghosted (no reply)</label><input id="q-ghost" type="number" min="0" max="5000" inputmode="numeric" placeholder="auto"></div>
+        <div><label for="q-int">Interviews</label><input id="q-int" type="number" min="0" max="500" inputmode="numeric" placeholder="5"></div>
+        <div><label for="q-heart">Ls after an interview</label><input id="q-heart" type="number" min="0" max="500" inputmode="numeric" placeholder="3"></div>
+        <div><label for="q-off">Offers / acceptances</label><input id="q-off" type="number" min="0" max="100" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="fields">
+        <div><label class="lbl" for="q-name">Name on your card</label><input id="q-name" maxlength="28" placeholder="Optional"></div>
+        <div><label class="lbl" for="q-month">Worst month</label><select id="q-month" class="qsel"><option value="">Not sure</option></select></div>
+      </div>
+      <p class="lbl" style="margin-top:20px">Tap every line you got this year</p>
+      <div class="chips" id="q-phrases"></div>
+    </div>
+
+    <details class="builds" id="builds">
+      <summary><b>Built something this year?</b> Add your projects. The Ls don't cancel what you shipped.</summary>
+      <div class="projlist" id="projlist"></div>
+      <button type="button" class="ghost" id="addproj">+ Add a project</button>
+    </details>
+    <details class="builds" id="pastyears">
+      <summary><b>Add your past years</b> for your L scrapbook (optional). Roughly how many Ls and Ws did you get?</summary>
+      <div class="pastgrid" id="pastgrid"></div>
+    </details>
+    <label class="check remember"><input type="checkbox" id="remember"><span><b>Remember my numbers on this device</b> so next year's Wrapped can compare. Only the numbers are kept, never your emails.</span></label>
+    <div class="orbrow" aria-live="polite"><span class="orb" id="orb" aria-hidden="true"></span><div><b id="orbname">Your colours</b><span id="orbtxt">Your Wrapped gets its own colours from your numbers. Add some Ls to see them.</span></div></div>
+    <button class="go" id="go" type="submit" disabled>Wrap my Ls <span aria-hidden="true">→</span></button>
+    <div class="err" id="err"></div>
+  </form>
+</main>
+
+<section class="story" id="story" lang="en" hidden aria-roledescription="story">
+  <button class="navbtn prev" id="navprev" type="button" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="stage" id="stage">
+  <div class="fluid" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bars" id="bars"></div>
+  <div class="topbar"><span>L Wrapped · <span id="yr2">2026</span></span>
+    <span class="tools">
+      <button class="x" id="share" type="button" aria-label="Share this slide">Share</button>
+      <button class="x" id="close" type="button" aria-label="Close and go back"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+    </span></div>
+  <div class="paused" id="paused" hidden>PAUSED</div>
+  <button class="zone prev" id="prev" type="button" aria-label="Previous slide"></button>
+  <button class="zone next" id="next" type="button" aria-label="Next slide"></button>
+  <div class="slide" id="slide" aria-live="polite"></div>
+  <canvas class="confetti" id="confetti"></canvas>
+  <div class="tapnote" id="tapnote">Tap for next · hold to pause</div>
+  <button class="cardshare" id="cardshare" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Share this card</button>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Share this slide">
+    <div class="sheet-panel">
+      <img id="sheetimg" alt="Share card for this slide">
+      <div class="fmt" id="sheetfmt"></div>
+      <div class="actions"><button class="btn" id="sheetsave" type="button">Save image</button><button class="btn alt" id="sheetnative" type="button" hidden>Share…</button><button class="btn alt" id="sheetclose" type="button">Done</button></div>
+      <div class="send"><a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="sh-ig">Instagram</button><a id="sh-x" target="_blank" rel="noopener">X</a><a id="sh-li" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="sh-copy">Copy caption</button></div>
+      <p class="small">If Save doesn't work here, press and hold (or right-click) the image to save it.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  </div>
+  <button class="navbtn next" id="navnext" type="button" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const NOW_YEAR = new Date().getFullYear();
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= parsing ================= */
+function splitEmails(text){
+  text = text.replace(/\r\n?/g, '\n').trim();
+  if (!text) return [];
+  const SEP = /^\s*(?:-{3,}|={3,}|_{3,}|\*{3,})\s*$/m;
+  let parts;
+  if (SEP.test(text)) parts = text.split(new RegExp(SEP.source, 'm'));
+  else {
+    const lines = text.split('\n');
+    const isHdr = l => /^(from|subject|date|sent|to|cc)\s*:/i.test(l.trim());
+    const isStart = (l, i) => /^(from|subject)\s*:/i.test(l.trim()) && !(i > 0 && isHdr(lines[i-1]));
+    if (lines.filter(isStart).length >= 2) {
+      parts = []; let cur = [];
+      lines.forEach((l, i) => { if (isStart(l, i) && cur.join('').trim()) { parts.push(cur.join('\n')); cur = []; } cur.push(l); });
+      parts.push(cur.join('\n'));
+    } else parts = text.split(/\n[ \t]*\n[ \t]*\n+/);
+  }
+  return parts.map(p => p.trim()).filter(p => p.split(/\s+/).length >= 6);
+}
+
+function mkDate(y, mo, d, h, mi){
+  if (mo < 0 || mo > 11 || d < 1 || d > 31 || y < 1990 || y > 2100) return null;
+  const dt = new Date(y, mo, d, h == null ? 12 : h, mi || 0);
+  if (isNaN(dt)) return null;
+  dt.hasTime = h != null;
+  return dt;
+}
+function parseDate(s){
+  if (!s) return null;
+  s = s.replace(/\([^)]*\)/g, ' ');
+  let m, hh = null, mm = 0;
+  const tm = s.match(/\b(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp]\.?[Mm]\.?)?/);
+  if (tm) { hh = +tm[1]; mm = +tm[2]; if (tm[3]) { const pm = /p/i.test(tm[3]); if (pm && hh < 12) hh += 12; if (!pm && hh === 12) hh = 0; } if (hh > 23) hh = null; }
+  if ((m = s.match(/\b(\d{4})-(\d{2})-(\d{2})/))) return mkDate(+m[1], +m[2]-1, +m[3], hh, mm);
+  const mon = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+  if ((m = s.match(new RegExp('\\b' + mon + '\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(\\d{4}))?', 'i')))) return mkDate(m[3] ? +m[3] : NOW_YEAR, MONTHS.indexOf(m[1].toLowerCase()), +m[2], hh, mm);
+  if ((m = s.match(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + mon + ',?(?:\\s+(\\d{4}))?', 'i')))) return mkDate(m[3] ? +m[3] : NOW_YEAR, MONTHS.indexOf(m[2].toLowerCase()), +m[1], hh, mm);
+  if ((m = s.match(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\b/))) { let d = +m[1], mo = +m[2]; if (mo > 12 && d <= 12) [d, mo] = [mo, d]; return mkDate(+m[3], mo-1, d, hh, mm); }
+  return null;
+}
+
+function parseEmail(raw){
+  const lines = raw.split('\n');
+  const hdr = {};
+  const body = [];
+  lines.forEach((l, i) => {
+    const m = l.match(/^\s*(from|subject|date|sent|to|cc|reply-to)\s*:\s*(.*)$/i);
+    if (m && i < 14 && !hdr[m[1].toLowerCase()]) hdr[m[1].toLowerCase()] = m[2].trim();
+    else body.push(l);
+  });
+  let from = hdr.from || '';
+  if (!from) { const fl = lines.slice(0, 8).find(l => /<[^>\s]+@[^>\s]+>|^\S+@\S+\.\S+$/.test(l.trim())); if (fl) from = fl.trim(); }
+  let subject = hdr.subject || '';
+  if (!subject) { const first = lines.find(l => l.trim()); if (first && first.length < 140 && first.trim() !== from && !/^(hi|hello|dear)\b/i.test(first.trim())) subject = first.trim(); }
+  let date = parseDate(hdr.date || hdr.sent);
+  if (!date) for (const l of lines.slice(0, 10)) { if (/@/.test(l) && !/\d{1,2}:\d{2}/.test(l)) continue; const d = parseDate(l); if (d) { date = d; break; } }
+  const text = body.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return { raw, from, subject, date, text, all: (subject + '\n' + text) };
+}
+
+/* ================= classification ================= */
+const REJ = [
+  /\bunfortunately\b/i, /regret(?:fully)? to (?:inform|let you know|advise|tell)/i,
+  /\b(?:not|n't|unable to)\b[^.\n]{0,45}\b(?:move|moving|proceed|proceeding|progress|progressing|advance|advancing)\b[^.\n]{0,25}\b(?:forward|further|with your|to the next)/i,
+  /(?:move|moving|proceed|proceeding|go|going|continue|continuing) (?:forward )?with (?:other|another|a different|candidates)/i,
+  /other (?:candidates|applicants) (?:whose|who|that)/i,
+  /(?:have|has|were|was) not been (?:selected|successful|shortlisted|chosen|accepted)/i,
+  /(?:were|was|are) not (?:selected|successful|shortlisted|chosen|able to offer)/i,
+  /(?:unable|not able) to (?:offer|extend|move|proceed|accept)/i,
+  /(?:position|role|vacancy) has (?:now )?been filled/i,
+  /decided to (?:pursue|go with) (?:other|another)/i, /declin(?:e|ed) your application/i,
+  /will not be (?:moving|proceeding|offering|inviting|progressing)/i, /not (?:to )?(?:invite you|shortlist you|offer you)/i,
+  /could not (?:offer|accept|admit|fund)/i, /not been (?:awarded|admitted)/i,
+];
+const OFFER = [
+  /pleased to (?:offer|extend|inform you that you(?:'ve| have) been (?:selected|accepted|admitted|awarded))/i,
+  /offer (?:letter|of employment|of admission)/i, /(?:would|'d) (?:like|love) to (?:extend|make|offer) (?:you )?(?:an )?offer/i,
+  /you(?:'ve| have) been (?:selected|accepted|admitted|awarded)/i, /delighted to (?:offer|welcome|inform you that you)/i,
+  /welcome (?:aboard|to the team|to the (?:cohort|program|programme|fellowship))/i, /(?:excited|thrilled) to offer/i,
+];
+const CONGRATS = /\bcongratulations\b/i;
+const INTERVIEW = [/\binterview/i, /next (?:round|stage|step)s?\b/i, /schedule (?:a |some )?(?:call|chat|time|meeting|conversation)/i, /phone screen/i, /\bassessment\b/i, /coding (?:challenge|test|exercise)/i, /calendly|book a (?:time|slot)/i, /\bshortlisted\b/i, /your availability/i];
+const ACK = [/received your application/i, /thank you for (?:applying|your application|submitting)/i, /application (?:has been |was )?(?:received|submitted)/i, /(?:we'll|we will) (?:review|be in touch|get back)/i, /under review/i];
+const HEARTBREAK = /\binterview|speaking with (?:us|our|the)|meeting with (?:us|our|the)|(?:took|taking) the time to (?:speak|meet|chat|talk)|(?:our|your) conversations?\b|final (?:round|stage)|onsite|on-site|getting to know you|take-home|case study you/i;
+const BOT = /no-?reply|do-?not-?reply|notifications?@|mailer|@[\w.-]*(?:greenhouse|lever\.co|workday|myworkday|ashbyhq|smartrecruiters|icims|jobvite|bamboohr|workable|recruitee|teamtailor|breezy|successfactors|taleo|oraclecloud)/i;
+const BOT_BODY = /do not reply|this (?:mailbox|inbox|email address) is not monitored|automated (?:message|email)|automatically generated/i;
+const WARM = /\b(impressed|enjoyed|genuinely|truly|really|pleasure|talented|strong|loved|appreciate|grateful|admire|excited|thoughtful|incredible|wonderful|exceptional|remarkable|hope)\b/gi;
+
+const CLICHES = [
+  ['after careful consideration', /after (?:careful|much|thorough|thoughtful|very careful) (?:consideration|review|deliberation|thought)/i],
+  ['unfortunately', /\bunfortunately\b/i],
+  ['we regret to inform you', /regret(?:fully)? to (?:inform|let you know|advise|tell)/i],
+  ['other candidates', /other (?:candidates|applicants)/i],
+  ['a highly competitive pool', /\bcompetitive\b|(?:large|high|significant) (?:number|volume) of (?:qualified |strong |talented )?(?:applicants|applications|candidates)|overwhelming (?:response|number)/i],
+  ["we'll keep your CV on file", /keep (?:your )?(?:resume|cv|résumé|application|details|information|profile) on (?:file|record)|talent (?:pool|community|network)/i],
+  ['apply again in the future', /encourage you to (?:re-?apply|apply (?:again|for|to))|future (?:opportunities|openings|roles|positions|cohorts)/i],
+  ['we wish you the best', /wish(?:ing)? you (?:the |all the )?(?:very )?(?:best|success|luck)/i],
+  ['this was a difficult decision', /(?:difficult|tough|hard|not an easy|challenging) decision/i],
+  ['we were impressed', /(?:were|was|are) (?:really |very |truly |genuinely )?impressed/i],
+  ['at this time', /at this (?:time|point|stage)/i],
+  ['not the right fit', /not (?:the right |a (?:strong |good |close )?)?(?:fit|match)\b/i],
+  ['thank you for your interest', /thank you for (?:your )?interest/i],
+  ['the position has been filled', /(?:position|role) has (?:now )?been filled/i],
+];
+
+const KINDS = [
+  ['Internships', /\bintern(?:ship)?s?\b/i],
+  ['Fellowships', /\bfellowship/i],
+  ['Scholarships', /\bscholarship|bursary/i],
+  ['Grants & funding', /\bgrant\b|\bfunding\b/i],
+  ['Admissions', /\badmission|graduate (?:program|school)|master'?s program|phd program/i],
+  ['Programs & accelerators', /accelerator|bootcamp|\bcohort\b|residency|incubator|\bprogram(?:me)?\b/i],
+  ['Talks & conferences', /\bspeaker\b|talk proposal|call for (?:papers|proposals|speakers)|\bcfp\b|\babstract\b/i],
+];
+
+const GENERIC_DOMAIN = /^(?:gmail|googlemail|yahoo|outlook|hotmail|live|icloud|me|aol|proton|protonmail|greenhouse|greenhouse-mail|lever|hire|workday|myworkday|myworkdayjobs|ashbyhq|ashby|smartrecruiters|icims|jobvite|bamboohr|linkedin|indeed|workable|recruitee|teamtailor|breezy|breezyhr|jazzhr|applytojob|successfactors|taleo|oraclecloud|mail|email|notifications?|careers?|jobs|talent|recruiting|example)$/i;
+const NOT_NAMES = /^(?:we|thank|thanks|unfortunately|the|our|your|dear|hi|hello|this|position|role|team|after|please|regards|best|it|i|you|application|applying|interest|us|a|an)$/i;
+const LABEL_WORDS = /\b(?:careers?|recruit(?:ing|ment|ers?)?|talent(?: acquisition)?|hiring|jobs?|hr|people(?: team| ops)?|team|admissions?|selection|programs?|no-?reply|notifications?|via [\w .]+|support)\b/gi;
+
+function tidyName(n){
+  if (!n) return '';
+  n = n.replace(/["'“”]/g, '').replace(/\s+/g, ' ').replace(/[.,:;!?\-–|]+$/, '').trim();
+  n = n.replace(/^(?:the)\s+/i, '');
+  const words = n.split(' ');
+  while (words.length && NOT_NAMES.test(words[words.length-1])) words.pop();
+  while (words.length && NOT_NAMES.test(words[0])) words.shift();
+  n = words.join(' ').trim();
+  if (!n || n.length < 2 || n.length > 42 || /@/.test(n)) return '';
+  return n;
+}
+function companyOf(e){
+  const from = e.from || '';
+  const nameMatch = from.replace(/<[^>]*>/, '').replace(/["']/g, '').trim();
+  const fromLabeled = nameMatch && LABEL_WORDS.test(nameMatch);
+  LABEL_WORDS.lastIndex = 0;
+  if (nameMatch && !/@/.test(nameMatch)) {
+    const at = nameMatch.match(/\b(?:at|from|@)\s+([A-Z][\w&'.\- ]{1,40})$/);
+    if (at) { const n = tidyName(at[1].replace(LABEL_WORDS, '')); if (n) return n; }
+    if (fromLabeled) { const n = tidyName(nameMatch.replace(LABEL_WORDS, '').replace(/\s[-|–]\s*$/, '')); if (n) return n; }
+  }
+  const N = "([A-Z][\\w&'.\\-]*(?:\\s(?:[A-Z][\\w&'.\\-]*|&|of|and|for|de|la)){0,4})";
+  const pats = [
+    new RegExp("[Ii]nterest in (?:joining |working (?:at|with|for) |(?:a |the )?(?:[\\w/&,'\\- ]{2,60}? )?(?:role|position|opportunity|internship|program(?:me)?|fellowship|scholarship|job) (?:at|with) )" + N),
+    new RegExp("(?:applying|applied|application) (?:to|at|with) (?:the )?" + N),
+    new RegExp(N + " (?:Recruiting|Recruitment|Talent(?: Acquisition)?|Hiring|Careers|People|HR|Admissions|Selection|Programs?) (?:Team|Committee|Office|Panel)"),
+    new RegExp("(?:everyone|all of us|team|us|role|position) at " + N),
+    new RegExp("joining " + N),
+  ];
+  const subjClean = (e.subject || '').replace(/^(?:(?:re|fwd?|fw)\s*:\s*)+/i, '');
+  for (const src of [subjClean, e.text]) for (const p of pats) { const m = (src || '').match(p); if (m) { const n = tidyName(m[1]); if (n && !/^(?:Unfortunately|Thank|We)/.test(n)) return n; } }
+  const subj = subjClean.match(/^([A-Z][\w&'.\- ]{1,36}?)\s*(?:[-|:–]|application|update)/i);
+  if (subj) { const n = tidyName(subj[1].replace(LABEL_WORDS, '')); if (n && !/^your\b/i.test(n)) return n; }
+  const dm = from.match(/@([\w.-]+)/);
+  if (dm) {
+    const labels = dm[1].toLowerCase().split('.').filter(Boolean);
+    if (labels.length >= 2) {
+      let core = labels[labels.length - 2];
+      if (/^(?:co|com|ac|org|gov|edu)$/.test(core) && labels.length >= 3) core = labels[labels.length - 3];
+      if (!GENERIC_DOMAIN.test(core)) return core.charAt(0).toUpperCase() + core.slice(1);
+    }
+  }
+  return '';
+}
+function roleOf(e){
+  const s = e.subject + '\n' + e.text;
+  const pats = [
+    /(?:for|to|in) (?:the |our |a |an )?(?:position of |role of )?([A-Z][\w/&,'().+\- ]{2,58}?) (?:position|role|opening|vacancy|internship|programme|program|fellowship|scholarship|opportunity)\b/,
+    /(?:application|applying|applied) for (?:the )?([\w/&'().+\- ]{3,58}?)(?: position| role| at |[.,\n])/i,
+  ];
+  for (const p of pats) { const m = s.match(p); if (m) { const r = m[1].replace(/^(?:the|a|an|our)\s+/i, '').trim(); if (r.length >= 3 && !/^(?:this|that|your|our)$/i.test(r)) return r; } }
+  return '';
+}
+function keySentence(text){
+  const sents = text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
+  const hit = sents.find(s => REJ.some(r => r.test(s))) || sents.find(s => s.length > 40) || sents[0] || '';
+  const clean = hit.replace(/[\w.+-]+@[\w.-]+/g, '[email]').trim();
+  return clean.length > 220 ? clean.slice(0, 217).replace(/\s\S*$/, '') + '…' : clean;
+}
+const wc = s => (s.match(/\b[\w'’-]+\b/g) || []).length;
+
+function classify(e){
+  const t = e.all;
+  const rej = REJ.filter(r => r.test(t)).length;
+  const offerStrong = OFFER.filter(r => r.test(t)).length;
+  const interview = INTERVIEW.filter(r => r.test(t)).length;
+  const ack = ACK.filter(r => r.test(t)).length;
+  const offer = offerStrong + (CONGRATS.test(t) && !interview ? 1 : 0);
+  if (offer && (rej === 0 || (offerStrong >= 2 && rej <= 1))) return 'offer';
+  if (rej) return 'L';
+  if (interview) return 'interview';
+  if (ack) return 'pending';
+  return 'unknown';
+}
+
+/* ================= sample data (fictional companies, .example domains) ================= */
+const SAMPLE = `From: Brightloom Careers <no-reply@brightloom.example>
+Subject: Your application to Brightloom
+Date: Jan 19, 2026, 11:42 PM
+
+Hi there,
+Thank you for your interest in the Junior Robotics Engineer position at Brightloom. After careful consideration, we have decided to move forward with other candidates whose experience more closely matches our needs at this time.
+We will keep your CV on file and encourage you to apply for future opportunities.
+We wish you the best in your search.
+The Brightloom Talent Team
+---
+From: Quillstack Labs Recruiting <recruiting@quillstack.example>
+Subject: Update on your application
+Date: Feb 3, 2026, 3:07 AM
+
+Hello,
+We received a highly competitive pool of applicants for the Embedded Systems Intern role. Unfortunately, you have not been selected to proceed to the next stage.
+Best of luck.
+---
+From: Paperplane Health <talent@paperplane.example>
+Subject: Paperplane Health - Data Analyst Intern
+Date: Mar 10, 2026, 2:15 PM
+
+Hi Aliyah,
+Thank you so much for taking the time to speak with us during your interview last week. We genuinely enjoyed getting to know you and were really impressed by your project on urban mobility sensors.
+This was a difficult decision, but unfortunately we have decided to proceed with another candidate for the Data Analyst Intern position.
+We truly hope our paths cross again and wish you all the best.
+Warmly, Tola from Paperplane Health
+---
+From: Orbital Fern Fellowship <noreply@orbitalfern.example>
+Subject: Orbital Fern Fellowship 2026 decision
+Date: Mar 28, 2026, 9:00 AM
+
+Dear Applicant,
+We regret to inform you that your application to the Orbital Fern Fellowship has not been successful. We received an overwhelming number of applications this year.
+We encourage you to apply again for future cohorts.
+---
+From: Kettlekite Studio <jobs@kettlekite.example>
+Subject: Re: Hardware Prototyping Assistant
+Date: Apr 6, 2026, 7:51 AM
+
+Thanks for applying. The position has been filled.
+---
+From: Lumen Ridge Scholarship <admissions@lumenridge.example>
+Subject: Lumen Ridge STEM Scholarship
+Date: Apr 22, 2026, 1:30 PM
+
+Dear Aliyah,
+Thank you for your interest in the Lumen Ridge STEM Scholarship. After careful review, we are unable to offer you an award this cycle. The competition was exceptionally strong.
+We wish you success in your studies.
+---
+From: Brightloom Careers <no-reply@brightloom.example>
+Subject: Your application to Brightloom
+Date: May 5, 2026, 10:12 AM
+
+Thank you for your interest in the Automation Engineering Intern position at Brightloom. After careful consideration, we will not be moving forward with your application at this time. We will keep your CV on file.
+---
+From: Cobaltwing Robotics <careers@cobaltwing.example>
+Subject: Interview invitation - Robotics Software Intern
+Date: May 14, 2026, 4:40 PM
+
+Hi Aliyah,
+Thanks for applying to Cobaltwing Robotics! We'd love to schedule a call to talk about the Robotics Software Intern role. Please share your availability for next week, or book a time using the link below.
+---
+From: Cobaltwing Robotics <careers@cobaltwing.example>
+Subject: Cobaltwing Robotics - next steps
+Date: Jun 2, 2026, 6:05 PM
+
+Hi Aliyah,
+Thank you for completing the final round and for the time you spent with our team. Unfortunately, we have decided not to move forward. You were a strong candidate and this was not an easy decision.
+Best, the Cobaltwing team
+---
+From: Saltmarsh Accelerator <hello@saltmarsh.example>
+Subject: Saltmarsh Accelerator Cohort 7
+Date: Jun 2, 2026, 11:58 PM
+
+Hi,
+Unfortunately we are not able to offer you a place in Cohort 7 of the Saltmarsh Accelerator program. We wish you the best.
+---
+From: Tidewell Energy <noreply@tidewell.example>
+Subject: Your Tidewell Energy application
+Date: Jul 7, 2026, 2:22 AM
+
+Thank you for applying to Tidewell Energy. Unfortunately, we have decided to move forward with other candidates. Please do not reply to this email; this mailbox is not monitored.
+---
+From: Brightloom Careers <no-reply@brightloom.example>
+Subject: Your application to Brightloom
+Date: Aug 18, 2026, 9:30 AM
+
+Thank you for your interest in the Graduate Trainee position at Brightloom. Unfortunately, we will not be progressing your application. We wish you the best.
+---
+From: Marigold Systems <people@marigold.example>
+Subject: Marigold Systems - Hardware Intern
+Date: Sep 9, 2026, 1:10 PM
+
+Hi Aliyah,
+We were impressed by your background, but unfortunately the role is no longer a match for where the team is headed. We'll keep your details in our talent pool.
+---
+From: Northgate Dev Summit <speakers@northgate.example>
+Subject: Talk proposal decision
+Date: Sep 30, 2026, 8:15 PM
+
+Thank you for submitting a talk proposal to Northgate Dev Summit. We received a large number of strong proposals and regret to inform you that your talk was not selected this year.
+---
+From: Fernhill Institute <selection@fernhill.example>
+Subject: Fernhill AI Residency
+Date: Oct 21, 2026, 10:00 AM
+
+Dear Aliyah,
+Congratulations! We are delighted to offer you a place in the 2027 Fernhill AI Residency program. Your offer letter is attached. Welcome to the cohort!
+---
+From: Quillstack Labs Recruiting <recruiting@quillstack.example>
+Subject: Update on your application
+Date: Nov 4, 2026, 3:33 AM
+
+Unfortunately, after careful consideration we are unable to move forward with your application for the Firmware Engineer role at this time.`;
+
+/* ================= stats ================= */
+const TIERS = ['Paper', 'Leather', 'Kevlar', 'Titanium', 'Vibranium'];
+const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+
+function statsFromEmails(text, total, hide){
+  const emails = splitEmails(text).map(parseEmail);
+  emails.forEach(e => {
+    e.kind = classify(e); e.company = companyOf(e); e.role = roleOf(e); e.words = wc(e.text);
+    e.bot = BOT.test(e.from) || BOT_BODY.test(e.text);
+    e.heartbreak = e.kind === 'L' && HEARTBREAK.test(e.all);
+    e.warm = (e.text.match(WARM) || []).length;
+    e.type = (KINDS.find(([, r]) => r.test(e.all)) || ['Jobs'])[0];
+  });
+  const by = k => emails.filter(e => e.kind === k);
+  const Ls = by('L'), unknown = by('unknown');
+  const S = { mode: 'emails', hide, emailsFound: emails.length, nL: Ls.length, nI: by('interview').length, nO: by('offer').length, nP: by('pending').length, nUnknown: unknown.length };
+  S.responses = emails.length - unknown.length;
+  S.total = +total || 0;
+  S.ghosted = S.total > S.responses ? S.total - S.responses : 0;
+  S.companies = [...new Set(emails.map(e => e.company).filter(Boolean))];
+  const mask = s => { if (!hide || !s) return s; let o = s; S.companies.forEach(c => { o = o.replace(new RegExp(c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '[company]'); }); return o; };
+  const co = c => hide ? null : (c || null);
+
+  const dated = emails.filter(e => e.date);
+  const yc = {}; dated.forEach(e => yc[e.date.getFullYear()] = (yc[e.date.getFullYear()] || 0) + 1);
+  S.year = +(Object.entries(yc).sort((a, b) => b[1] - a[1])[0] || [NOW_YEAR])[0];
+  const datedL = Ls.filter(e => e.date);
+  if (datedL.length >= 2) {
+    S.months = Array(12).fill(0); datedL.forEach(e => S.months[e.date.getMonth()]++);
+    S.peakMonth = S.months.indexOf(Math.max(...S.months));
+    S.monthKinds = Array.from({ length: 12 }, () => ({ L: 0, I: 0, O: 0, H: 0 }));
+    dated.filter(e => e.date.getFullYear() === S.year).forEach(e => { const m = S.monthKinds[e.date.getMonth()]; if (e.kind === 'L') { m.L++; if (e.heartbreak) m.H++; } if (e.kind === 'interview') m.I++; if (e.kind === 'offer') m.O++; });
+  } else S.peakMonth = -1;
+  if (datedL.length >= 3) { S.days = Array(7).fill(0); datedL.forEach(e => S.days[e.date.getDay()]++); S.peakDay = S.days.indexOf(Math.max(...S.days)); } else S.peakDay = -1;
+  S.weekendL = datedL.filter(e => [0, 6].includes(e.date.getDay())).length;
+  const timed = datedL.filter(e => e.date.hasTime);
+  const odd = timed.slice().sort((a, b) => { const sc = d => { const h = d.date.getHours() + d.date.getMinutes() / 60; return Math.min(Math.abs(h - 3), 24 - Math.abs(h - 3)); }; return sc(a) - sc(b); })[0];
+  if (odd) S.oddHour = { date: odd.date, company: co(odd.company) };
+
+  S.cliches = CLICHES.map(([label, rx]) => ({ label, n: Ls.filter(e => rx.test(e.all)).length })).filter(c => c.n > 0).sort((a, b) => b.n - a.n);
+  S.unf = Ls.reduce((n, e) => n + (e.all.match(/\bunfortunately\b/gi) || []).length, 0);
+  const kinds = {}; emails.filter(e => e.kind !== 'unknown').forEach(e => kinds[e.type] = (kinds[e.type] || 0) + 1);
+  S.kinds = Object.entries(kinds).sort((a, b) => b[1] - a[1]);
+  const cc = {}, cn = {};
+  Ls.forEach(e => { if (!e.company) return; const k = e.company.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(inc|ltd|llc|limited|plc)$/, ''); cc[k] = (cc[k] || 0) + 1; cn[k] = e.company; });
+  const rep = Object.entries(cc).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1])[0];
+  if (rep) S.repeat = { name: co(cn[rep[0]]), n: rep[1] };
+  const cold = Ls.filter(e => e.words >= 8).sort((a, b) => a.words - b.words)[0];
+  if (cold) S.coldest = { company: co(cold.company), words: cold.words, quote: mask(keySentence(cold.text)), role: hide ? '' : cold.role, date: cold.date };
+  const warm = Ls.filter(e => e !== cold).sort((a, b) => (b.warm - a.warm) || (b.words - a.words))[0];
+  if (warm && warm.warm >= 2) S.warmest = { company: co(warm.company), words: warm.words, warm: warm.warm, quote: mask(keySentence(warm.text)) };
+  S.Lwords = Ls.reduce((n, e) => n + e.words, 0);
+  S.bot = Ls.filter(e => e.bot).length;
+  const hb = Ls.filter(e => e.heartbreak);
+  S.heart = hb.length; S.heartCo = hb[0] ? co(hb[0].company) : null;
+  S.bingoHits = new Set(S.cliches.map(c => c.label));
+  const tally = arr => { const m = {}; arr.forEach(k => { if (!k) return; const key = k.toLowerCase().replace(/\s+/g, ' '); m[key] = m[key] || { name: k, n: 0 }; m[key].n++; }); return Object.values(m).sort((a, b) => b.n - a.n).slice(0, 5); };
+  S.topRoles = tally(Ls.map(e => e.role));
+  S.topCompanies = hide ? [] : tally(Ls.map(e => e.company));
+  S.projects = readProjects(); S.naija = true; S.past = readPast();
+  return S;
+}
+
+function statsFromQuick(){
+  const v = id => { const x = $(id).value.trim(); return x === '' ? null : Math.max(0, Math.round(+x) || 0); };
+  const S = { mode: 'quick', hide: true, year: NOW_YEAR };
+  S.total = v('#q-apps') || 0; S.nL = v('#q-ls') || 0; S.nI = v('#q-int') || 0; S.nO = v('#q-off') || 0; S.heart = Math.min(v('#q-heart') || 0, S.nL); S.nP = 0;
+  const g = v('#q-ghost');
+  S.ghosted = g != null ? g : Math.max(0, S.total - S.nL - S.nO - Math.max(0, S.nI - S.heart));
+  S.responses = S.nL + S.nI + S.nO;
+  S.peakMonth = $('#q-month').value === '' ? -1 : +$('#q-month').value;
+  S.picked = [...document.querySelectorAll('#q-phrases input:checked')].map(i => i.value);
+  S.cliches = S.picked.map(label => ({ label, n: null }));
+  S.bingoHits = new Set(S.picked);
+  S.kinds = []; S.bot = null; S.Lwords = null; S.unf = 0; S.peakDay = -1; S.weekendL = 0; S.topRoles = []; S.topCompanies = [];
+  S.projects = readProjects(); S.naija = true; S.past = readPast();
+  return S;
+}
+
+function enrich(S){
+  const nL = S.nL;
+  S.tier = nL >= 50 ? 4 : nL >= 30 ? 3 : nL >= 15 ? 2 : nL >= 5 ? 1 : 0;
+  // personalities, in priority order
+  const N = (ng, en) => S.naija ? ng : en;
+  const projects = S.projects || [], nProj = projects.length;
+  S.nProj = nProj; S.shipped = projects.filter(p => p.status === 'shipped').length;
+  const P = [];
+  if ((S.total || 0) >= 50) P.push({ key: 'motion', name: N('Pure Motion', 'The Relentless'), theme: 't-red', icon: 'flame', line: N(`${S.total} applications. Na pure motion. Executions only, no long talk.`, `${S.total} applications. You don't shoot your shot. You empty the clip.`) });
+  if (S.nO) P.push({ key: 'plot', name: 'The Plot Twist', theme: 't-legal', icon: 'star', line: N(`${plural(nL, 'L')}, then the W landed. Testimony! The Ls were just the trailer.`, `Took ${plural(nL, 'L')} and still walked out with ${S.nO === 1 ? 'a W' : S.nO + ' Ws'}. The rejections were just the trailer.`) });
+  if (S.heart >= 3 || (nL >= 4 && S.heart / nL >= 0.35)) P.push({ key: 'final', name: 'Final Round Regular', theme: 't-pink', icon: 'heart', line: N(`You made it into the room ${plural(S.heart, 'time')}. E remain small. You're very close.`, `You made it into the room ${plural(S.heart, 'time')}. You're close, and it shows.`) });
+  if (nProj >= 2) P.push({ key: 'builder', name: 'The Builder', theme: 't-moss', icon: 'code', line: N(`${nProj} projects while the Ls were landing. Rejection no stop the building.`, `${nProj} projects built while the Ls kept landing. Rejection never stopped the building.`) });
+  if (S.ghosted && S.ghosted >= nL) P.push({ key: 'ghost', name: 'Ghost Whisperer', theme: 't-violet', icon: 'ghost', line: N(`${S.ghosted} applications: seen, no reply. E choke. At least rejection na closure.`, `${S.ghosted} applications never got a reply at all. At least a rejection is closure.`) });
+  if (S.bot != null && nL >= 4 && S.bot / nL >= 0.5) P.push({ key: 'algo', name: "The Algorithm's Nemesis", theme: 't-paper', icon: 'robot', line: N(`${Math.round(S.bot / nL * 100)}% of your Ls na robot send am. No human don look your CV well yet.`, `${Math.round(S.bot / nL * 100)}% of your Ls came from a no-reply inbox. Software keeps saying no. A human hasn't had a proper look yet.`) });
+  if (S.repeat) P.push({ key: 'loyal', name: 'The Loyal One', theme: 't-violet', icon: 'loop', line: `${S.repeat.name || 'One company'} turned you down ${S.repeat.n} times and you kept coming back. That's commitment.` });
+  if (nL >= 30) P.push({ key: 'fra', name: N('Almost Fra', 'Rejection Connoisseur'), theme: 't-moss', icon: 'crown', line: N(`${nL} Ls. You almost fra this year alone, but you held it down.`, `${nL} Ls. You can tell a template rejection from a personal one by the first line.`) });
+  if (nL >= 1 && nL <= 4) P.push({ key: 'fresh', name: 'Fresh Recruit', theme: 't-paper', icon: 'seed', line: N(`${plural(nL, 'L')} so far. Lock in. Everybody start from somewhere.`, `${plural(nL, 'L')} so far. Everyone's L count starts somewhere. Yours just started.`) });
+  if (nL === 0) P.push({ key: 'untouched', name: 'Untouched', theme: 't-paper', icon: 'seed', line: `Zero Ls detected. Either you're winning or you haven't started shooting yet.` });
+  P.push({ key: 'collector', name: 'Professional L Collector', theme: 't-red', icon: 'stack', line: N(`Every L is a rep, and you got ${nL} in. No dulling.`, `Every L is a rep, and you got ${nL} of them in. That's what shooting your shot looks like.`) });
+  S.persona = P[0]; S.rising = P.find(p => p !== P[0] && p.key !== 'collector') || null;
+
+  // aura
+  const A = [
+    ['Relentless', '#e8392b', nL, 'you kept applying no matter what'],
+    ['Haunted', '#b9a6ff', S.ghosted * 0.8, 'silence followed you around'],
+    ['Tender', '#ff9ecf', S.heart * 3, 'you got close enough for it to hurt'],
+    ['Breakthrough', '#ffd23f', S.nO * 8, 'a W broke through anyway'],
+    ['Main Character', '#7b61ff', S.nI * 2.5, 'you kept landing in the interview room'],
+    ['Algorithm-Proof', '#4fb3ff', (S.bot || 0) * 1.1, 'software said no and you ignored it'],
+    ['Unbothered', '#2bb37f', S.tier * 3 + 1, 'the Ls roll right off you'],
+    ['Builder', '#14b8a6', (S.projects || []).length * 6, 'you kept shipping anyway'],
+  ].filter(a => a[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
+  while (A.length < 3) A.push(['Unbothered', '#2bb37f', 0, 'the Ls roll right off you'].slice());
+  S.aura = A;
+
+  // eras (needs dated emails)
+  if (S.monthKinds) {
+    const mk = S.monthKinds, max = Math.max(...mk.map(m => m.L), 1);
+    const active = mk.map((m, i) => (m.L + m.I + m.O) ? i : -1).filter(i => i >= 0);
+    if (active.length >= 2) {
+      const label = m => m.O ? 'Comeback Era' : m.H ? 'So-Close Era' : m.I ? 'Main Character Era' : m.L >= Math.max(2, max * .75) ? 'Character Development Era' : m.L ? 'Shooting My Shot Era' : 'Quiet Era';
+      const segs = [];
+      for (let i = active[0]; i <= active[active.length - 1]; i++) { const l = label(mk[i]); const last = segs[segs.length - 1]; if (last && last.name === l) last.to = i; else segs.push({ name: l, from: i, to: i }); }
+      const DESC = { 'Comeback Era': 'the W showed up', 'So-Close Era': 'made it to the room, got the L anyway', 'Main Character Era': 'interview invites rolling in', 'Character Development Era': 'the Ls arrived in bulk', 'Shooting My Shot Era': 'steady Ls, steady applying', 'Quiet Era': 'nobody wrote back' };
+      S.eras = segs.filter(s => s.name !== 'Quiet Era' || s.to - s.from >= 1).slice(-5).map(s => ({ ...s, desc: DESC[s.name] }));
+    }
+  }
+  // bingo: 14 clichés + ghosted + FREE
+  const cells = CLICHES.map(c => ({ label: c[0], hit: S.bingoHits.has(c[0]) }));
+  cells.splice(5, 0, { label: 'FREE: applied anyway', hit: true, free: true });
+  cells.push({ label: 'got ghosted', hit: S.ghosted > 0 });
+  S.bingo = cells;
+  const g = i => cells[i].hit, lines = [];
+  for (let r = 0; r < 4; r++) { lines.push([0, 1, 2, 3].map(c => r * 4 + c)); lines.push([0, 1, 2, 3].map(c => c * 4 + r)); }
+  lines.push([0, 5, 10, 15], [3, 6, 9, 12]);
+  S.bingoLines = lines.filter(l => l.every(g)).length;
+  S.bingoCount = cells.filter(c => c.hit && !c.free).length;
+  S.readMins = S.Lwords ? S.Lwords / 230 : null;
+  // club: one of six, with a role that grows with your thick-skin tier
+  const ck = S.nO ? 'testimony' : nProj >= 2 ? 'builders' : (S.heart >= 2 || (nL >= 4 && S.heart / nL >= .3)) ? 'final' : (S.ghosted >= 5 && S.ghosted >= nL) ? 'ghosted' : ((S.total || 0) >= 30 || nL >= 15) ? 'motion' : 'fresh';
+  const C = CLUBS[ck];
+  S.club = { key: ck, ...C, role: C.roles[S.tier >= 3 ? 2 : S.tier >= 2 ? 1 : 0] };
+  // takeaways and next year's plan
+  const I = [], PL = [], rooms = (S.nI || 0) + (S.heart || 0), nextYr = (S.year || NOW_YEAR) + 1;
+  if (S.total && rooms) { const r = Math.round(rooms / S.total * 100); I.push({ big: `${r}%`, text: `of your applications got you into an interview (${rooms} of ${S.total}).` }); if (r < 10) PL.push('Send fewer, sharper applications. Rewrite the top third of your CV for each role.'); }
+  if (rooms && S.nO) I.push({ big: `1 in ${Math.max(1, Math.round(rooms / S.nO))}`, text: 'of your interviews turned into an offer.' });
+  if (S.heart >= 2 || (rooms && S.heart / rooms >= .5)) { I.push({ big: String(S.heart), text: 'Ls came after the interview. You get into the room; closing is the next skill.' }); PL.push('After every interview L, ask for feedback. One honest reply is worth ten applications.'); PL.push('Practise five stories (a win, a failure, a conflict, a time you led, a lesson) until they are tight.'); }
+  if (S.total && S.ghosted / S.total >= .3) { I.push({ big: `${Math.round(S.ghosted / S.total * 100)}%`, text: 'of your applications never got a reply. Cold applying is mostly silence.' }); PL.push('Get referrals: message two people at a company before you apply there.'); }
+  if (S.bot && nL && S.bot / nL >= .4) { I.push({ big: `${Math.round(S.bot / nL * 100)}%`, text: 'of your Ls were automated. Software is screening you before a human reads you.' }); PL.push('Mirror the keywords in each job description so the screening software lets you through.'); }
+  if (S.kinds && S.kinds.length > 1) I.push({ big: S.kinds[0][0], text: `brought you the most replies (${S.kinds[0][1]}). That is where you are most visible.` });
+  if (S.peakMonth >= 0) { I.push({ big: MONTH_NAMES[S.peakMonth].slice(0, 3), text: 'was your heaviest month for Ls.' }); PL.push(`Start your ${nextYr} applications a month before ${MONTH_NAMES[S.peakMonth]}, so you are early, not rushed.`); }
+  if (nProj) { I.push({ big: String(nProj), text: `project${nProj > 1 ? 's' : ''} built. That is proof of work most applicants don't have.` }); PL.push(`Put ${projects[0].name} at the top of your CV with a link, not at the bottom.`); }
+  if (!I.length) I.push({ big: String(nL), text: `Ls in ${S.year || NOW_YEAR}. Every one of them is data about what to change next.` });
+  ['Track every application in one sheet, so next year\'s Wrapped is even sharper.', 'Post your Ls. Someone in your network might have the referral you need.', 'Keep applying. The Ls are the price of the W.'].forEach(x => PL.push(x));
+  S.insights = I.slice(0, 3); S.plan = [...new Set(PL)].slice(0, 3);
+  return S;
+}
+
+/* ================= clubs ================= */
+const CLUBS = {
+  motion: { name: 'Club Motion', roles: ['Runner', 'Executor', 'Captain'], theme: 't-red', line: 'For people who apply like it is a full-time job. Executions only.' },
+  ghosted: { name: 'Club Ghosted', roles: ['Waiter', 'Lookout', 'Night Watch'], theme: 't-violet', line: 'Seen, no reply. You check your inbox like it owes you money.' },
+  final: { name: 'Club Final Round', roles: ['Contender', 'Closer', 'Almost Champion'], theme: 't-pink', line: 'You keep making it into the room. The door is next.' },
+  builders: { name: 'Club Builders', roles: ['Tinkerer', 'Architect', 'Founder Energy'], theme: 't-moss', line: 'Rejected by day, shipping by night.' },
+  fresh: { name: 'Club Fresh Start', roles: ['Recruit', 'Rookie', 'Rising'], theme: 't-paper', line: 'Just getting started. Everyone in Club Motion started here.' },
+  testimony: { name: 'Club Testimony', roles: ['Headliner', 'Headliner', 'Main Stage'], theme: 't-legal', line: 'The Ls came, then the W landed. Testimony.' },
+};
+
+/* ================= L Party: compare with a friend (numbers only, carried in the link) ================= */
+const VS_FIELDS = ['nL', 'nI', 'nO', 'ghosted', 'heart', 'total', 'nProj'];
+const vsName = S => ((S.name || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16)) || 'Friend';
+function encodeVs(S){ return `vs-${vsName(S)}-${VS_FIELDS.map(k => Math.max(0, Math.round(S[k] || 0)).toString(36)).join('-')}-${S.persona.key}`; }
+function decodeVs(h){
+  const m = /^#?vs-([A-Za-z0-9]{1,16})-((?:[0-9a-z]{1,4}-){7})([a-z]{2,12})$/.exec(h || '');
+  if (!m) return null;
+  const nums = m[2].split('-').filter(Boolean).map(x => parseInt(x, 36));
+  const c = { name: m[1] === 'Friend' ? 'Your friend' : m[1], personaKey: m[3] };
+  VS_FIELDS.forEach((k, i) => c[k] = nums[i] || 0);
+  return c;
+}
+const CHALLENGER = decodeVs(location.hash);
+
+/* ================= launch countdown ================= */
+const LAUNCH = new Date('2026-12-01T00:00:00+01:00'); // L Wrapped drop day (WAT)
+
+/* ================= last year's numbers (this device only, opt-in) ================= */
+const HISTORY_KEY = 'lwrapped-history';
+function readHistory(){ try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}') || {}; } catch { return {}; } }
+function saveHistory(S){ try { const h = readHistory(); h[S.year] = { nL: S.nL, nI: S.nI, nO: S.nO, ghosted: S.ghosted, heart: S.heart, total: S.total, nProj: S.nProj || 0 }; localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch {} }
+
+/* ================= posts ================= */
+function posts(S){
+  const yr = S.year, top = S.cliches[0], nL = S.nL;
+  const facts = [];
+  if (S.ghosted) facts.push(`${plural(S.ghosted, 'application')} that never got a reply`);
+  if (S.heart) facts.push(`${S.heart} that ended after the interview, which honestly stung the most`);
+  const vulnerable = [
+    `Here's what my LinkedIn didn't show this year.`,
+    ``,
+    `${plural(nL, 'rejection')}${facts.length ? '. ' + facts.join('. ') : ''}.`,
+    S.nO ? `\nAnd yes, ${S.nO === 1 ? 'one offer' : S.nO + ' offers'} at the end. But the post you saw took one day. The rejections took the rest of the year.` : `\nNo big announcement yet. Just a lot of trying.`,
+    ``,
+    `I'm sharing this because this feed mostly shows wins, and that can make everyone else feel like they're failing. They're not. A no just means you tried.`,
+    ``,
+    S.nProj ? `\nI also built ${plural(S.nProj, 'project')} this year. The Ls didn't stop the building:\n${S.projects.map(p => `• ${p.name}${p.desc ? ': ' + p.desc : ''}${p.url ? ` (try it: ${p.url})` : ''}`).join('\n')}` : null,
+    ``,
+    `If you collected Ls this year too, you're in very good company.${S.naija ? ' No gree for anybody.' : ''}`,
+    ``,
+    `#LWrapped`,
+  ].filter(l => l !== null).join('\n');
+  const funny = [
+    `My ${yr} L Wrapped just dropped 📦`,
+    ``,
+    `🏆 Total Ls: ${nL}`,
+    top ? `🎤 Top phrase: "${top.label}"${top.n ? ` (${top.n}×)` : ''}` : null,
+    S.peakMonth >= 0 ? `📅 Rejection season: ${MONTH_NAMES[S.peakMonth]}` : null,
+    S.ghosted ? `👻 Ghosted: ${S.ghosted}` : null,
+    S.bot ? `🤖 Rejected by robots: ${S.bot}` : null,
+    S.heart ? `💔 Ls after the interview: ${S.heart}` : null,
+    `⚖️ L-to-W ratio: ${nL}:${S.nO}`,
+    `🧠 L personality: ${S.persona.name}`,
+    S.nProj ? `🛠️ Projects built: ${S.nProj}${S.projects.some(p => p.url) ? `\n${S.projects.filter(p => p.url).map(p => `   ↳ ${p.name}: ${p.url}`).join('\n')}` : ''}` : null,
+    ``,
+    S.naija ? `Still applying. No dulling. We move.` : `Still applying. Still delusional. Still here.`,
+    ``,
+    `#LWrapped`,
+  ].filter(l => l !== null).join('\n');
+  const motivational = [
+    `${plural(nL, 'rejection')} in ${yr}.${S.nO ? ` ${S.nO === 1 ? 'One yes' : S.nO + ' yeses'}.` : ''}`,
+    ``,
+    `My L-to-W ratio this year: ${nL}:${S.nO}.`,
+    ``,
+    `Nobody posts the ratio. We post the W. But the W only exists because of the Ls before it.`,
+    ``,
+    `Every rejection taught me something about how I apply, how I interview, and how much I actually want this.`,
+    S.nProj ? `\nAnd in between the Ls, I built ${S.projects.map(p => p.url ? `${p.name} (${p.url})` : p.name).join(', ')}. Go and test them.` : null,
+    ``,
+    `To everyone collecting Ls right now: keep shooting. The no's are part of the story.${S.naija ? ' We move.' : ''}`,
+    ``,
+    `#LWrapped`,
+  ].filter(l => l !== null).join('\n');
+  const x = `My ${yr} L Wrapped: ${plural(nL, 'rejection')}${S.ghosted ? `, ${S.ghosted} ghosted` : ''}${S.nO ? `, ${plural(S.nO, 'offer')}` : ''}.\nL-to-W ratio ${nL}:${S.nO}. Personality: ${S.persona.name}.\nLinkedIn shows the wins. This is the rest. #LWrapped`;
+  return { vulnerable, funny, motivational, x };
+}
+
+/* ================= icons ================= */
+const ICONS = {
+  star: '<path d="M32 6l7.6 16.4L58 24.6 44.6 37.2 48 56 32 47 16 56l3.4-18.8L6 24.6l18.4-2.2z"/>',
+  heart: '<path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z"/><path d="M32 19l-5 10 8 6-6 10" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linejoin="round"/>',
+  ghost: '<path d="M14 58V28a18 18 0 0 1 36 0v30l-6-5-6 5-6-5-6 5-6-5z"/><circle cx="25" cy="28" r="3.5" fill="var(--acc)"/><circle cx="39" cy="28" r="3.5" fill="var(--acc)"/>',
+  robot: '<rect x="12" y="20" width="40" height="32" rx="8"/><rect x="30" y="8" width="4" height="12"/><circle cx="32" cy="8" r="4"/><circle cx="24" cy="34" r="4" fill="var(--acc)"/><circle cx="40" cy="34" r="4" fill="var(--acc)"/><rect x="24" y="43" width="16" height="3" rx="1.5" fill="var(--acc)"/>',
+  loop: '<path d="M32 10a22 22 0 1 0 21 15h-8a14 14 0 1 1-13-7v8l12-12L32 2z"/>',
+  flame: '<path d="M32 4c4 12 18 18 18 34a18 18 0 0 1-36 0c0-8 4-13 8-17 0 7 3 10 6 10-2-11 2-20 4-27z"/>',
+  crown: '<path d="M8 20l12 12 12-20 12 20 12-12-6 30H14z"/><rect x="14" y="54" width="36" height="5" rx="2"/>',
+  seed: '<path d="M32 58V30"/><path d="M32 34C32 20 20 14 8 14c0 14 10 20 24 20zM32 30c0-12 10-18 24-18 0 12-10 18-24 18z"/><rect x="29" y="28" width="6" height="30" rx="3"/>',
+  code: '<path d="M22 18L8 32l14 14M42 18l14 14-14 14" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 12L28 52" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/>',
+  stack: '<rect x="10" y="40" width="44" height="12" rx="3"/><rect x="14" y="26" width="36" height="12" rx="3"/><rect x="18" y="12" width="28" height="12" rx="3"/>',
+};
+const iconSvg = k => `<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">${ICONS[k] || ICONS.stack}</svg>`;
+
+/* ================= personal palette ================= */
+const INK = '#1d0f14', CREAM = '#fff4e8';
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb2hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+function hex2hsl(h){ const [r, g, b] = hex2rgb(h).map(v => v / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let hh = 0, s = 0; const l = (mx + mn) / 2; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); hh = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; } return [hh, s * 100, l * 100]; }
+function hsl(h, s, l){ h = ((h % 360) + 360) % 360; s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return rgb2hex([f(0), f(8), f(4)].map(v => v * 255)); }
+const lum = h => { const c = hex2rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const ROLE = { 't-red': 'bold', 't-legal': 'pop', 't-violet': 'alt', 't-pink': 'soft', 't-moss': 'deep', 't-ink': 'night', 't-paper': 'paper' };
+// Every number nudges the hues, so no two people's Wrapped look alike.
+function makePalette(S){
+  const seed = (S.nL * 37 + (S.ghosted || 0) * 11 + (S.nI || 0) * 53 + (S.nO || 0) * 97 + (S.heart || 0) * 29 + (S.total || 0) * 7 + (S.bot || 0) * 13) >>> 0;
+  const jit = (k, r) => (((seed + 1) * (k * 7919 + 104729)) % (2 * r + 1)) - r;
+  const hs = S.aura.map(a => hex2hsl(a[1])[0]);
+  let [h1, h2, h3] = hs;
+  if (Math.abs(((h2 - h1 + 540) % 360) - 180) > 155) h2 = h1 + 140;
+  if (Math.abs(((h3 - h1 + 540) % 360) - 180) > 155 || Math.abs(((h3 - h2 + 540) % 360) - 180) > 155) h3 = h1 - 75;
+  const ratio = S.total ? S.nL / S.total : .5, ghostShare = S.total ? (S.ghosted || 0) / S.total : 0;
+  h1 += jit(1, 30) + (ratio - .5) * 70; h2 += jit(2, 36) - ghostShare * 60; h3 += jit(3, 36) + ((S.nI || 0) - (S.heart || 0)) * 6;
+  const intensity = Math.min(1, S.nL / 40);
+  const bgs = {
+    bold: hsl(h1, 72 + intensity * 18, 50 + jit(4, 4)),
+    alt: hsl(h2, 66 + jit(5, 10), 52 + jit(6, 6)),
+    pop: hsl(h3, 88, 63 + jit(7, 5)),
+    deep: hsl(h1 + 20, 50, 19 + jit(8, 3)),
+    night: hsl(h2 + 10, 34, 9),
+    soft: hsl(h2 - 10, 78, 86),
+    paper: hsl(h1, 50, 93),
+  };
+  const P = {};
+  for (const [k, bg] of Object.entries(bgs)) {
+    const fg = contrast(bg, CREAM) >= contrast(bg, INK) ? CREAM : INK;
+    const cands = [bgs.pop, bgs.bold, bgs.alt, hsl(h3, 95, 72), bgs.soft, hsl(h1, 85, 38), bgs.deep].filter(c => c !== bg);
+    const acc = cands.find(c => contrast(c, bg) >= 3.2) || fg;
+    const others = [bgs.alt, bgs.pop, bgs.bold, bgs.soft].filter(c => c !== bg).slice(0, 3);
+    const [bh, bs, bl] = hex2hsl(bg), clampL = v => Math.max(6, Math.min(94, v));
+    const fam = [hsl(bh + 28, Math.min(96, bs + 8), clampL(bl + (bl > 60 ? -14 : 16))), hsl(bh - 32, bs, clampL(bl + (bl > 60 ? -24 : -10))), acc];
+    P[k] = { bg, fg, acc, dark: fg === CREAM, b: fam.map((c, i) => c + (i === 2 ? '38' : 'b3')) };
+  }
+  P.colors = [bgs.bold, bgs.alt, bgs.pop];
+  return P;
+}
+const auraTitle = S => S.aura[0][0] === S.aura[1][0] ? S.aura[0][0] : `${S.aura[0][0]} & ${S.aura[1][0]}`;
+
+/* ================= sharing the app ================= */
+const APP_URL = 'https://ibidun-aliyah.github.io/l-wrapped/'; // the public link every share and challenge points to. Change this one line if you host somewhere else.
+function appUrl(){
+  if (APP_URL) return APP_URL;
+  if (/^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent|localhost/.test(location.hostname)) return location.origin + location.pathname;
+  return 'https://claude.ai/artifact/GorWnueLFxktu1m8GJAPur';
+}
+const shareLinks = text => ({ wa: 'https://wa.me/?text=' + encodeURIComponent(text), x: 'https://x.com/intent/post?text=' + encodeURIComponent(text), li: 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text) });
+const canShareFiles = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })); } catch { return false; } };
+async function shareImage(card, text){
+  if (!card || !canShareFiles()) return false;
+  try { await navigator.share({ files: [new File([card.blob], 'l-wrapped.png', { type: 'image/png' })], text }); } catch {}
+  return true;
+}
+// Instagram has no web share link, so phones get the share sheet with the story-size image; elsewhere we save it and copy the caption.
+async function shareInstagram(storyCard, text, name){
+  if (await shareImage(storyCard, text)) return;
+  if (storyCard) await saveImage(storyCard, name);
+  const ok = await copyText(text);
+  toast(ok ? 'Image saved, caption copied. Open Instagram and add it to your story.' : 'Image saved. Open Instagram and add it to your story.');
+}
+async function copyText(t){ try { await navigator.clipboard.writeText(t); return true; } catch { return false; } }
+
+/* ================= sound (generated in-browser) ================= */
+/* ================= confetti ================= */
+const Confetti = (() => {
+  const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], raf = 0;
+  function burst(colors){
+    if (REDUCED) return;
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < 110; i++) parts.push({ x: Math.random() * r.width, y: -20 - Math.random() * r.height * .6, vx: (Math.random() - .5) * 2.4, vy: 2 + Math.random() * 3.5, r: Math.random() * 6, vr: (Math.random() - .5) * .2, s: 18 + Math.random() * 26, c: colors[i % colors.length], ch: Math.random() < .82 ? 'L' : 'W' });
+    if (!raf) loop();
+  }
+  function loop(){
+    const r = cv.getBoundingClientRect();
+    cx.clearRect(0, 0, r.width, r.height);
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.font = `800 ${p.s}px "Bricolage Grotesque", sans-serif`; cx.fillText(p.ch, 0, 0); cx.restore(); });
+    parts = parts.filter(p => p.y < r.height + 40);
+    if (!parts.length) { cx.clearRect(0, 0, r.width, r.height); raf = 0; return; }
+    raf = parts.length ? requestAnimationFrame(loop) : 0;
+    if (!raf) cx.clearRect(0, 0, r.width, r.height);
+  }
+  function clear(){ parts = []; }
+  return { burst, clear };
+})();
+
+/* ================= intake UI ================= */
+const ta = $('#emails'), live = $('#live'), go = $('#go'), err = $('#err');
+const COLORS = { L: '#e8392b', interview: '#6b4eff', offer: '#0f5c45', pending: '#c79a00', unknown: '#9c8a90' };
+let mode = 'emails', liveTimer;
+const yearStr = String(NOW_YEAR);
+$('#yr').textContent = yearStr;
+const SEARCH_TERMS = ['"unfortunately"', '"other candidates"', '"regret to inform"', '"not to move forward"'];
+const SEARCH_Q = `${SEARCH_TERMS.join(' OR ')} after:${yearStr}/01/01`;
+$('#q').textContent = SEARCH_TERMS.map((t, i) => (i ? 'OR ' : '') + t).join('\n') + `\nafter:${yearStr}/01/01`;
+$('#q-month').insertAdjacentHTML('beforeend', MONTH_NAMES.map((m, i) => `<option value="${i}">${m}</option>`).join(''));
+$('#q-phrases').innerHTML = CLICHES.map(([l], i) => `<label class="chip"><input type="checkbox" id="qp${i}" value="${esc(l)}"><span>“${esc(l)}”</span></label>`).join('');
+
+function setMode(m){
+  mode = m;
+  $('#tab-emails').setAttribute('aria-selected', m === 'emails'); $('#tab-quick').setAttribute('aria-selected', m === 'quick');
+  $('#mode-emails').hidden = m !== 'emails'; $('#mode-quick').hidden = m !== 'quick';
+  err.textContent = ''; refreshGo();
+}
+function tickLaunch(){
+  const el = $('#launch'), now = new Date(), ms = LAUNCH - now;
+  if (ms > 0) {
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    el.innerHTML = `<b>L Wrapped ${LAUNCH.getFullYear()} drops Dec 1</b><span class="cd">${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m</span><span>Early access is open. Get yours before your timeline fills with wins.</span>`;
+    el.hidden = false;
+  } else if (now.getMonth() === 11 && now.getFullYear() === LAUNCH.getFullYear()) {
+    el.innerHTML = `<b>L Wrapped ${LAUNCH.getFullYear()} is live.</b><span>Everyone's posting their Ls this week. Add yours.</span>`; el.hidden = false;
+  } else el.hidden = true;
+}
+tickLaunch(); setInterval(tickLaunch, 30000);
+if (CHALLENGER) { const ch = $('#challenge'); ch.innerHTML = `<b>⚔️ ${esc(CHALLENGER.name)} challenged you</b>They took ${plural(CHALLENGER.nL, 'L')} this year${CHALLENGER.ghosted ? ` and got ghosted ${CHALLENGER.ghosted} times` : ''}. Make yours to see who took more.`; ch.hidden = false; }
+$('#pastgrid').innerHTML = '<span class="h">Year</span><span class="h">Ls</span><span class="h">Ws (offers)</span>' + [5, 4, 3, 2, 1].map(k => { const y = NOW_YEAR - k; return `<b>${y}</b><input id="pyl${y}" type="number" min="0" max="5000" inputmode="numeric" placeholder="Ls" aria-label="Ls in ${y}"><input id="pyw${y}" type="number" min="0" max="200" inputmode="numeric" placeholder="Ws" aria-label="Ws in ${y}">`; }).join('');
+$('#jump').addEventListener('click', () => $('#form').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }));
+$('#tab-emails').addEventListener('click', () => setMode('emails'));
+$('#tab-quick').addEventListener('click', () => setMode('quick'));
+function refreshGo(){
+  if (mode === 'quick') { go.disabled = !($('#q-ls').value || $('#q-apps').value); updateOrb(go.disabled ? null : statsFromQuick()); }
+  else updateLive();
+}
+document.querySelectorAll('#mode-quick input').forEach(i => i.addEventListener('input', refreshGo));
+const projlist = $('#projlist'); let projN = 0;
+function addProjRow(){
+  if (projlist.children.length >= 6) return;
+  const k = projN++;
+  projlist.insertAdjacentHTML('beforeend', `<div class="proj"><input class="pname" id="pn${k}" maxlength="40" placeholder="Project name" aria-label="Project name"><input class="pdesc" id="pd${k}" maxlength="70" placeholder="What it does (optional)" aria-label="What it does"><input class="purl" id="pu${k}" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Link so people can try it (optional)" aria-label="Project link"><select class="pstat" id="ps${k}" aria-label="Project status"><option value="shipped">Shipped</option><option value="building">Still building</option><option value="retired">Retired</option></select><button type="button" class="prm" aria-label="Remove project">✕</button></div>`);
+  const row = projlist.lastElementChild;
+  row.querySelector('.prm').addEventListener('click', () => { row.remove(); $('#addproj').hidden = false; refreshGo(); });
+  row.querySelectorAll('input,select').forEach(i => i.addEventListener('input', refreshGo));
+  row.querySelector('.pname').focus();
+  $('#addproj').hidden = projlist.children.length >= 6;
+}
+function cleanUrl(v){ v = (v || '').trim(); if (!v) return ''; if (!/^https?:\/\//i.test(v)) v = 'https://' + v; try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : ''; } catch { return ''; } }
+const shortUrl = u => u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+function readPast(){
+  const out = {};
+  for (let k = 1; k <= 5; k++) { const y = NOW_YEAR - k, l = document.getElementById('pyl' + y), w = document.getElementById('pyw' + y); if (!l) continue;
+    if (l.value.trim() !== '' || w.value.trim() !== '') out[y] = { nL: Math.max(0, Math.round(+l.value) || 0), nO: Math.max(0, Math.round(+w.value) || 0) }; }
+  return out;
+}
+function readProjects(){ return [...document.querySelectorAll('#projlist .proj')].map(r => ({ name: r.querySelector('.pname').value.trim(), desc: r.querySelector('.pdesc').value.trim(), url: cleanUrl(r.querySelector('.purl').value), status: r.querySelector('.pstat').value })).filter(p => p.name); }
+$('#addproj').addEventListener('click', addProjRow);
+$('#builds').addEventListener('toggle', () => { if ($('#builds').open && !projlist.children.length) addProjRow(); });
+
+
+function updateLive(){
+  const S = statsFromEmails(ta.value, $('#total').value, false);
+  const n = S.emailsFound;
+  if (mode === 'emails') go.disabled = n === 0;
+  if (mode === 'emails') updateOrb(S.responses ? S : null);
+  if (!n) { live.innerHTML = '<span class="hint">Paste something and we\'ll show what we detect here.</span>'; return; }
+  const pill = (k, label, c) => c ? `<span class="pill"><span class="dot" style="background:${COLORS[k]}"></span>${c} ${label}</span>` : '';
+  live.innerHTML = `<b>${n} email${n === 1 ? '' : 's'} found</b>` + pill('L', S.nL === 1 ? 'L' : 'Ls', S.nL) + pill('interview', 'interview' + (S.nI === 1 ? '' : 's'), S.nI) + pill('offer', 'offer' + (S.nO === 1 ? '' : 's'), S.nO) + pill('pending', 'received', S.nP) + pill('unknown', 'unclear', S.nUnknown);
+}
+function updateOrb(S){
+  const form = $('#form');
+  if (!S) { $('#orbname').textContent = 'Your colours'; $('#orbtxt').textContent = 'Your Wrapped gets its own colours from your numbers. Add some Ls to see them.'; form.style.removeProperty('--gobg'); form.style.removeProperty('--gofg'); return; }
+  const P = makePalette(enrich(S)), orb = $('#orb');
+  P.colors.forEach((c, i) => orb.style.setProperty('--o' + (i + 1), c));
+  form.style.setProperty('--gobg', P.bold.bg); form.style.setProperty('--gofg', P.bold.fg);
+  $('#orbname').textContent = auraTitle(S);
+  $('#orbtxt').textContent = `${S.persona.name} · your story will use these colours`;
+}
+ta.addEventListener('input', () => { clearTimeout(liveTimer); liveTimer = setTimeout(updateLive, 200); });
+$('#total').addEventListener('input', updateLive);
+$('#sample').addEventListener('click', () => { ta.value = SAMPLE; $('#total').value = 34; if (!$('#name').value) $('#name').value = 'Sample'; updateLive(); ta.scrollTop = 0; });
+$('#clear').addEventListener('click', () => { ta.value = ''; updateLive(); ta.focus(); });
+{
+  const t = `I'm making my ${NOW_YEAR} L Wrapped: a Spotify-Wrapped-style recap of all my rejections. LinkedIn shows the wins, this shows the rest. Make yours (private, nothing leaves your browser): ${appUrl()}`;
+  const l = shareLinks(t); $('#i-wa').href = l.wa; $('#i-x').href = l.x; $('#i-li').href = l.li;
+  $('#i-copy').addEventListener('click', async () => { const ok = await copyText(appUrl()); $('#i-copy').textContent = ok ? 'Link copied' : appUrl(); setTimeout(() => $('#i-copy').textContent = 'Copy link', 2000); });
+}
+$('#copyq').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(SEARCH_Q); $('#copyq').textContent = 'Copied'; setTimeout(() => $('#copyq').textContent = 'Copy search', 1500); }
+  catch { const r = document.createRange(); r.selectNodeContents($('#q')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+
+// .eml / .txt import
+function decodeQP(s){ return s.replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))); }
+function utf8(bin){ try { return decodeURIComponent(escape(bin)); } catch { return bin; } }
+function stripHtml(h){ const d = new DOMParser().parseFromString(h, 'text/html'); d.querySelectorAll('style,script').forEach(n => n.remove()); return (d.body ? d.body.innerText || d.body.textContent : '').replace(/\n{3,}/g, '\n\n'); }
+function decodeHeader(v){ return v.replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi, (_, cs, enc, txt) => { try { return utf8(enc.toUpperCase() === 'B' ? atob(txt) : decodeQP(txt.replace(/_/g, ' '))); } catch { return txt; } }); }
+function emlToText(src){
+  src = src.replace(/\r\n?/g, '\n');
+  const split = src.indexOf('\n\n');
+  if (split < 0) return src;
+  const head = src.slice(0, split).replace(/\n[ \t]+/g, ' '), rest = src.slice(split + 2);
+  const h = k => { const m = head.match(new RegExp('^' + k + ':\\s*(.*)$', 'im')); return m ? decodeHeader(m[1].trim()) : ''; };
+  if (!/^(from|subject|date|received|message-id):/im.test(head)) return src;
+  function partBody(headers, body){
+    const enc = (headers.match(/content-transfer-encoding:\s*([\w-]+)/i) || [])[1] || '';
+    let b = body;
+    if (/base64/i.test(enc)) { try { b = utf8(atob(b.replace(/\s+/g, ''))); } catch {} }
+    else if (/quoted-printable/i.test(enc)) b = utf8(decodeQP(b));
+    return /text\/html/i.test(headers) ? stripHtml(b) : b;
+  }
+  let text = '';
+  const boundary = (head.match(/boundary="?([^";\n]+)"?/i) || [])[1];
+  if (boundary) {
+    const parts = rest.split('--' + boundary).map(p => { const i = p.indexOf('\n\n'); return i < 0 ? null : { h: p.slice(0, i), b: p.slice(i + 2) }; }).filter(Boolean);
+    const flat = [];
+    parts.forEach(p => { const nb = (p.h.match(/boundary="?([^";\n]+)"?/i) || [])[1]; if (nb) p.b.split('--' + nb).forEach(q => { const i = q.indexOf('\n\n'); if (i >= 0) flat.push({ h: q.slice(0, i), b: q.slice(i + 2) }); }); else flat.push(p); });
+    const plain = flat.find(p => /text\/plain/i.test(p.h)) || flat.find(p => /text\/html/i.test(p.h));
+    text = plain ? partBody(plain.h, plain.b) : rest;
+  } else text = partBody(head, rest);
+  return `From: ${h('From')}\nSubject: ${h('Subject')}\nDate: ${h('Date')}\n\n${text.trim()}`;
+}
+async function addFiles(files){
+  const out = [];
+  for (const f of files) { if (f.size > 3e6) continue; try { out.push(emlToText(await f.text())); } catch {} }
+  if (!out.length) return;
+  ta.value = (ta.value.trim() ? ta.value.trim() + '\n---\n' : '') + out.join('\n---\n');
+  updateLive();
+}
+$('#files').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); drop.classList.add('drag'); } }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('drag')));
+drop.addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); addFiles([...e.dataTransfer.files]); } });
+
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  let S;
+  if (mode === 'quick') {
+    S = statsFromQuick();
+    if (!S.nL && !S.total) { err.textContent = 'Add at least your number of rejections or applications.'; return; }
+    S.name = $('#q-name').value.trim();
+  } else {
+    S = statsFromEmails(ta.value, $('#total').value, $('#hide').checked);
+    if (!S.emailsFound) { err.textContent = 'We couldn\'t find any emails. Paste at least one, with --- between each.'; return; }
+    if (!S.responses) { err.textContent = 'We found text, but none of it reads like an application email. Check that you pasted the email bodies, or tap Just my numbers.'; return; }
+    S.name = $('#name').value.trim();
+  }
+  err.textContent = '';
+  enrich(S);
+  if ($('#remember').checked) saveHistory(S);
+  startStory(S);
+});
+
+/* ================= slides ================= */
+const story = $('#story'), barsEl = $('#bars');
+let slideEl = $('#slide'), slides = [], cur = 0, S = null, PAL = null, state = {};
+const stage = $('#stage'), lastTap = { x: null, y: null };
+const count = n => `<span class="count" data-n="${n}">${n}</span>`;
+const words = t => `<span class="words">${t.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .07}s">${esc(w)}</span> `).join('')}</span>`;
+const guessBuckets = n => { const b = n < 8 ? [[0, 2], [3, 5], [6, 9], [10, 99999]] : n < 20 ? [[0, 4], [5, 14], [15, 29], [30, 99999]] : [[0, 9], [10, 24], [25, 49], [50, 99999]]; return b.map(([a, z]) => ({ a, z, label: z > 9999 ? `${a}+` : `${a}–${z}` })); };
+
+// ---- art helpers
+const echoArt = (word, n = 6) => `<div class="echo">${`<span>${esc(word)} ${esc(word)} ${esc(word)}</span>`.repeat(n)}</div>`;
+function pileArt(n){
+  n = Math.min(n, 80); let h = '';
+  const cols = 9;
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols), rot = ((i * 47) % 36) - 18, acc = i % 7 === 3;
+    h += `<i class="${acc ? 'a' : ''}" style="left:${(c * 11 + (r % 2) * 5).toFixed(1)}%;bottom:${(r * 8.6).toFixed(1)}%;--r:${rot}deg;--o:${acc ? .5 : .22};animation-delay:${(.35 + i * .03).toFixed(2)}s">L</i>`;
+  }
+  return `<div class="pile">${h}</div>`;
+}
+function bubbleArt(n){
+  const k = Math.min(n, 6); let h = '';
+  for (let i = 0; i < k; i++) h += `<div style="animation-delay:${(.3 + i * .35).toFixed(2)}s">Application submitted<small>✓ Sent · no reply</small></div>`;
+  return `<div class="bubbles">${h}</div>`;
+}
+function tilesHTML(nL, nO){
+  const show = Math.min(nL, 28); let h = '';
+  for (let i = 0; i < show; i++) h += `<i style="animation-delay:${(.35 + i * .045).toFixed(2)}s">L</i>`;
+  if (nL > show) h += `<i class="more" style="animation-delay:${(.35 + show * .045).toFixed(2)}s">+${nL - show}</i>`;
+  const d = (.5 + (show + 1) * .045).toFixed(2);
+  h += nO ? `<i class="w" style="animation-delay:${d}s">W</i>` : `<i class="q" style="animation-delay:${d}s">?</i>`;
+  return `<div class="tiles" aria-hidden="true">${h}</div>`;
+}
+function coverHTML(text, i){
+  const c = PAL.colors, a = c[i % 3], b = c[(i + 1) % 3];
+  let hsh = 0; for (const ch of text) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+  const ang = 90 + hsh % 180;
+  const ini = text.replace(/[“”"]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  return `<span class="cover" style="background:linear-gradient(${ang}deg,${a},${b})">${esc(ini)}</span>`;
+}
+const PERSONA_ORDER = ['motion', 'plot', 'final', 'builder', 'ghost', 'algo', 'loyal', 'fra', 'fresh', 'untouched', 'collector'];
+
+// ---- L Quiz (scratch-off, after YouTube Recap 2026)
+function quizQuestions(S){
+  const Q = [], nL = S.nL, bs = guessBuckets(nL);
+  Q.push({ key: 'count', q: `How many Ls do you think you took in ${S.year}?`, opts: bs.map(b => b.label), answer: bs.findIndex(b => nL >= b.a && nL <= b.z), reveal: String(nL), sub: nL === 1 ? 'L taken' : 'Ls taken' });
+  const counted = S.cliches.filter(c => c.n);
+  if (counted.length >= 3) { const o = counted.slice(0, 3).map(c => c.label).sort(() => Math.random() - .5); Q.push({ key: 'phrase', q: 'Which line did recruiters send you the most?', opts: o.map(x => `“${x}”`), answer: o.indexOf(counted[0].label), reveal: `“${counted[0].label}”`, sub: `${counted[0].n}× this year` }); }
+  if (S.peakMonth >= 0) {
+    let others = S.months ? S.months.map((v, i) => [v, i]).filter(x => x[1] !== S.peakMonth).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]) : [(S.peakMonth + 4) % 12, (S.peakMonth + 8) % 12];
+    const o = [S.peakMonth, ...others].sort(() => Math.random() - .5);
+    Q.push({ key: 'month', q: 'Which month hit you with the most Ls?', opts: o.map(i => MONTH_NAMES[i]), answer: o.indexOf(S.peakMonth), reveal: MONTH_NAMES[S.peakMonth], sub: S.months ? `${plural(S.months[S.peakMonth], 'L')} that month` : 'your rejection season' });
+  }
+  if (S.total && S.ghosted + nL > 0) { const a = S.ghosted > nL ? 1 : S.ghosted < nL ? 0 : 2; Q.push({ key: 'silence', q: 'What happened more this year?', opts: ['Rejections', 'Getting ghosted', 'Dead even'], answer: a, reveal: ['Rejections', 'Ghosting', 'Dead even'][a], sub: `${plural(nL, 'L')} vs ${S.ghosted} ghosted` }); }
+  const rooms = (S.nI || 0) + (S.heart || 0);
+  if (rooms) { const b = [[1, 2], [3, 5], [6, 999]], a = b.findIndex(x => rooms >= x[0] && rooms <= x[1]); Q.push({ key: 'rooms', q: 'How many interviews did you land?', opts: ['1–2', '3–5', '6+'], answer: a, reveal: String(rooms), sub: rooms === 1 ? 'interview' : 'interviews' }); }
+  return Q.slice(0, 3);
+}
+function scratchCard(wrap, onDone){
+  const cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
+  const r = wrap.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr); ctx.scale(dpr, dpr);
+  const g = ctx.createLinearGradient(0, 0, r.width, r.height); g.addColorStop(0, '#bdb7c6'); g.addColorStop(.45, '#f4f0f7'); g.addColorStop(.55, '#e3dde9'); g.addColorStop(1, '#9d96a8');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+  for (let i = 0; i < 140; i++) { ctx.fillStyle = `rgba(255,255,255,${(Math.random() * .5).toFixed(2)})`; ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 2, 2); }
+  ctx.fillStyle = '#4e4757'; ctx.textAlign = 'center'; ctx.font = '800 20px "Bricolage Grotesque", sans-serif'; ctx.fillText('SCRATCH TO REVEAL', r.width / 2, r.height / 2 + 2);
+  ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillText('L  ✦  L  ✦  L', r.width / 2, r.height / 2 + 22);
+  ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = '#000'; ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  let drawing = false, last = null, done = false, moves = 0;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * (r.width / b.width), (e.clientY - b.top) * (r.height / b.height)]; };
+  const scr = p => { ctx.beginPath(); ctx.moveTo(...(last || p)); ctx.lineTo(p[0] + .1, p[1] + .1); ctx.stroke(); last = p; };
+  const check = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let c = 0, t = 0; for (let i = 3; i < d.length; i += 80) { t++; if (d[i] < 40) c++; } if (c / t > .45) finish(); };
+  function finish(){ if (done) return; done = true; cv.style.transition = 'opacity .45s'; cv.style.opacity = 0; const b = wrap.querySelector('.reveal-btn'); if (b) b.remove(); setTimeout(() => cv.remove(), 480); onDone(); }
+  cv.addEventListener('pointerdown', e => { e.stopPropagation(); drawing = true; last = null; try { cv.setPointerCapture(e.pointerId); } catch {} scr(pos(e)); });
+  cv.addEventListener('pointermove', e => { if (!drawing || done) return; scr(pos(e)); if (++moves % 6 === 0) check(); });
+  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drawing = false; last = null; if (!done) check(); }));
+  wrap.querySelector('.reveal-btn').onclick = e => { e.stopPropagation(); finish(); };
+}
+function quizSlide(q, i, n){
+  return {
+    t: ['t-legal', 't-pink', 't-violet'][i % 3], dur: null, quiz: true,
+    h: () => `<p class="eyebrow rise">The L Quiz · ${i + 1} of ${n}<span class="qscore">${Array.from({ length: n }, (_, k) => `<i class="${(state.quiz || [])[k] === true ? 'ok' : (state.quiz || [])[k] === false ? 'no' : ''}"></i>`).join('')}</span></p><p class="say rise">${esc(q.q)}</p><div class="guess interactive">${q.opts.map((o, k) => `<button type="button" class="rise" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="scratch interactive" hidden><div class="ans"><b>${esc(q.reveal)}</b><span>${esc(q.sub)}</span></div><canvas aria-hidden="true"></canvas><button class="reveal-btn" type="button">Reveal</button></div><p class="verdict" id="verdict" aria-live="polite">Pick one, then scratch to see if you're right.</p>`,
+    card: { eyebrow: `The L Quiz · ${i + 1} of ${n}`, big: q.q, line: q.opts.join(' · ') },
+    after(el){
+      const me = slides[cur];
+      el.querySelectorAll('.guess button').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.closest('.guess').dataset.locked) return; btn.closest('.guess').dataset.locked = '1';
+        const k = +btn.dataset.k, right = k === q.answer;
+        if (i === 0) state.guess = q.opts[k];
+        btn.classList.add('picked');
+        el.querySelectorAll('.guess button').forEach(b => { if (b !== btn) b.hidden = true; });
+        const sc = el.querySelector('.scratch'); sc.hidden = false;
+        $('#verdict').textContent = 'Now scratch the card.';
+        fitSlide(slideEl);
+        requestAnimationFrame(() => scratchCard(sc, () => {
+          state.quiz = state.quiz || []; state.quiz[i] = right;
+          btn.classList.add(right ? 'right' : 'wrong');
+          const sc2 = state.quiz.filter(Boolean).length;
+          const last = i === n - 1;
+          $('#verdict').textContent = (right ? 'You got it.' : `Nope, it was ${q.reveal}.`) + (last ? ` You scored ${sc2}/${n}. ${sc2 === n ? 'You know your Ls.' : sc2 ? 'Not bad at all.' : 'Your Ls surprised you.'}` : '');
+          el.querySelectorAll('.qscore i')[i].className = right ? 'ok' : 'no';
+          if (right) Confetti.burst([...PAL.colors, '#fff4e8']);
+          setTimeout(() => { if (slides[cur] === me) show(cur + 1); }, last ? 2600 : 1800);
+        }));
+      }));
+    },
+  };
+}
+
+function buildSlides(S){
+  const L = [], yr = S.year, nL = S.nL, who = S.name ? esc(S.name) : '';
+  const add = s => L.push(Object.assign({ dur: 6500 }, s));
+  const N = (ng, en) => S.naija ? ng : en;
+
+  add({ t: 't-ink', dur: null, gate: true, art: () => echoArt('L'), marquee: [`L Wrapped ${yr}`, 'Your year in Ls', 'No filter', 'Real reel only'], h: () => `<p class="eyebrow rise">${who ? who + ', your' : 'Your'} ${yr} L Wrapped is ready</p><p class="big rise">LinkedIn saw your <span class="acc">wins.</span></p><p class="say rise">This is everything else.</p>${CHALLENGER ? `<p class="sub rise" style="margin-top:6px">${esc(CHALLENGER.name)} challenged you. Stay to the end to see who took more Ls.</p>` : ''}<div class="actions interactive rise" style="justify-content:flex-start;margin-top:18px"><button class="btn" id="start-sound" type="button">Start</button></div>`,
+    card: { eyebrow: `My ${yr} L Wrapped`, big: 'LinkedIn saw my wins.', line: 'This is everything else.' } });
+
+  const QZ = quizQuestions(S);
+  QZ.forEach((q, i) => add(quizSlide(q, i, QZ.length)));
+  const quizHasPhrase = QZ.some(q => q.key === 'phrase');
+
+  add({ t: 't-red', hit: 1000, art: () => pileArt(nL), marquee: ['Unfortunately', 'Rejected', 'Other candidates', 'At this time', 'We regret'], h: () => `<p class="eyebrow rise">Total Ls taken${state.guess ? ` · you guessed ${esc(state.guess)}` : ''}</p><p class="huge rise">${count(nL)}</p><div class="stamp">REJECTED</div><p class="say rise">${nL === 0 ? N('Zero Ls? Who dey breet?! Abeg share the secret.', 'Not a single one. Suspicious.') : nL < 5 ? N('Small Ls. Light work. No dulling.', 'A light year. Barely a bruise.') : nL < 15 ? N('Omo. You were really outside this year.', 'Respectable. You were busy.') : nL < 30 ? N('Omo. That\'s a lot of "unfortunately". God abeg.', 'That\'s a lot of "unfortunately".') : N('You almost fra this year alone. Any other person for don fra.', 'At this point you could write these emails yourself.')}</p>`,
+    card: { eyebrow: `Total Ls taken in ${yr}`, big: String(nL), line: nL === 1 ? 'rejection. And I\'m still here.' : 'rejections. And I\'m still here.', stamp: 'REJECTED' } });
+
+  const segs = [['Ls', nL, PAL.night.bg], ['Interviews', S.nI, PAL.pop.bg], ['Offers', S.nO, '#fff4e8'], ['Still pending', S.nP, PAL.soft.bg], ['Ghosted', S.ghosted, 'color-mix(in srgb,var(--fg) 35%,transparent)']].filter(s => s[1]);
+  const sum = segs.reduce((n, s) => n + s[1], 0) || 1;
+  const bdLine = S.total ? `Out of ${S.total} applications, ${Math.round(nL / S.total * 100)}% ended in an L${S.ghosted ? ` and ${Math.round(S.ghosted / S.total * 100)}% ended in silence` : ''}.` : `Of everything that came back, ${Math.round(nL / Math.max(S.responses, 1) * 100)}% was a no.`;
+  add({ t: 't-violet', h: () => `<p class="eyebrow rise">Your inbox, broken down</p><p class="say rise">${bdLine}</p><div class="split rise">${segs.map(s => `<span style="width:${s[1] / sum * 100}%;background:${s[2]}"></span>`).join('')}</div><div class="legend rise">${segs.map(s => `<div><span class="sw" style="background:${s[2]}"></span><b>${s[1]}</b><i>${s[0]}</i></div>`).join('')}</div>`,
+    card: { eyebrow: 'My inbox, broken down', big: bdLine, rows: segs.slice(0, 4).map(s => [s[1], s[0]]) } });
+
+  if (S.kinds.length > 1) add({ bonus: true, t: 't-pink', h: () => `<p class="eyebrow rise">Your top genres</p><p class="say rise">You didn't just get rejected from jobs. You diversified.</p><ol class="toplist">${S.kinds.slice(0, 5).map(([k, n], i) => `<li class="rise"><span class="n">${i + 1}</span><span class="p">${esc(k)}</span><span class="c">${n} email${n === 1 ? '' : 's'}</span></li>`).join('')}</ol>`,
+    card: { eyebrow: 'My top rejection genres', big: S.kinds[0][0], line: 'I didn\'t just get rejected from jobs. I diversified.', rows: S.kinds.slice(0, 4).map(([k, n]) => [n, k]) } });
+
+  const counted = S.cliches.filter(c => c.n);
+  if (counted.length) {
+    add({ bonus: true, t: 't-legal', h: () => `<p class="eyebrow rise">Your top phrases of ${yr}</p><ol class="toplist">${counted.slice(0, 5).map((c, i) => `<li class="rise"><span class="n">${i + 1}</span><span class="p">“${esc(c.label)}”</span><span class="c">${c.n}×</span></li>`).join('')}</ol>`,
+      card: { eyebrow: `My top rejection phrases of ${yr}`, big: `“${counted[0].label}”`, rows: counted.slice(0, 4).map(c => [c.n + '×', c.label]) } });
+    const top = counted[0];
+    add({ bonus: quizHasPhrase, t: 't-ink', hit: 600, h: () => `<p class="eyebrow rise">Your #1 phrase</p><p class="big"><span class="acc">${words('“' + top.label + '”')}</span></p><p class="sub rise">showed up in ${plural(top.n, 'rejection')}${nL ? `, ${Math.round(top.n / nL * 100)}% of your Ls` : ''}. ${S.unf ? `You read the word “unfortunately” ${plural(S.unf, 'time')} this year.` : ''}</p>`,
+      card: { eyebrow: 'My #1 rejection phrase', big: `“${top.label}”`, line: `${plural(top.n, 'time')} this year.` } });
+  }
+
+  if (S.bingoCount >= 2) add({ bonus: true, t: 't-moss', dur: 8000, confetti: S.bingoLines ? 1100 : 0, h: () => `<p class="eyebrow rise">Rejection bingo</p><p class="say rise">${S.bingoLines ? `BINGO! ${S.bingoLines > 1 ? S.bingoLines + ' lines.' : ''}` : `${S.bingoCount} of 15 squares.`} ${S.bingoLines ? 'You completed the rejection starter pack.' : 'No bingo yet. Next year, maybe.'}</p><div class="bingo">${S.bingo.map((c, i) => `<div class="${c.hit ? 'hit' : ''}${c.free ? ' free' : ''}" style="animation-delay:${.3 + i * .06}s">${esc(c.label)}</div>`).join('')}</div>`,
+    card: { eyebrow: `My ${yr} rejection bingo`, big: S.bingoLines ? 'BINGO!' : `${S.bingoCount}/15`, bingo: S.bingo } });
+
+  if (S.peakMonth >= 0) {
+    if (S.months) {
+      const max = Math.max(...S.months, 1);
+      add({ bonus: true, t: 't-moss', h: () => `<p class="eyebrow rise">Rejection season</p><p class="big rise"><span class="acc">${MONTH_NAMES[S.peakMonth]}</span></p><p class="sub rise">was your worst month, with ${plural(S.months[S.peakMonth], 'L')}.</p><div class="months rise">${S.months.map((m, i) => `<div><em>${m || ''}</em><span class="${i === S.peakMonth ? 'peak' : ''}" style="height:${Math.max(m / max * 100, m ? 6 : 2)}%;animation-delay:${.3 + i * .04}s"></span><small>${MONTH_NAMES[i][0]}</small></div>`).join('')}</div>`,
+        card: { eyebrow: 'My rejection season', big: MONTH_NAMES[S.peakMonth], line: `My worst month, with ${plural(S.months[S.peakMonth], 'L')}.` } });
+    } else add({ bonus: true, t: 't-moss', h: () => `<p class="eyebrow rise">Rejection season</p><p class="big rise"><span class="acc">${MONTH_NAMES[S.peakMonth]}</span></p><p class="sub rise">was the month the Ls came hardest. You got through it anyway.</p>`,
+      card: { eyebrow: 'My rejection season', big: MONTH_NAMES[S.peakMonth], line: 'The month the Ls came hardest.' } });
+  }
+
+  if (S.eras && S.eras.length >= 2) add({ bonus: true, t: 't-violet', dur: 8000, h: () => `<p class="eyebrow rise">Your ${yr}, in eras</p><ul class="eras">${S.eras.map(e => `<li class="rise"><span class="when">${MONTH_NAMES[e.from].slice(0, 3)}${e.to !== e.from ? '–' + MONTH_NAMES[e.to].slice(0, 3) : ''}</span><div><b>${e.name}</b><span>${e.desc}</span></div></li>`).join('')}</ul>`,
+    card: { eyebrow: `My ${yr}, in eras`, big: S.eras[S.eras.length - 1].name, rows: S.eras.slice(-4).map(e => [MONTH_NAMES[e.from].slice(0, 3), e.name.replace(' Era', '')]) } });
+
+  if (S.oddHour) {
+    const d = S.oddHour.date, h = d.getHours(), time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), late = h < 6 || h >= 22;
+    add({ bonus: true, t: 't-ink', h: () => `<p class="eyebrow rise">${late ? 'The late-night L' : 'Prime-time rejection'}</p><p class="huge rise" style="font-size:clamp(84px,22vw,150px)"><span class="acc">${esc(time)}</span></p><p class="say rise">${S.oddHour.company ? esc(S.oddHour.company) : 'Someone'} rejected you at ${esc(time)} on a ${DAYS[d.getDay()]}.</p><p class="sub rise">${late ? 'Who sends these at that hour? A robot. It\'s always a robot.' : 'Right in the middle of your day. Rude.'}${S.peakDay >= 0 ? ` Your Ls hit hardest on ${DAYS[S.peakDay]}s.` : ''}</p>`,
+      card: { eyebrow: late ? 'My late-night L' : 'My prime-time rejection', big: time, line: `Rejected at ${time} on a ${DAYS[d.getDay()]}.` } });
+  }
+
+  if (S.bot && nL >= 2) {
+    const pct = Math.round(S.bot / nL * 100);
+    add({ bonus: true, t: 't-paper', h: () => `<p class="eyebrow rise">Sent by a robot</p><p class="huge rise">${count(pct)}<span style="font-size:.4em">%</span></p><p class="say rise">of your Ls came from a no-reply inbox or an applicant tracking system.</p><p class="sub rise">You were rejected by software ${plural(S.bot, 'time')}. It never even said its name.</p>`,
+      card: { eyebrow: 'Rejected by a robot', big: pct + '%', line: 'of my Ls came from a no-reply inbox.' } });
+  }
+  if (S.heart) add({ t: 't-pink', art: () => echoArt('almost'), h: () => `<p class="eyebrow rise">So close</p><p class="huge rise">${count(S.heart)}</p><p class="say rise">${S.heart === 1 ? 'time you made it to the interview and still took the L.' : 'times you made it to the interview and still took the L.'}</p><p class="sub rise">${S.heartCo ? `${esc(S.heartCo)} was the one that stung.` : 'Those ones sting.'} But getting the interview means the application worked.</p>`,
+    card: { eyebrow: 'So close', big: String(S.heart), line: S.heart === 1 ? 'time I made it to the interview and still took the L.' : 'times I made it to the interview and still took the L.' } });
+  if (S.repeat) add({ bonus: true, t: 't-violet', h: () => `<p class="eyebrow rise">Your most loyal rejector</p><p class="big rise"><span class="acc">${S.repeat.name ? esc(S.repeat.name) : 'One company'}</span></p><p class="say rise">said no ${plural(S.repeat.n, 'time')}.</p><p class="sub rise">You kept shooting. They kept missing.</p>`,
+    card: { eyebrow: 'My most loyal rejector', big: S.repeat.name || 'One company', line: `said no ${plural(S.repeat.n, 'time')}. I kept applying.` } });
+  if (S.coldest) add({ bonus: true, t: 't-legal', dur: 8000, h: () => `<p class="eyebrow rise">The coldest L</p><p class="say rise">${S.coldest.company ? esc(S.coldest.company) : 'One company'} needed just ${S.coldest.words} words.</p><p class="quote rise">“${esc(S.coldest.quote)}”</p><p class="meta rise">${S.coldest.role ? esc(S.coldest.role) + ' · ' : ''}${S.coldest.date ? S.coldest.date.toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</p>`,
+    card: { eyebrow: 'My coldest L', big: `${S.coldest.words} words.`, line: `“${S.coldest.quote}”` } });
+  if (S.warmest) add({ bonus: true, t: 't-moss', dur: 8000, h: () => `<p class="eyebrow rise">The kindest L</p><p class="say rise">${S.warmest.company ? esc(S.warmest.company) : 'Someone'} let you down gently.</p><p class="quote rise">“${esc(S.warmest.quote)}”</p><p class="sub rise">${S.warmest.words} words and ${plural(S.warmest.warm, 'kind word')}. We'll take it.</p>`,
+    card: { eyebrow: 'My kindest L', big: 'Let down gently.', line: `“${S.warmest.quote}”` } });
+  if (S.readMins) {
+    const sec = S.readMins < 1, v = sec ? Math.round(S.readMins * 60) : Math.round(S.readMins);
+    add({ bonus: true, t: 't-red', h: () => `<p class="eyebrow rise">Time spent reading rejections</p><p class="huge rise">${count(v)}</p><p class="say rise">${sec ? 'seconds' : v === 1 ? 'minute' : 'minutes'} of “we regret to inform you”.</p><p class="sub rise">${S.Lwords.toLocaleString()} words of no. ${S.readMins >= 10 ? 'That\'s a whole lunch break.' : 'Short, but it adds up.'}</p>`,
+      card: { eyebrow: 'Time spent reading rejections', big: `${v} ${sec ? 'sec' : 'min'}`, line: `${S.Lwords.toLocaleString()} words of no.` } });
+  }
+  if (S.ghosted) add({ t: 't-ink', art: () => bubbleArt(S.ghosted), h: () => `<p class="eyebrow rise">Left on read</p><p class="huge rise">${count(S.ghosted)}</p><p class="say rise">${S.ghosted === 1 ? 'application got' : 'applications got'} no reply at all.</p><p class="sub rise">${N('Seen, no reply. E choke. Each one is an L you never got to read.', 'Not even a template. Each one is an L you never got to read.')}</p>`,
+    card: { eyebrow: 'Left on read', big: String(S.ghosted), line: S.ghosted === 1 ? 'application never got a reply.' : 'applications never got a reply.' } });
+
+  if (S.nProj) {
+    const pr = S.projects, STAT = { shipped: 'Shipped', building: 'Still building', retired: 'Retired' };
+    add({ t: 't-moss', dur: 9000, confetti: S.shipped ? 900 : 0, h: () => `<p class="eyebrow rise">Meanwhile, you were building</p><p class="say rise">${N('Ls dey land, you dey build. No dulling.', 'The Ls kept landing. You kept building.')}</p><ul class="projs">${pr.map(p => `<li class="rise"><div><b>${esc(p.name)}</b>${p.desc ? `<span>${esc(p.desc)}</span>` : ''}${p.url ? `<br><a class="plink interactive" href="${esc(p.url)}" target="_blank" rel="noopener">Try it: ${esc(shortUrl(p.url))} ↗</a>` : ''}</div><em class="st-${p.status}">${STAT[p.status]}</em></li>`).join('')}</ul><p class="sub rise">${nL ? `That's ${plural(pr.length, 'project')} next to ${plural(nL, 'L')}. Rejection didn't stop the shipping.` : 'Rejection or not, you shipped.'}</p>`,
+      card: { eyebrow: `What I built in ${yr}`, big: `${plural(pr.length, 'project')}${S.shipped ? `, ${S.shipped} shipped` : ''}`, line: N('Ls dey land, I dey build.', 'The Ls kept landing. I kept building.'), rows: pr.slice(0, 4).map(p => [STAT[p.status].split(' ')[0], p.url ? `${p.name} · ${shortUrl(p.url)}` : p.name]) } });
+  }
+
+  if (S.topRoles.length >= 3) add({ bonus: true, t: 't-legal', h: () => `<p class="eyebrow rise">Your top 5 rejected roles</p><ol class="toplist">${S.topRoles.map((r, i) => `<li class="rise"><span class="n">${i + 1}</span><span class="p">${esc(r.name)}</span><span class="c">${r.n} L${r.n === 1 ? '' : 's'}</span></li>`).join('')}</ol>`,
+    card: { eyebrow: `My top rejected roles of ${yr}`, big: S.topRoles[0].name, rows: S.topRoles.slice(0, 4).map(r => [r.n + ' L' + (r.n === 1 ? '' : 's'), r.name]) } });
+  if (S.topCompanies.length >= 3) add({ bonus: true, t: 't-violet', h: () => `<p class="eyebrow rise">Your top 5 rejectors</p><ol class="toplist">${S.topCompanies.map((r, i) => `<li class="rise"><span class="n">${i + 1}</span><span class="p">${esc(r.name)}</span><span class="c">${r.n} L${r.n === 1 ? '' : 's'}</span></li>`).join('')}</ol>`,
+    card: { eyebrow: `My top 5 rejectors of ${yr}`, big: S.topCompanies[0].name, rows: S.topCompanies.slice(0, 4).map(r => [r.n + ' L' + (r.n === 1 ? '' : 's'), r.name]) } });
+
+  // L-to-W ratio
+  add({ t: S.nO ? 't-legal' : 't-ink', confetti: S.nO ? 900 : 0, hit: S.nO ? 700 : 0, h: () => `<p class="eyebrow rise">Your L-to-W ratio</p><p class="huge rise" style="font-size:clamp(110px,30vw,220px)">${nL}<span class="acc">:</span>${S.nO}</p>${tilesHTML(nL, S.nO)}${S.nO ? `<p class="say rise">It took ${plural(nL, 'L')} to get ${S.nO === 1 ? '1 W' : S.nO + ' Ws'}.</p><p class="sub rise">Nobody posts the ratio. They post the W. But the W only exists because of the Ls before it.</p>` : `<p class="say rise">${N('W loading… We move.', 'W loading…')}</p><div class="loadbar rise"><i></i></div><p class="sub rise">${N(`${plural(nL, 'rep')} in. No gree for anybody. You're still in the game.`, `${plural(nL, 'rep')} in. You're still in the game, and that's the part that counts.`)}</p>`}`,
+    card: { eyebrow: 'My L-to-W ratio', big: `${nL}:${S.nO}`, line: S.nO ? `It took ${plural(nL, 'L')} to get ${S.nO === 1 ? '1 W' : S.nO + ' Ws'}.` : 'W loading…' } });
+
+  // highlight reel vs real reel
+  const realRows = [[nL, 'rejections'], S.ghosted ? [S.ghosted, 'ghosted'] : null, S.heart ? [S.heart, 'Ls after the interview'] : null, S.nProj ? [S.nProj, 'projects built anyway'] : null, S.nI ? [S.nI, 'interviews'] : null, S.readMins && S.readMins >= 1 ? [Math.round(S.readMins), 'minutes reading “unfortunately”'] : null].filter(Boolean).slice(0, 4);
+  const postText = S.nO ? 'Thrilled to announce I\'m starting a new chapter! 🎉 So grateful for this opportunity. Hard work pays off!' : 'Excited to share that I\'m open to new opportunities! 🚀 Big things coming. #OpenToWork';
+  add({ t: 't-paper', dur: 9000, h: () => `<p class="eyebrow rise">Highlight reel vs real reel</p><div class="reel"><div class="post rise"><span class="tag">What they saw</span><div class="ph"><span class="av"></span><div><b>${who || 'You'}</b><small>1d · Edited</small></div></div><p>${postText}</p><div class="react">♥ 👏 💡 248 · 31 comments</div></div><div class="real rise"><span class="tag">What actually happened</span><ul>${realRows.map(([v, l]) => `<li><b>${v}</b><span>${esc(l)}</span></li>`).join('')}</ul></div></div><p class="say rise">Social media is the highlight reel. This is the real reel.</p>`,
+    card: { eyebrow: 'Highlight reel vs real reel', big: S.nO ? `1 post. ${plural(nL, 'L')}.` : `0 posts. ${plural(nL, 'L')}.`, line: 'Social media is the highlight reel. This is the real reel.', rows: realRows.map(([v, l]) => [v, l]) } });
+
+  add({ bonus: true, t: 't-paper', h: () => `<p class="eyebrow rise">Thick skin rating</p><p class="big rise"><span class="acc">${TIERS[S.tier]}</span></p><div class="tier rise">${TIERS.map((_, i) => `<span class="${i <= S.tier ? 'lit' : ''}"></span>`).join('')}</div><div class="tiernames rise">${TIERS.map(t => `<span>${t}</span>`).join('')}</div><p class="sub rise" style="margin-top:18px">${S.tier >= 3 ? N('Rejection no fit touch you again.', 'Rejection bounces off you now.') : S.tier >= 1 ? 'You\'re building armour one email at a time.' : 'Still soft. Give it a few more applications.'}</p>`,
+    card: { eyebrow: 'My thick skin rating', big: TIERS[S.tier], line: `${TIERS.slice(0, S.tier + 1).join(' → ')}` } });
+
+  const [a1, a2, a3] = S.aura;
+  const auraName = a1[0] === a2[0] ? a1[0] : `${a1[0]} & ${a2[0]}`;
+  add({ bonus: true, t: 't-ink', dur: 8000, h: () => `<p class="eyebrow rise">Your L aura</p><div class="aura rise" style="--a1:${PAL.colors[0]};background:radial-gradient(circle at 30% 30%,${PAL.colors[0]},transparent 60%),radial-gradient(circle at 70% 40%,${PAL.colors[1]},transparent 60%),radial-gradient(circle at 45% 75%,${PAL.colors[2]},transparent 62%),${PAL.night.bg}"></div><p class="say rise">${esc(auraName)}${a3[0] !== a1[0] && a3[0] !== a2[0] ? `, with a hint of ${esc(a3[0])}` : ''}.</p><p class="sub rise">That means ${a1[3]}${a2[0] !== a1[0] ? `, and ${a2[3]}` : ''}.</p>`,
+    card: { eyebrow: 'My L aura', big: auraName, line: `${a1[3][0].toUpperCase() + a1[3].slice(1)}.`, bg: 'aura' } });
+
+  const p = S.persona;
+  add({ t: p.theme, dur: 8000, confetti: 1000, hit: 500, marquee: [p.name, p.name, p.name], h: () => `<p class="eyebrow rise">Your ${yr} L personality</p><div class="holo rise"><div class="top"><span>L Wrapped · ${yr}</span><span>No. ${String(PERSONA_ORDER.indexOf(p.key) + 1).padStart(2, '0')} / ${String(PERSONA_ORDER.length).padStart(2, '0')}</span></div><div class="badge">${iconSvg(p.icon)}</div><p class="big">${esc(p.name)}</p><p class="say">${esc(p.line)}</p>${S.rising ? `<p class="rising">Rising sign: ${esc(S.rising.name)}</p>` : ''}</div>`,
+    card: { eyebrow: `My ${yr} L personality`, big: p.name, line: p.line, theme: p.theme, icon: p.icon } });
+
+  const cl = S.club;
+  add({ t: cl.theme, dur: 7500, art: () => echoArt('club'), h: () => `<p class="eyebrow rise">Your L club</p><span class="club rise"><i>L</i>Welcome to the club</span><p class="big rise"><span class="acc">${esc(cl.name)}</span></p><p class="say rise">Your role: ${esc(cl.role)}</p><p class="sub rise">${esc(cl.line)} Share this card and find your clubmates.</p>`,
+    card: { eyebrow: `My ${yr} L club`, big: cl.name, line: `Role: ${cl.role}. ${cl.line}`, theme: cl.theme } });
+
+  add({ t: 't-ink', dur: 10000, h: () => `<p class="eyebrow rise">What your Ls say</p><ul class="insights">${S.insights.map(x => `<li class="rise"><b>${esc(x.big)}</b><span>${esc(x.text)}</span></li>`).join('')}</ul>`,
+    card: { eyebrow: `What my ${yr} Ls taught me`, big: S.insights[0].big, line: S.insights[0].text, rows: S.insights.slice(1, 3).map(x => [x.big, x.text.split(/[.(]/)[0]]) } });
+  add({ t: 't-legal', dur: 10000, h: () => `<p class="eyebrow rise">Your ${yr + 1} game plan</p><p class="say rise">Built from your own Ls.</p><ol class="plan">${S.plan.map(x => `<li class="rise">${esc(x)}</li>`).join('')}</ol>`,
+    card: { eyebrow: `My ${yr + 1} game plan`, big: `${plural(nL, 'L')} in. Here's the plan.`, list: S.plan } });
+
+  if (CHALLENGER) {
+    const c = CHALLENGER, me = S.name || 'You';
+    const rowsVs = [['Ls', nL, c.nL], ['Interviews', S.nI, c.nI], ['Offers', S.nO, c.nO], ['Ghosted', S.ghosted, c.ghosted], ['So close', S.heart, c.heart], ['Projects', S.nProj || 0, c.nProj]].filter(r => r[1] || r[2]);
+    const diff = Math.abs(nL - c.nL);
+    const verdict = nL > c.nL ? N(`Omo. You out-L'd ${c.name} by ${diff}.`, `You out-L'd ${c.name} by ${diff}.`) : nL < c.nL ? `${c.name} took ${diff} more L${diff === 1 ? '' : 's'} than you. Respect the grind.` : 'Dead even. Same Ls, same grind.';
+    add({ t: 't-pink', dur: 10000, confetti: 700, h: () => `<p class="eyebrow rise">L Party</p><p class="big rise">${esc(me)} <span class="acc">vs</span> ${esc(c.name)}</p><div class="vs rise"><span></span><span class="h">${esc(me)}</span><span class="h">${esc(c.name)}</span>${rowsVs.map(r => `<span>${r[0]}</span><b class="${r[1] > r[2] ? 'win' : ''}">${r[1]}</b><b class="${r[2] > r[1] ? 'win' : ''}">${r[2]}</b>`).join('')}</div><p class="say rise">${esc(verdict)}</p>`,
+      card: { eyebrow: 'L Party', big: `${me} ${nL} vs ${c.name} ${c.nL}`, line: verdict, rows: rowsVs.slice(0, 4).map(r => [`${r[1]} · ${r[2]}`, r[0]]) } });
+  }
+  // L scrapbook (after YouTube Recap 2026's six-year scrapbook): typed-in past years plus anything remembered on this device
+  const hist = readHistory(), pastMap = {};
+  Object.keys(hist).forEach(y => { if (+y < yr && +y >= yr - 5) pastMap[y] = { nL: hist[y].nL || 0, nO: hist[y].nO || 0 }; });
+  Object.keys(S.past || {}).forEach(y => { if (+y < yr) pastMap[y] = S.past[y]; });
+  const book = Object.keys(pastMap).map(Number).sort((a, b) => a - b).map(y => ({ year: y, ...pastMap[y] })).concat([{ year: yr, nL, nO: S.nO, now: true }]);
+  if (book.length >= 2) {
+    const maxL = Math.max(...book.map(b => b.nL)), minL = Math.min(...book.map(b => b.nL)), sumL = book.reduce((a, b) => a + b.nL, 0), sumW = book.reduce((a, b) => a + b.nO, 0);
+    book.forEach(b => { b.label = b.now ? 'This year' : b.nO ? 'W year' : b.nL === maxL ? 'Peak L year' : b.nL === minL ? 'Quiet year' : 'Kept going'; });
+    const prevB = book[book.length - 2], d = nL - prevB.nL, pct = prevB.nL ? Math.round(Math.abs(d) / prevB.nL * 100) : 0;
+    const msg = d < 0 ? `${pct}% fewer Ls than ${prevB.year}. Growth.` : d > 0 ? `${d} more Ls than ${prevB.year}. More shots, more Ls. That's motion.` : `Same Ls as ${prevB.year}. Consistent.`;
+    const cols = PAL.colors;
+    add({ t: 't-paper', dur: 10000, h: () => `<p class="eyebrow rise">Your L scrapbook · ${book[0].year}–${yr}</p><p class="say rise">${plural(sumL, 'L')} across ${book.length} years${sumW ? `, ${plural(sumW, 'W')}` : ''}. Still here.</p><div class="scrap">${book.map((b, k) => `<div class="pol${b.now ? ' now' : ''}" style="--r:${[-4, 3, -2, 5, -3, 2][k % 6]}deg;animation-delay:${(.3 + k * .14).toFixed(2)}s"><div class="ph" style="background:linear-gradient(${120 + k * 40}deg,${cols[k % 3]},${cols[(k + 1) % 3]})"><span>${b.nL}<small>L${b.nL === 1 ? '' : 's'}${b.nO ? ` · ${b.nO} W` : ''}</small></span></div><div class="yr">${b.year}</div><div class="lab">${b.label}</div></div>`).join('')}</div><p class="sub rise">${msg}</p>`,
+      card: { eyebrow: `My L scrapbook ${book[0].year}–${yr}`, big: `${plural(sumL, 'L')} across ${book.length} years`, line: msg, rows: book.slice(-4).map(b => [`${b.nL} L`, `${b.year}${b.nO ? ' · ' + b.nO + ' W' : ''}`]) } });
+  }
+
+  add({ t: 't-ink', dur: 9000, confetti: 1400, art: () => echoArt('no no'), marquee: ['Every no is proof you tried', `Ls of ${yr}`, 'Still applying'], h: () => `<p class="eyebrow rise">The beauty of no</p><p class="big">${words('Every no is proof you tried.')}</p><p class="say rise">Most people never apply. You did${S.total ? `, ${S.total} times` : ''}.</p><p class="sub rise">${nL ? `${plural(nL, 'no', 'no\'s')}, and you kept going anyway. ` : ''}${N(`Here's to the Ls of ${yr}. No gree for anybody in ${yr + 1}.`, `Here's to the Ls of ${yr}, and to applying again in ${yr + 1}.`)}</p>`,
+    card: { eyebrow: 'The beauty of no', big: 'Every no is proof I tried.', line: `${plural(nL, 'L')} in ${yr}. Still applying.` } });
+
+  const core = L.filter(x => !x.bonus), extras = L.filter(x => x.bonus);
+  if (extras.length) core.push({ t: 't-violet', dur: null, bonusGate: true, h: () => `<p class="eyebrow rise">That's your main story</p><p class="big rise">Want the <span class="acc">bonus Ls?</span></p><p class="say rise">${extras.length} more slides: rejection bingo, your worst month, the coldest L, your aura and more.</p><div class="actions interactive rise" style="justify-content:flex-start;margin-top:18px"><button class="btn" id="bonus-go" type="button">Show me the bonus</button><button class="btn alt" id="bonus-skip" type="button">Skip to my card</button></div>`,
+    after(){ $('#bonus-go').onclick = () => show(cur + 1); $('#bonus-skip').onclick = () => show(slides.length - 1); } });
+  return core.concat(extras, [{ t: 't-red', dur: null, final: true, h: finalHTML }]);
+}
+
+/* ================= final slide ================= */
+let fmt = 'post', tone = 'vulnerable', POSTS = null;
+const FORMATS = { story: [1080, 1920, 'Story'], post: [1080, 1350, 'Post'], square: [1080, 1080, 'Square'] };
+const fmtButtons = cur => Object.entries(FORMATS).map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="${k === cur}">${v[2]}</button>`).join('');
+function summarySpec(){
+  const rows = [[S.nI, 'Interviews'], [S.nO, 'Offers'], S.ghosted ? [S.ghosted, 'Ghosted'] : [S.heart, 'So-close Ls'], S.nProj ? [S.nProj, 'Projects built'] : S.peakMonth >= 0 ? [MONTH_NAMES[S.peakMonth].slice(0, 3), 'Worst month'] : [TIERS[S.tier], 'Skin']];
+  return { eyebrow: `My ${S.year} in Ls${S.name ? ' · ' + S.name : ''}`, big: `${S.nL} Ls`, line: `L-to-W ratio ${S.nL}:${S.nO} · ${S.persona.name}${S.cliches[0] ? ` · top phrase “${S.cliches[0].label}”` : ''}`, rows, bg: 'aura', stamp: 'STILL APPLYING' };
+}
+function finalHTML(){
+  return `<div class="final"><p class="eyebrow">Your L Wrapped</p><img id="cardimg" alt="Your L Wrapped summary card"><div class="fmt" id="finalfmt">${fmtButtons(fmt)}</div>
+  <div class="actions"><button class="btn" id="dl" type="button">Save image</button><a class="btn alt" id="fin-wa" target="_blank" rel="noopener">WhatsApp</a><button class="btn alt" id="fin-ig" type="button">Instagram</button><button class="btn alt" id="replay" type="button">Watch again</button></div>
+  <div class="composer"><h3>Write my post</h3><div class="fmt" id="tones"><button type="button" data-t="vulnerable" aria-pressed="${tone === 'vulnerable'}">Honest</button><button type="button" data-t="funny" aria-pressed="${tone === 'funny'}">Funny</button><button type="button" data-t="motivational" aria-pressed="${tone === 'motivational'}">Motivating</button></div>
+  <label class="small" for="posttext">Edit it however you like. Then attach your image.</label><textarea id="posttext" spellcheck="true"></textarea>
+  <div class="actions" style="justify-content:flex-start"><button class="btn" id="copypost" type="button">Copy post</button><a class="btn alt" id="li" target="_blank" rel="noopener">Post on LinkedIn</a><a class="btn alt" id="tw" target="_blank" rel="noopener">Post on X</a></div></div>
+  <div class="composer" id="vidbox"><h3>Make it a video</h3><p class="small" style="opacity:.9">A short clip of your Wrapped for WhatsApp Status, Instagram Reels and TikTok.</p>
+  <div class="actions" style="justify-content:flex-start"><button class="btn" id="mkvid" type="button">Make my video</button></div><p class="small" id="vidstatus" aria-live="polite"></p>
+  <video id="vidprev" playsinline controls muted loop hidden></video><div class="actions" id="vidactions" style="justify-content:flex-start" hidden><button class="btn" id="vidsave" type="button">Save video</button><button class="btn alt" id="vidshare" type="button" hidden>Share video…</button></div></div>
+  <div class="composer"><h3>L Party: challenge your friends</h3><p class="small" style="opacity:.9">Send your link. When a friend makes theirs, they get a side-by-side card of who took more Ls. Only your numbers go in the link, never your emails.</p>
+  <label class="small" for="invitetext">Your message</label><textarea id="invitetext" style="min-height:120px"></textarea>
+  <div class="actions" style="justify-content:flex-start"><a class="btn" id="inv-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" id="inv-x" target="_blank" rel="noopener">X</a><a class="btn alt" id="inv-li" target="_blank" rel="noopener">LinkedIn</a><button class="btn alt" id="inv-copy" type="button">Copy message</button><button class="btn alt" id="inv-more" type="button" hidden>More…</button></div></div>
+  <p class="small">Saving doesn't work here? Press and hold (or right-click) the card to save it.</p>
+  <button class="btn alt" id="again" type="button">Start over</button></div>`;
+}
+async function wireFinal(){
+  const img = $('#cardimg');
+  const renderSummary = async () => { const r = await renderCard(summarySpec(), fmt); if ($('#cardimg')) $('#cardimg').src = r.url; state.summary = r; };
+  renderSummary();
+  $('#finalfmt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fmt = b.dataset.f; $('#finalfmt').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderSummary(); });
+  const ptext = $('#posttext');
+  const setTone = t => { tone = t; ptext.value = POSTS[t]; $('#tones').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === t)); links(); };
+  const links = () => { $('#li').href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(ptext.value); $('#tw').href = 'https://x.com/intent/post?text=' + encodeURIComponent(ptext.value.length <= 270 ? ptext.value : POSTS.x); };
+  $('#tones').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTone(b.dataset.t); });
+  ptext.addEventListener('input', links);
+  setTone(tone);
+  $('#copypost').onclick = async () => { try { await navigator.clipboard.writeText(ptext.value); toast('Post copied'); } catch { ptext.select(); toast('Selected. Copy it with your keyboard'); } };
+  $('#dl').onclick = () => state.summary && saveImage(state.summary, `l-wrapped-${S.year}-${fmt}.png`);
+  const finCap = `${POSTS.x}\n\nGet your own L Wrapped: ${appUrl()}`;
+  renderCard(summarySpec(), 'story').then(r => { state.summaryStory = r; });
+  $('#fin-wa').href = shareLinks(finCap).wa;
+  $('#fin-wa').onclick = e => { if (canShareFiles() && state.summary) { e.preventDefault(); shareImage(state.summary, finCap); } };
+  $('#fin-ig').onclick = () => shareInstagram(state.summaryStory || state.summary, finCap, `l-wrapped-${S.year}-story.png`);
+  $('#replay').onclick = () => { state = {}; slides = buildSlides(S); show(1); };
+  $('#again').onclick = closeStory;
+  const inv = $('#invitetext');
+  inv.value = `I took ${plural(S.nL, 'L')} in ${S.year}${S.ghosted ? ` and got ghosted ${S.ghosted} times` : ''}. My L personality is ${S.persona.name} and I'm in ${S.club.name}. 😅\n\nBet you took more Ls than me. Make yours and we'll compare (private, nothing leaves your browser):\n${appUrl()}#${encodeVs(S)}`;
+  wireVideo();
+  const invLinks = () => { const l = shareLinks(inv.value); $('#inv-wa').href = l.wa; $('#inv-x').href = l.x; $('#inv-li').href = l.li; };
+  inv.addEventListener('input', invLinks); invLinks();
+  $('#inv-copy').onclick = async () => { if (await copyText(inv.value)) toast('Message copied'); else { inv.select(); toast('Selected. Copy it with your keyboard'); } };
+  if (navigator.share) { $('#inv-more').hidden = false; $('#inv-more').onclick = () => navigator.share({ title: 'L Wrapped', text: inv.value }).catch(() => {}); }
+}
+
+/* ================= share cards (drawn on canvas, never uploaded) ================= */
+const THEMES = { 't-red': ['#e8392b', '#fff4e8', '#1d0f14'], 't-legal': ['#ffd23f', '#1d0f14', '#e8392b'], 't-violet': ['#6b4eff', '#f5f0ff', '#ffd23f'], 't-pink': ['#ff9ecf', '#1d0f14', '#6b4eff'], 't-moss': ['#0f5c45', '#e9ffe0', '#ffd23f'], 't-ink': ['#1d0f14', '#fff4e8', '#ff9ecf'], 't-paper': ['#f6efe3', '#1d0f14', '#e8392b'] };
+let fontsReady = null;
+function loadFonts(){ return fontsReady || (fontsReady = Promise.all(['800 100px "Bricolage Grotesque"', '600 40px "Bricolage Grotesque"', '700 30px "JetBrains Mono"', '500 30px "Instrument Sans"'].map(f => document.fonts.load(f))).catch(() => {})); }
+function iconImage(key, color){ return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="${color}" style="--acc:${color}">${(ICONS[key] || '').replace(/var\(--acc\)/g, '#00000055').replace(/currentColor/g, color)}</svg>`); }); }
+async function renderCard(spec, format){
+  await loadFonts();
+  const [W, H] = FORMATS[format] || FORMATS.post;
+  const theme = spec.theme || (slides[cur] && slides[cur].t) || 't-red';
+  const th0 = PAL[ROLE[theme]] || PAL.bold;
+  let [bg, fg, acc] = [th0.bg, th0.fg, th0.acc];
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const D = '"Bricolage Grotesque", "Arial Narrow", sans-serif', M = '"JetBrains Mono", monospace', B = '"Instrument Sans", system-ui, sans-serif';
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  const wrap = (txt, font, maxW) => { x.font = font; const out = []; let line = ''; for (const w of String(txt).split(/\s+/)) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; };
+  const PAD = 72, CW = W - PAD * 2;
+
+  if (spec.bg === 'aura') {
+    bg = PAL.night.bg; fg = '#fff4e8'; acc = PAL.pop.bg;
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    PAL.colors.forEach((col, i) => { const [cx, cy] = [[.25, .2], [.85, .45], [.35, .85]][i]; const g = x.createRadialGradient(W * cx, H * cy, 0, W * cx, H * cy, Math.max(W, H) * .55); g.addColorStop(0, col + 'dd'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fillRect(0, 0, W, H); });
+    x.fillStyle = 'rgba(29,15,20,.35)'; x.fillRect(0, 0, W, H);
+  } else { x.fillStyle = bg; x.fillRect(0, 0, W, H); }
+  x.save(); x.globalAlpha = spec.bg === 'aura' ? .05 : .08; x.fillStyle = fg; x.font = `800 ${Math.min(W, H) * 1.1}px ${D}`; x.translate(W * .42, H - 40); x.rotate(-.12); x.fillText('L', 0, 0); x.restore();
+
+  // header
+  x.fillStyle = fg; x.font = `700 28px ${M}`; x.textBaseline = 'alphabetic';
+  x.fillText(`L WRAPPED · ${S.year}`, PAD, 100);
+  x.fillStyle = acc; rr(W - PAD - 52, 62, 52, 52, 12); x.fill(); x.fillStyle = bg; x.font = `800 40px ${D}`; x.textAlign = 'center'; x.fillText('L', W - PAD - 26, 102); x.textAlign = 'left';
+
+  // measure content
+  const eyeF = `700 30px ${M}`;
+  const eyeLines = wrap(spec.eyebrow.toUpperCase(), eyeF, CW);
+  let bigSize = Math.min(240, W * .22), bigLines;
+  const maxBigH = spec.bingo ? H * .14 : spec.rows ? H * .28 : H * .4;
+  do { bigLines = wrap(spec.big, `800 ${bigSize}px ${D}`, CW); bigSize -= 6; } while ((bigLines.length * bigSize * .95 > maxBigH || bigLines.some(l => x.measureText(l).width > CW)) && bigSize > 48);
+  bigSize += 6;
+  const lineF = `500 ${W > 1000 ? 40 : 34}px ${B}`;
+  const lineLines = spec.line ? wrap(spec.line, lineF, CW).slice(0, spec.rows || spec.bingo ? 3 : 6) : [];
+  const rowsH = spec.rows ? Math.ceil(spec.rows.length / 2) * 150 + 30 : 0;
+  const listF = `500 ${W > 1000 ? 36 : 32}px ${B}`;
+  const listItems = spec.list ? spec.list.map(t => wrap(t, listF, CW - 90).slice(0, 4)) : [];
+  const listH = listItems.reduce((h, ls) => h + ls.length * 46 + 34, 0);
+  const gridSize = spec.bingo ? Math.min(CW, H - 420 - eyeLines.length * 40 - bigLines.length * bigSize) : 0;
+  const total = eyeLines.length * 42 + 20 + bigLines.length * bigSize * .95 + (lineLines.length ? 24 + lineLines.length * 52 : 0) + (rowsH ? 40 + rowsH : 0) + (gridSize ? 30 + gridSize : 0) + (listH ? 30 + listH : 0);
+  let y = Math.max(170, (H - 90 - total) / 2 + 40);
+
+  x.fillStyle = fg; x.globalAlpha = .85; eyeLines.forEach(l => { x.font = eyeF; x.fillText(l, PAD, y + 30); y += 42; }); x.globalAlpha = 1; y += 20;
+  x.fillStyle = spec.bg === 'aura' ? fg : fg; x.font = `800 ${bigSize}px ${D}`;
+  bigLines.forEach(l => { y += bigSize * .82; x.fillText(l, PAD - 4, y); y += bigSize * .13; });
+  if (spec.stamp) {
+    x.font = `700 44px ${M}`; const sw = Math.max(240, x.measureText(spec.stamp).width + 50); x.save(); x.translate(W - PAD - sw / 2 + 10, Math.min(y - bigSize * 1.05, H - 300)); x.rotate(-.16); x.strokeStyle = acc; x.lineWidth = 8;
+    rr(-sw / 2, -42, sw, 84, 12); x.stroke(); x.fillStyle = acc; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(spec.stamp, 0, 2); x.restore(); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  }
+  if (lineLines.length) { y += 24; x.font = lineF; x.fillStyle = fg; lineLines.forEach(l => { y += 44; x.fillText(l, PAD, y); y += 8; }); }
+  if (spec.rows) {
+    y += 40; const colW = CW / 2;
+    x.fillStyle = spec.bg === 'aura' || fg === CREAM ? 'rgba(255,244,232,.12)' : 'rgba(29,15,20,.9)'; rr(PAD, y, CW, rowsH, 26); x.fill();
+    const tc = spec.bg === 'aura' || bg === '#1d0f14' ? '#fff4e8' : '#fff4e8';
+    spec.rows.forEach(([v, l], i) => { const cx = PAD + 36 + (i % 2) * colW, cy = y + 30 + Math.floor(i / 2) * 150; x.fillStyle = i === 1 && spec.bg === 'aura' && S.nO ? '#ffd23f' : tc; let fs = 84; x.font = `800 ${fs}px ${D}`; while (x.measureText(String(v)).width > colW - 60 && fs > 30) { fs -= 4; x.font = `800 ${fs}px ${D}`; } x.fillText(String(v), cx, cy + 78); x.globalAlpha = .75; x.font = `700 22px ${M}`; x.fillText(String(l).toUpperCase().slice(0, 30), cx, cy + 112, colW - 60); x.globalAlpha = 1; });
+    y += rowsH;
+  }
+  if (listItems.length) {
+    y += 30;
+    listItems.forEach((ls, i) => { x.fillStyle = acc; rr(PAD, y + 4, 56, 56, 28); x.fill(); x.fillStyle = bg; x.font = `800 30px ${D}`; x.textAlign = 'center'; x.fillText(String(i + 1), PAD + 28, y + 43); x.textAlign = 'left'; x.fillStyle = fg; x.font = listF; ls.forEach((l, j) => x.fillText(l, PAD + 84, y + 40 + j * 46)); y += ls.length * 46 + 34; });
+  }
+  if (spec.bingo) {
+    y += 30; const g = gridSize, cell = (g - 3 * 10) / 4;
+    spec.bingo.forEach((cl, i) => { const cx = PAD + (i % 4) * (cell + 10), cy = y + Math.floor(i / 4) * (cell + 10);
+      x.fillStyle = cl.free ? acc : cl.hit ? fg : 'rgba(255,255,255,.08)'; rr(cx, cy, cell, cell, 16); x.fill();
+      if (!cl.hit) { x.strokeStyle = fg; x.globalAlpha = .35; x.lineWidth = 2; x.stroke(); x.globalAlpha = 1; }
+      x.fillStyle = cl.hit ? bg : fg; const fs = Math.max(16, cell * .12); const ls = wrap(cl.label, `600 ${fs}px ${B}`, cell - 20).slice(0, 4); x.textAlign = 'center'; ls.forEach((l, j) => x.fillText(l, cx + cell / 2, cy + cell / 2 - (ls.length - 1) * fs * .6 + j * fs * 1.2 + fs * .35)); x.textAlign = 'left';
+      if (cl.hit && !cl.free) { x.strokeStyle = acc; x.lineWidth = 5; x.beginPath(); x.arc(cx + cell / 2, cy + cell / 2, cell * .36, 0, Math.PI * 2); x.stroke(); } });
+  }
+  if (spec.icon) { const ic = await iconImage(spec.icon, acc); if (ic) { x.save(); x.translate(W - PAD - 150, 150); x.rotate(-.1); x.drawImage(ic, 0, 0, 150, 150); x.restore(); } }
+
+  // footer
+  x.fillStyle = 'rgba(29,15,20,.92)'; x.fillRect(0, H - 90, W, 90);
+  x.fillStyle = '#fff4e8'; x.font = `700 24px ${M}`; x.fillText('#LWRAPPED', PAD, H - 36);
+  x.textAlign = 'right'; x.globalAlpha = .75; x.fillText('LINKEDIN SHOWS THE WINS. THIS IS THE REST.', W - PAD, H - 36, W - PAD * 2 - 220); x.globalAlpha = 1; x.textAlign = 'left';
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  return { blob, url: URL.createObjectURL(blob) };
+}
+
+/* ================= video export: the share cards as a short clip, recorded in the browser ================= */
+async function makeVideo(onProgress){
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error('unsupported');
+  const specs = slides.filter(sl => sl.card && !sl.gate && !sl.quiz).slice(0, 11).map(sl => ({ theme: sl.t, ...sl.card }));
+  specs.push(summarySpec());
+  const bitmaps = [];
+  for (let i = 0; i < specs.length; i++) { const r = await renderCard(specs[i], 'story'); bitmaps.push(await createImageBitmap(r.blob)); URL.revokeObjectURL(r.url); onProgress(Math.round(i / specs.length * 30)); }
+  const W = 720, H = 1280, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const rec = new MediaRecorder(c.captureStream(30), mime ? { mimeType: mime, videoBitsPerSecond: 5e6 } : undefined);
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const per = 2.3, fade = .4, total = specs.length * per;
+  const done = new Promise(r => rec.onstop = r);
+  rec.start(250);
+  const t0 = performance.now();
+  await new Promise(resolve => {
+    const frame = () => {
+      const t = (performance.now() - t0) / 1000;
+      const i = Math.min(bitmaps.length - 1, Math.floor(t / per)), local = t - i * per;
+      const draw = (bm, alpha, z) => { x.globalAlpha = alpha; const w = W * z, h = H * z; x.drawImage(bm, (W - w) / 2, (H - h) / 2, w, h); };
+      x.globalAlpha = 1; x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+      if (i > 0 && local < fade) draw(bitmaps[i - 1], 1, 1.06);
+      draw(bitmaps[i], i > 0 ? Math.min(1, local / fade) : 1, 1.06 - .06 * Math.min(1, local / per));
+      x.globalAlpha = 1;
+      onProgress(30 + Math.round(Math.min(1, t / total) * 70));
+      if (t >= total) resolve(); else requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+  rec.stop(); await done;
+  const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+  const blob = new Blob(chunks, { type });
+  return { blob, url: URL.createObjectURL(blob), ext: type.includes('mp4') ? 'mp4' : 'webm' };
+}
+function wireVideo(){
+  const st = $('#vidstatus');
+  $('#mkvid').onclick = async () => {
+    $('#mkvid').disabled = true; $('#vidactions').hidden = true; $('#vidprev').hidden = true;
+    pause(true, 'video');
+    try {
+      const v = await makeVideo(p => { st.textContent = `Making your video… ${p}%`; });
+      state.video = v; const el = $('#vidprev'); if (!el) return;
+      el.src = v.url; el.hidden = false; el.play().catch(() => {});
+      st.textContent = v.ext === 'webm' ? 'Done. If your phone won\'t post a .webm file, use Save image instead.' : 'Done. Save it or share it straight to your Status or Reels.';
+      $('#vidactions').hidden = false;
+      const f = new File([v.blob], `l-wrapped.${v.ext}`, { type: v.blob.type });
+      $('#vidshare').hidden = !(navigator.canShare && navigator.canShare({ files: [f] }));
+      $('#vidshare').onclick = () => navigator.share({ files: [f], text: `My ${S.year} L Wrapped #LWrapped ${appUrl()}` }).catch(() => {});
+      $('#vidsave').onclick = () => saveImage(v, `l-wrapped-${S.year}.${v.ext}`);
+    } catch { st.textContent = 'This browser can\'t make videos. Try Chrome, or save the image instead.'; }
+    finally { pause(false, 'video'); const b = $('#mkvid'); if (b) { b.disabled = false; b.textContent = 'Make it again'; } }
+  };
+}
+
+let dlCap = null;
+try { window.claude?.use?.('downloads').then(d => { dlCap = d; }).catch(() => {}); } catch {}
+async function saveImage(r, filename){
+  if (dlCap) {
+    try { await dlCap.save({ filename, data: r.blob }); toast('Saved'); return; }
+    catch (e) { if (e && e.code === 'declined') return; }
+  }
+  try { const a = document.createElement('a'); a.href = r.url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); toast('Downloading…'); }
+  catch { toast('Press and hold the image to save it'); }
+}
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); }
+
+/* ================= share sheet ================= */
+let sheetFmt = 'story', sheetCard = null, sheetStory = null;
+async function openSheet(){
+  const s = slides[cur]; const spec = s.final ? summarySpec() : s.card; if (!spec) return;
+  pause(true, 'sheet');
+  $('#sheet').hidden = false; $('#sheetfmt').innerHTML = fmtButtons(sheetFmt);
+  const draw = async () => { sheetCard = await renderCard({ theme: s.t, ...spec }, sheetFmt); $('#sheetimg').src = sheetCard.url; sheetStory = sheetFmt === 'story' ? sheetCard : await renderCard({ theme: s.t, ...spec }, 'story'); };
+  $('#sheetfmt').onclick = e => { const b = e.target.closest('button'); if (!b) return; sheetFmt = b.dataset.f; $('#sheetfmt').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+  $('#sheetsave').onclick = () => sheetCard && saveImage(sheetCard, `l-wrapped-${S.year}-slide-${cur}.png`);
+  const cap = `${spec.eyebrow}: ${spec.big}${spec.line ? '\n' + spec.line : ''}\n\nGet your own L Wrapped: ${appUrl()}\n#LWrapped`;
+  const l = shareLinks(cap); $('#sh-wa').href = l.wa; $('#sh-x').href = l.x; $('#sh-li').href = l.li;
+  $('#sh-wa').onclick = e => { if (canShareFiles() && sheetCard) { e.preventDefault(); shareImage(sheetCard, cap); } };
+  $('#sh-ig').onclick = () => shareInstagram(sheetStory || sheetCard, cap, `l-wrapped-${S.year}-story.png`);
+  $('#sh-copy').onclick = async () => toast(await copyText(cap) ? 'Caption copied. Attach the image.' : 'Copy was blocked here');
+  const nat = $('#sheetnative'); nat.hidden = !navigator.share;
+  nat.onclick = async () => { try { const f = new File([sheetCard.blob], 'l-wrapped.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: cap }); else await navigator.share({ text: cap }); } catch {} };
+  await draw();
+  $('#sheetclose').focus({ preventScroll: true });
+}
+function closeSheet(){ $('#sheet').hidden = true; pause(false, 'sheet'); }
+$('#sheetclose').addEventListener('click', closeSheet);
+$('#share').addEventListener('click', openSheet);
+$('#cardshare').addEventListener('click', openSheet);
+
+/* ================= story engine ================= */
+const T = { dur: 0, elapsed: 0, last: 0, raf: 0, holds: new Set() };
+function tick(now){
+  if (!T.dur) return;
+  if (!T.holds.size) T.elapsed += now - T.last;
+  T.last = now;
+  const p = Math.min(T.elapsed / T.dur, 1);
+  const bar = barsEl.children[cur]; if (bar) bar.firstChild.style.width = (p * 100) + '%';
+  if (p >= 1) { show(cur + 1); return; }
+  T.raf = requestAnimationFrame(tick);
+}
+function pause(on, why){ if (on) T.holds.add(why); else T.holds.delete(why); $('#paused').hidden = !T.holds.has('hold'); }
+function startStory(stats){
+  S = stats; PAL = makePalette(S); POSTS = posts(S); state = {}; fmt = 'post'; tone = 'vulnerable';
+  slides = buildSlides(S);
+  barsEl.innerHTML = slides.map(() => '<span><i></i></span>').join('');
+  $('#yr2').textContent = S.year;
+  story.hidden = false; document.body.style.overflow = 'hidden';
+  show(0);
+  loadFonts();
+}
+function closeStory(){ cancelAnimationFrame(T.raf); T.dur = 0; Confetti.clear(); $('#sheet').hidden = true; T.holds.clear(); story.hidden = true; document.body.style.overflow = ''; }
+function animateCounts(root){
+  root.querySelectorAll('.count').forEach(el => {
+    const n = +el.dataset.n, t0 = performance.now(), dur = REDUCED ? 0 : 1000;
+    const step = t => { const p = dur ? Math.min((t - t0) / dur, 1) : 1; el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+let fxTimers = [];
+function show(i){
+  if (i < 0) i = 0;
+  if (i >= slides.length) i = slides.length - 1;
+  cancelAnimationFrame(T.raf); fxTimers.forEach(clearTimeout); fxTimers = []; Confetti.clear();
+  const back = i < cur;
+  cur = i;
+  story.scrollTop = 0; story.scrollLeft = 0;
+  const s = slides[cur];
+  applyTheme(s.t);
+  const old = slideEl, el = document.createElement('div');
+  el.className = 'slide on-screen entering' + (back ? ' back' : '') + (s.final ? ' scroll' : '');
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = (s.art ? `<div class="art" aria-hidden="true">${s.art()}</div>` : '') + `<div class="content">${typeof s.h === 'function' ? s.h() : s.h}</div>` + (s.marquee ? `<div class="marquee" aria-hidden="true"><div>${('<span>' + s.marquee.map(w => esc(w)).join(' <b>✦</b> ') + ' <b>✦</b></span>').repeat(6)}</div></div>` : '');
+  if (s.marquee) el.classList.add('has-marquee');
+  el.querySelectorAll('.toplist li').forEach((li, k) => { const pt = li.querySelector('.p'), n = li.querySelector('.n'); if (pt && n) n.insertAdjacentHTML('afterend', coverHTML(pt.textContent, k)); });
+  if (!REDUCED && old.firstChild) {
+    const w = document.createElement('div'), th = PAL[ROLE[s.t] || 'night'] || PAL.night;
+    w.className = 'wipe'; w.style.background = th.bg;
+    w.style.setProperty('--wx', back ? '8%' : (lastTap.x != null ? lastTap.x + 'px' : '88%'));
+    w.style.setProperty('--wy', lastTap.y != null ? lastTap.y + 'px' : '50%');
+    stage.insertBefore(w, $('#confetti')); setTimeout(() => w.remove(), 1300);
+  }
+  lastTap.x = lastTap.y = null;
+  old.removeAttribute('id'); old.removeAttribute('aria-live');
+  old.parentNode.insertBefore(el, old);
+  el.id = 'slide'; slideEl = el;
+  fitSlide(el);
+  if (REDUCED || !old.firstChild) old.remove();
+  else { old.classList.remove('entering', 'back'); if (back) old.classList.add('back'); void old.offsetWidth; old.classList.add('leaving'); setTimeout(() => old.remove(), 520); }
+  [...barsEl.children].forEach((b, j) => { b.firstChild.style.width = j < cur ? '100%' : '0%'; });
+  $('#tapnote').hidden = !!(s.final || s.gate || s.dur === null);
+  $('#next').hidden = !!s.final; $('#prev').hidden = !!s.final;
+  $('#navnext').hidden = !!s.final || s.dur === null; $('#navprev').hidden = cur === 0;
+  $('#share').hidden = !(s.card || s.final);
+  $('#cardshare').hidden = !s.card || !!s.final || !!s.gate;
+  animateCounts(slideEl);
+  if (s.hit) fxTimers.push(setTimeout(() => { if (!REDUCED) { story.classList.remove('shake'); void story.offsetWidth; story.classList.add('shake'); } }, s.hit));
+  if (s.confetti) fxTimers.push(setTimeout(() => Confetti.burst([...PAL.colors, PAL.soft.bg, '#fff4e8']), s.confetti));
+  if (s.after) s.after(slideEl);
+  if (s.gate) {
+    $('#start-sound').onclick = () => show(1);
+    $('#start-sound').focus({ preventScroll: true });
+  }
+  if (s.final) { wireFinal(); slideEl.scrollTop = 0; }
+  T.dur = s.dur || 0; T.elapsed = 0; T.last = performance.now();
+  if (T.dur) T.raf = requestAnimationFrame(tick);
+}
+// Scale a slide's content down when it is taller than the screen (small phones, landscape).
+function fitWidth(root){
+  root.querySelectorAll('.big,.huge').forEach(h => {
+    h.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(h).fontSize), guard = 0;
+    while (h.scrollWidth > h.clientWidth + 1 && fs > 18 && guard++ < 40) { fs *= .93; h.style.fontSize = fs.toFixed(1) + 'px'; }
+  });
+}
+function fitSlide(el){
+  const inner = el && el.querySelector(':scope > .content');
+  if (!inner) return;
+  fitWidth(inner);
+  if (el.classList.contains('scroll')) return;
+  inner.style.zoom = '';
+  const cs = getComputedStyle(el), avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), need = inner.scrollHeight;
+  if (need > avail && avail > 0) inner.style.zoom = Math.max(.5, (avail / need) * .98).toFixed(3);
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitSlide(slideEl), 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSlide(slideEl));
+function applyTheme(t){
+  const th = PAL[ROLE[t] || 'night'] || PAL.night, st = story.style;
+  st.setProperty('--bg', th.bg); st.setProperty('--fg', th.fg); st.setProperty('--acc', th.acc);
+  th.b.forEach((c, i) => st.setProperty('--b' + (i + 1), c));
+  story.dataset.tone = th.dark ? 'dark' : 'light';
+}
+story.addEventListener('pointermove', e => { if (REDUCED) return; const r = stage.getBoundingClientRect(); story.style.setProperty('--px', Math.max(-.6, Math.min(.6, (e.clientX - r.left) / r.width - .5)).toFixed(3)); story.style.setProperty('--py', Math.max(-.6, Math.min(.6, (e.clientY - r.top) / r.height - .5)).toFixed(3)); });
+$('#close').addEventListener('click', closeStory);
+$('#navprev').addEventListener('click', () => show(cur - 1));
+$('#navnext').addEventListener('click', () => show(cur + 1));
+
+// tap / hold / swipe
+let down = null, holdT;
+['prev', 'next'].forEach(id => {
+  const z = $('#' + id);
+  z.addEventListener('pointerdown', e => { down = { x: e.clientX, t: performance.now(), held: false }; holdT = setTimeout(() => { if (down) { down.held = true; pause(true, 'hold'); } }, 230); });
+  z.addEventListener('pointerup', e => {
+    clearTimeout(holdT); if (!down) return;
+    const sr = stage.getBoundingClientRect(); lastTap.x = Math.round(e.clientX - sr.left); lastTap.y = Math.round(e.clientY - sr.top);
+    const dx = e.clientX - down.x, held = down.held; down = null;
+    if (held) { pause(false, 'hold'); return; }
+    if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
+    else show(cur + (id === 'next' ? 1 : -1));
+  });
+  z.addEventListener('pointercancel', () => { clearTimeout(holdT); if (down && down.held) pause(false, 'hold'); down = null; });
+  z.addEventListener('click', e => e.preventDefault());
+  z.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); show(cur + (id === 'next' ? 1 : -1)); } });
+});
+document.addEventListener('keydown', e => {
+  if (story.hidden) return;
+  if (!$('#sheet').hidden) { if (e.key === 'Escape') closeSheet(); return; }
+  const typing = /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
+  if (typing) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+  else if (e.key === 'ArrowLeft') show(cur - 1);
+  else if (e.key === ' ') { e.preventDefault(); pause(!T.holds.has('hold'), 'hold'); }
+  else if (e.key === 'Escape') closeStory();
+});
+document.addEventListener('visibilitychange', () => pause(document.hidden, 'hidden'));
+})();
+</script>
+</body>
+</html>

@@ -3,11 +3,12 @@
 <meta name="description" content="LinkedIn shows the wins. L Wrapped shows the rest. Paste your rejection emails and get your year in Ls, wrapped. Nothing leaves your browser.">
 <meta property="og:title" content="L Wrapped: your year in rejections">
 <meta property="og:description" content="LinkedIn shows the wins. This shows the rest. Get your year in Ls, wrapped, privately in your browser.">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://ibidun-aliyah.github.io/l-wrapped/og.png">
+<meta property="og:url" content="https://ibidun-aliyah.github.io/l-wrapped/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="L Wrapped: your year in rejections">
-<meta name="twitter:image" content="og.png">
+<meta name="twitter:image" content="https://ibidun-aliyah.github.io/l-wrapped/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -1173,7 +1174,7 @@ function makePalette(S){
 const auraTitle = S => S.aura[0][0] === S.aura[1][0] ? S.aura[0][0] : `${S.aura[0][0]} & ${S.aura[1][0]}`;
 
 /* ================= sharing the app ================= */
-const APP_URL = ''; // set this to your public link once hosted, e.g. https://you.github.io/l-wrapped/
+const APP_URL = 'https://ibidun-aliyah.github.io/l-wrapped/'; // the public link every share and challenge points to. Change this one line if you host somewhere else.
 function appUrl(){
   if (APP_URL) return APP_URL;
   if (/^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent|localhost/.test(location.hostname)) return location.origin + location.pathname;

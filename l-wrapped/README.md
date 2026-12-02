@@ -2,25 +2,27 @@
 
 Your year in rejections, wrapped. LinkedIn shows the wins. This shows the rest.
 
-Paste the rejection (and interview, and offer) emails you got this year, or just type your numbers in quick mode, and get an auto-playing story with a soundtrack: total Ls, rejection bingo, your top rejection phrases, your eras, the 3 a.m. rejection, robot rejections, who ghosted you, your L-to-W ratio, highlight reel vs real reel, your L aura and L personality. It ends with share cards for every slide and a ready-to-post LinkedIn / X caption in three tones.
+Everything runs in the visitor's browser: no server, no tracking, and emails never leave the page.
 
-**Privacy:** everything runs in the browser. No server, no storage, no tracking. Emails vanish when the tab closes. Company names are hidden by default.
+## Put it on GitHub (about 5 minutes)
 
-## Settings you might change (in `src/template.html`, then rebuild)
-- `APP_URL`: your public link once hosted, so share and L Party links point to it.
-- `LAUNCH`: the drop date for the countdown banner (default 1 Dec 2026, WAT).
-- `CLUBS`: the six L clubs and their roles.
+You only need the two files in **`upload-to-github/`**: `index.html` and `og.png`.
 
-## How L Party works
-Each Wrapped gets a challenge link like `…#vs-Name-…`. It carries only the numbers (Ls, interviews, offers, ghosted, so close, applications, projects) and the personality, never emails. A friend who opens it sees the challenge and gets a side-by-side slide at the end of their own Wrapped.
+1. **Create the repo.** On GitHub, click **+ → New repository**. Name it exactly **`l-wrapped`**, set it to **Public**, and click **Create repository**.
+2. **Upload the files.** On the new repo's page, click **uploading an existing file**. Drag in `index.html` and `og.png`, then click **Commit changes**.
+3. **Switch on Pages.** Go to **Settings → Pages**. Under **Branch**, pick **`main`** and **`/ (root)`**, then click **Save**.
+4. **Wait a minute or two,** then open **https://ibidun-aliyah.github.io/l-wrapped/**
 
-## Files
-- `index.html`: the app. Open it in a browser or host this folder on GitHub Pages / Netlify / Vercel.
-- `og.png`: link preview image. Once hosted, change the `og:image` / `twitter:image` meta tags in `src/template.html` to the full URL (e.g. `https://you.github.io/l-wrapped/og.png`), since LinkedIn and X need an absolute URL.
-- `src/template.html`: v2 source. `src/build.py` combines it with the email parser from v1 and writes `index.html` and `l-wrapped.html`.
-- `v1/`: the first version, kept as a backup.
+That's it. Share links, L Party challenge links and the LinkedIn/X/WhatsApp link preview already point to that address.
 
-## Build
-```
-python3 l-wrapped/src/build.py
-```
+### Updating it later
+Upload the new `index.html` to the same repo (same **Add file → Upload files** button) and commit. The site updates in a minute or two.
+
+### Hosting somewhere else, or a different repo name?
+Open `index.html`, search for `ibidun-aliyah.github.io/l-wrapped/`, and replace all three matches with your new address.
+
+## For editing the app
+- `src/template.html` is the source. Run `python3 l-wrapped/src/build.py` to rebuild `index.html`, `l-wrapped.html` and the `upload-to-github/` folder.
+- `LAUNCH` sets the countdown date and `CLUBS` the six L clubs.
+- L Party links (`…#vs-Name-…`) carry only the numbers and personality, never emails.
+- `v1/` is the first version, kept as a backup.

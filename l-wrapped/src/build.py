@@ -31,3 +31,11 @@ head, body = t.split('<!-- /head -->', 1)
     + head.strip() + '\n</head>\n<body>\n' + body.strip() + '\n</body>\n</html>\n'
 )
 print('built l-wrapped.html and index.html')
+
+# Ready-to-upload folder for GitHub Pages: just these two files go in the repo.
+import shutil
+up = root / 'upload-to-github'
+up.mkdir(exist_ok=True)
+shutil.copy(root / 'index.html', up / 'index.html')
+shutil.copy(root / 'og.png', up / 'og.png')
+print('wrote upload-to-github/index.html and og.png')
