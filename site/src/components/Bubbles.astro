@@ -1,0 +1,12 @@
+---
+// Floating bubbles. Tap one to pop it.
+const bubbles = [
+  [6, 54, 0, 15], [18, 30, -6, 18], [31, 70, -11, 21], [47, 38, -3, 16], [58, 24, -9, 14],
+  [66, 62, -14, 22], [77, 34, -5, 17], [86, 46, -12, 19], [93, 26, -1, 15],
+];
+---
+<div class="bubbles" aria-hidden="true">
+  {bubbles.map(([left, size, delay, dur]) => (
+    <span class="bubble" style={`left:${left}%;width:${size}px;height:${size}px;animation-delay:${delay}s;animation-duration:${dur}s`}></span>
+  ))}
+</div>

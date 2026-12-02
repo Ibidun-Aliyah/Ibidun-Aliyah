@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Gear from '../components/Gear.astro';
+import Sparkle from '../components/Sparkle.astro';
+import Bubbles from '../components/Bubbles.astro';
 import PostRow from '../components/PostRow.astro';
 import { getPosts } from '../lib/posts';
 import { SITE } from '../site.config';
@@ -13,13 +15,19 @@ const ticker = [...topics, ...topics];
 <Base>
   <div class="wrap">
     <section class="hero">
-      <Gear class="hero-gear" teeth={12} />
-      <p class="kicker">Mechatronics Engineering · LASUSTECH, Lagos</p>
-      <h1>I build little <em>robots</em> for big human problems.</h1>
+      <Bubbles />
+      <Gear class="sun-gear" teeth={12} face />
+      <Sparkle class="twinkle" style="width:30px;left:48%;top:13%" />
+      <Sparkle class="twinkle pink" style="width:20px;left:56%;top:44%;animation-delay:-.8s" />
+      <Sparkle class="twinkle sky" style="width:24px;right:4%;top:66%;animation-delay:-1.5s" />
+      <Sparkle class="twinkle white" style="width:16px;left:-6px;top:30%;animation-delay:-.3s" />
+      <p class="kicker"><Sparkle />Mechatronics Engineering · LASUSTECH, Lagos</p>
+      <h1>I build little <em>robots</em> for <span class="hl">big human problems.</span></h1>
       <p class="lede">I’m Aliyah, an engineering student working towards AI, robotics and embedded systems. This is my log of everything I build, compete in, learn and organise.</p>
       <div class="actions">
         <a class="btn" href={u('/log/')}>Read the log</a>
         <a class="link" href={u('/about/')}>More about me</a>
+        <span class="note">← start here! ✦</span>
       </div>
     </section>
   </div>
@@ -29,15 +37,15 @@ const ticker = [...topics, ...topics];
   <div class="wrap">
     <section class="section" aria-label="Highlights">
       <div class="stats">
-        <div><b>3rd</b><span>at the World Robot Olympiad (WRO) Nigeria national finals</span></div>
-        <div><b>4.24</b><span>CGPA, the highest in my 200-level cohort</span></div>
-        <div><b>AI</b><span>Certified AI developer, Robotics and Artificial Intelligence Nigeria</span></div>
+        <div><Sparkle /><b>3rd</b><span>at the World Robot Olympiad (WRO) Nigeria national finals</span></div>
+        <div><Sparkle /><b>4.24</b><span>CGPA, the highest in my 200-level cohort</span></div>
+        <div><Sparkle /><b>AI</b><span>Certified AI developer, Robotics and Artificial Intelligence Nigeria</span></div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="latest-h">
       <div class="section-head">
-        <h2 id="latest-h">Latest from the log</h2>
+        <h2 id="latest-h">Latest from the log <em>✦</em></h2>
         <a class="link" href={u('/log/')}>See everything</a>
       </div>
       <div class="rows">{posts.map((p) => <PostRow post={p} />)}</div>
@@ -45,6 +53,9 @@ const ticker = [...topics, ...topics];
 
     <section class="section" id="say-hi" aria-labelledby="hi-h">
       <div class="hi">
+        <Bubbles />
+        <Sparkle class="twinkle white" style="width:34px;right:6%;top:14%" />
+        <Sparkle class="twinkle pink" style="width:22px;right:14%;top:52%;animation-delay:-1s" />
         <p class="label">Open to internships, collaborations and projects</p>
         <h2 id="hi-h">Let’s build something.</h2>
         <span class="email">{SITE.email}</span>

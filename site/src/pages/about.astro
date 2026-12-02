@@ -1,4 +1,5 @@
 ---
+import Sparkle from '../components/Sparkle.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
 import { u } from '../lib/url';
@@ -6,7 +7,9 @@ import { u } from '../lib/url';
 <Base title="About" description="About Aliyah Ibidun Ibiwunmi: Mechatronics Engineering student at LASUSTECH, WRO Nigeria national finals 3rd place, certified AI developer, and RAIN-INN campus lead.">
   <div class="wrap">
     <section class="hero">
-      <p class="kicker">About</p>
+      <Sparkle class="twinkle" style="width:30px;right:6%;top:30%" />
+      <Sparkle class="twinkle pink" style="width:18px;right:14%;top:58%;animation-delay:-1s" />
+      <p class="kicker"><Sparkle />About</p>
       <h1 class="page">Engineering is a tool for solving <em>human problems.</em></h1>
       <p class="lede">I’m Aliyah Ibidun Ibiwunmi, a Mechatronics Engineering student at LASUSTECH in Lagos. I care about AI, robotics and embedded systems, and about technology that works for people in places like home. I don’t wait for the classroom. I build my own learning paths and mix coursework with projects, competitions and community work.</p>
     </section>

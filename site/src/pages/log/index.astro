@@ -1,4 +1,5 @@
 ---
+import Sparkle from '../../components/Sparkle.astro';
 import Base from '../../layouts/Base.astro';
 import PostRow from '../../components/PostRow.astro';
 import { getPosts } from '../../lib/posts';
@@ -11,7 +12,9 @@ const used = Object.entries(KINDS).filter(([k]) => posts.some((p) => p.data.kind
 <Base title="The log" description="Aliyah Ibidun Ibiwunmi's log: robotics competitions, AI certifications, hackathon builds, workshops and lessons from a Mechatronics Engineering student in Lagos.">
   <div class="wrap">
     <section class="hero">
-      <p class="kicker">The log · {posts.length} posts</p>
+      <Sparkle class="twinkle" style="width:30px;right:6%;top:30%" />
+      <Sparkle class="twinkle pink" style="width:18px;right:14%;top:58%;animation-delay:-1s" />
+      <p class="kicker"><Sparkle />The log · {posts.length} posts</p>
       <h1 class="page">Everything I build, compete in and learn.</h1>
       <div class="filters" role="group" aria-label="Show posts by type">
         <button type="button" data-filter="all" aria-pressed="true">Everything</button>
