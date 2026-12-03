@@ -262,6 +262,7 @@ section{margin-top:28px}
 .modes button[aria-pressed="true"]{background:var(--card);border-color:var(--stroke);color:var(--ink);box-shadow:2px 3px 0 var(--sh)}
 
 .ph-seg{margin-bottom:14px}
+.ap-wrap{margin-bottom:10px}.ap-wrap .swipe{margin-bottom:0}.ap-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px 0 18px}.ap-q .chip{cursor:pointer;font:inherit;font-size:13px}
 /* tab bar */
 .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
@@ -839,7 +840,7 @@ function ring(r, size){
 function nextStep(r){
   if (r.Status === 'New') return 'Sorting…';
   if (r.Status === 'Suggested') return 'Suggested by Bisi';
-  if (r.Status === 'Submitted') return 'Submitted · waiting';
+  if (r.Status === 'Submitted') return ['Shortlisted','Interview'].indexOf(r.Outcome) >= 0 ? r.Outcome + ' 🎉 · prep for the next round' : 'Submitted · waiting';
   if (r.Status === 'Closed') return r.Outcome || 'Closed';
   const l = reqs(r), todo = l.filter(x => !x.done);
   if (l.length && !todo.length) return 'Everything ticked · submit it!';
@@ -1643,15 +1644,37 @@ function listing(rows, tips){
     opps: rows.filter(r => r.Category !== 'Event' && r.Category !== 'Other' && r.Status !== 'Closed' && r.Status !== 'Suggested'),
     events: rows.filter(r => r.Category === 'Event' && r.Status !== 'Closed' && r.Status !== 'Suggested'),
     tips: tips,
-    done: rows.filter(r => (r.Status === 'Closed' || r.Status === 'Submitted') && r.Outcome !== 'Archived' && r.Outcome !== 'Dismissed'),
+    applied: rows.filter(r => r.Category !== 'Event' && r.Outcome !== 'Archived' && r.Outcome !== 'Dismissed' && applied(r))
+      .sort((a,b) => appliedDate(b).localeCompare(appliedDate(a))),
+    done: rows.filter(r => r.Status === 'Closed' && !applied(r) && r.Outcome !== 'Archived' && r.Outcome !== 'Dismissed' && r.Category !== 'Other'),
     archived: rows.filter(r => r.Outcome === 'Archived'),
   };
-  const labels = [['opps','Opportunities'],['events','Events'],['tips','Tips'],['done','Submitted & closed'],['archived','Archived']];
+  const labels = [['opps','Opportunities'],['applied','Applied'],['events','Events'],['tips','Tips'],['done','Closed'],['archived','Archived']];
+  if (!groups[tab]) tab = 'opps';
   $('#tabs').innerHTML = labels.map(([k,l]) => `<button data-tab="${k}" aria-pressed="${tab===k}">${l} · ${groups[k].length}</button>`).join('');
   let list = groups[tab];
   const placeBase = list;
   if (window.FTKit && (tab === 'opps' || tab === 'events')){ $('#trplace').innerHTML = FTKit.placeChips(placeBase); list = FTKit.filterPlace(list); } else if ($('#trplace')) $('#trplace').innerHTML = '';
-  if (query) list = list.filter(r => JSON.stringify([r.Title,r.Organisation,r.Topic,r['Key points'],r.Type]).toLowerCase().includes(query));
+  const hit = r => JSON.stringify([r.Title,r.Organisation,r.Topic,r['Key points'],r.Type,r.Notes]).toLowerCase().includes(query);
+  if (query && tab !== 'tips'){
+    const all = rows.filter(r => r.Category !== 'Other' && r.Outcome !== 'Dismissed' && hit(r)), tl = tips.filter(hit);
+    $('#trsort').innerHTML = ''; if ($('#trplace')) $('#trplace').innerHTML = '';
+    $('#all').innerHTML = (all.length || tl.length) ? `<div class="note" style="margin-bottom:6px">Searching everything: ${all.length + tl.length} found</div>` +
+      all.map(r => itemRow(r, applied(r) ? (OUT_TONE[outcomeOf(r)] || 'sky') : (urgency(r) || {}).tone || '', applied(r) ? outcomeOf(r) : r.Outcome === 'Archived' ? 'Archived' : '')).join('') +
+      tl.map(t => `<div class="item" data-tip="${esc(t.ID)}"><span class="dot d-sun"></span><div class="main"><div class="t">${esc(t.Title)}</div><div class="m">Tip · ${esc(t.Topic)}</div></div></div>`).join('')
+      : `<div class="empty">Nothing matches "${esc(query)}". Applied somewhere and never logged it? <button class="btn small" data-logapplied>Log it now</button></div>`;
+    return;
+  }
+  if (query) list = list.filter(hit);
+  if (tab === 'applied'){
+    const waiting = list.filter(r => outcomeOf(r) === 'Waiting').length;
+    $('#trsort').innerHTML = ''; if ($('#trplace')) $('#trplace').innerHTML = '';
+    $('#all').innerHTML = `<div class="row" style="margin-bottom:10px;align-items:center"><span class="note" style="flex:1">${list.length} applied · ${waiting} waiting to hear back</span><button class="btn small" data-logapplied>＋ Log one I applied to</button></div>` +
+      (list.length ? list.map(r => { const o = outcomeOf(r);
+        return `<div class="ap-wrap">${itemRow(r, OUT_TONE[o] || 'sky', o)}${o === 'Waiting' || o === 'Shortlisted' || o === 'Interview' ? `<div class="ap-q"><span class="note">Heard back?</span>${(o === 'Waiting' ? ['Shortlisted','Interview','Accepted','Rejected'] : ['Interview','Accepted','Rejected']).map(x => `<button class="chip" data-qo="${esc(r.ID)}|${x}">${x}</button>`).join('')}</div>` : ''}</div>`; }).join('')
+        : `<div class="empty">Things you mark Submitted show up here with their result.</div>`);
+    return;
+  }
   if (tab === 'tips'){
     $('#all').innerHTML = list.length ? list.slice().reverse().map(t => swipeWrap(t.ID, 'tip', true, `<div class="item" data-tip="${esc(t.ID)}">
       <span class="dot d-sun"></span><div class="main"><div class="t">${esc(t.Title)}</div>
@@ -1840,6 +1863,33 @@ async function setFields(id, fields, msg, undo){
 }
 
 /* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const qo = e.target.closest('[data-qo]');
+  if (qo){ e.stopPropagation(); const [id, o] = qo.dataset.qo.split('|'); openItem(id); setTimeout(() => { const b = document.querySelector(`#sheet [data-outcome="${o}"]`); if (b) b.click(); }, 50); return; }
+  if (e.target.closest('[data-logapplied]')){ e.stopPropagation(); logApplied(); }
+}, true);
+function logApplied(){
+  openSheet(`<div class="sheet-head"><h3>Log an application</h3><button class="btn small ghost" data-close>Close</button></div>
+    <div class="sheet-body"><div class="note">Applied somewhere and never saved it? Add it here so you can track the result.</div>
+    <label class="note" for="la-t">What did you apply for?</label><input id="la-t" placeholder="e.g. Egbin PowerUp Internship" value="${esc(query && query.length > 2 ? query : '')}">
+    <label class="note" for="la-o">Organisation</label><input id="la-o" placeholder="e.g. Egbin Power">
+    <label class="note" for="la-ty">Type</label><select id="la-ty">${['Internship','Scholarship','Fellowship','Competition','Hackathon','Programme','Conference','Job','Grant','Other'].map(x => `<option>${x}</option>`).join('')}</select>
+    <label class="note" for="la-r">Where is it at?</label><select id="la-r">${['Waiting','Shortlisted','Interview','Accepted','Rejected','No response'].map(x => `<option>${x}</option>`).join('')}</select>
+    <label class="note" for="la-d">When did you apply? (roughly is fine)</label><input id="la-d" type="date" value="${iso(TODAY)}">
+    <div class="row"><button class="btn primary" id="la-save">Save</button></div></div>`);
+  $('#la-save').onclick = async () => {
+    const title = $('#la-t').value.trim(); if (!title){ toast('Add a name first.'); return; }
+    const res = $('#la-r').value, b = $('#la-save'); b.disabled = true; b.textContent = 'Saving…';
+    const c = await call({ action:'capture', title, app:'Logged after applying', screenText: title + ' (logged after applying)' });
+    if (!c.ok){ b.disabled = false; b.textContent = 'Save'; toast('Couldn\'t save: ' + (c.error || 'try again')); return; }
+    const f = { Category:'Opportunity', Type:$('#la-ty').value, Organisation:$('#la-o').value.trim(), Title:title, 'Applied on':$('#la-d').value || iso(TODAY),
+      Status: res === 'Waiting' || res === 'Shortlisted' || res === 'Interview' ? 'Submitted' : 'Closed' };
+    if (res !== 'Waiting') f.Outcome = res; else f['Remind on'] = addDays(14);
+    await call({ action:'update', id:c.id, fields:f });
+    closeSheet(); active_(); tab = 'applied'; query = ''; const q = $('#q'); if (q) q.value = '';
+    await load(true); toast(res === 'Waiting' ? 'Logged. I\'ll ask if you heard back in 2 weeks. 🐝' : 'Logged with its result 🐝');
+  };
+}
 document.addEventListener('click', async e => {
   const goBtn = e.target.closest('[data-go]'); if (goBtn){ go(goBtn.dataset.go); return; }
   const actBtn = e.target.closest('[data-act]');

@@ -74,7 +74,11 @@ iPhone/web: docs/ on GitHub Pages ──▶ same kind of script (each person has
 
 ## 3. Current state (26 Nov 2026)
 
-- **App version 6.11** (versionCode 41) built and pushed. The next build should be 6.12 / 42.
+- **App version 6.12** (versionCode 42) built and pushed. The next build should be 6.13 / 43.
+- **Tracker tabs (6.12)**: Opportunities · **Applied** (everything applied(r), newest first, outcome chip + inline "Heard back?"
+  chips `data-qo` that open the item and press the outcome) · Events · Tips · Closed (closed, not applied) · Archived. Typing in
+  the Tracker search now searches ALL rows + tips. "Log one I applied to" (`logApplied()`): capture + update as Submitted/Closed
+  with outcome and Applied on (works in instant mode too).
 - **Instant start (6.11, `assets/local.js` FTLocal)**: when NOT connected to a sheet, `call()` in dashboard.html (and web.js
   `request`) is answered on the phone: rows/tips/docs in `ftl-db`, screenshots via `Android.pouchPut('shot-'+id)` / IndexedDB,
   Gemini called directly with the user's key (`ftl-key`, never leaves the phone; `Android.httpPost` fallback). AI docs are
@@ -285,3 +289,10 @@ if the conversation is summarised or a new session starts. Rule: after finishing
   4 "come back to it" inbox (resume where you stopped), 5 minute estimates + buffer, 6 rejection support, 7 rotating novelty,
   8 smart-timing / context nudges, 9 calm low-stimulation mode, 10 friend body-doubling (later). Recommended 1–3 first.
   **Pending:** her picks.
+- **3 Dec · "No way to see applications I submitted; Egbin PowerUp: got shortlisted, can't remember if I logged it"**: it
+  was never logged. Added it to her sheet (row cmx7qpj7cmy: Egbin PowerUp Internship, Egbin Power Plc, Internship,
+  Submitted, Outcome Shortlisted; Applied on unknown). Built 6.12 (Applied tab, search-everything, log after applying,
+  shortlisted rows say so). Interview prep wasn't auto-generated (only the app's outcome button triggers it): she can tap
+  "Prep my interview" in the item. **Pending:** her confirmation of the Egbin details (date applied, exact programme name).
+- **3 Dec · Also asked (earlier) "Do you think I have ADHD?"**: answered that it can't be judged from here; pointed to the
+  ASRS screener and a professional assessment in Lagos. Personal; nothing to build.
