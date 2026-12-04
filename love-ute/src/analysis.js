@@ -18,6 +18,7 @@ function vAnalysis(){
  <div class="stat"><b>${cs.days?cs.avg.toFixed(1)+'/10':'–'}</b><span>average cramp pain</span></div></div>
  <h2>Cramp report</h2>
  ${cs.days?`<div class="card"><div class="fig" data-fig="cramps" style="height:150px"></div><p class="mut xs" style="margin:6px 0 10px">Average cramp pain by day of your cycle, last 6 months.</p><ul class="list sm"><li><span class="mut" style="width:150px;flex:none">Days with cramps</span>${cs.days}</li><li><span class="mut" style="width:150px;flex:none">Days at 7/10 or worse</span>${cs.sev}</li>${cs.worst?`<li><span class="mut" style="width:150px;flex:none">Worst day</span>${fmtY(cs.worst)} · ${S.logs[cs.worst].cramp}/10</li>`:''}<li><span class="mut" style="width:150px;flex:none">Heat pad time</span>${S.heatMin||0} minutes</li></ul></div>`:`<div class="card"><p class="mut sm" style="margin:0">Log your cramp pain (0–10) on Today or in the daily log, and you'll see your pattern here: which days are worst, and whether it's getting better or worse.</p></div>`}
+ ${typeof muslimAnalysis==='function'?muslimAnalysis():''}
  <h2>Health check</h2>
  ${fl.length?fl.map(([t,d,good])=>`<div class="card flag ${good?'good':''}"><h3>${t}</h3><p class="sm" style="margin:0">${d}</p></div>`).join(''):'<div class="card"><p class="mut sm" style="margin:0">Log at least 3 cycles to get a health check.</p></div>'}
  <h2>Cycle history</h2>

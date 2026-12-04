@@ -25,7 +25,7 @@ const ACT={
  sub:d=>{if(d.v==='wrapped')wIdx=0;view='more';sub=d.v;$('#view').scrollTop=0;render()},
  back:()=>{sub=null;render()},
  setup:()=>{const last=$('#su-last').value,c=Math.round(+$('#su-cyc').value),p=Math.round(+$('#su-per').value),g=$('#su-goal').value;if(!last||last>today()){toast('Pick the date your last period started');return}
-  S.name=$('#su-name').value.trim().slice(0,30);S.goal=g;S.cycle=c>=15&&c<=60?c:28;S.period=p>=1&&p<=12?p:5;S.seed=last;S.setup=true;if(g==='pregnant')S.lmp=last;
+  S.name=$('#su-name').value.trim().slice(0,30);S.goal=g;if($('#su-muslim')&&$('#su-muslim').checked)S.muslim.on=true;S.cycle=c>=15&&c<=60?c:28;S.period=p>=1&&p<=12?p:5;S.seed=last;S.setup=true;if(g==='pregnant')S.lmp=last;
   if(diff(last,today())<S.period&&g!=='pregnant')range(last,today()).forEach(d=>lg(d).flow='medium');save();render();toast('Welcome. Ute is writing your first letter.')},
  demo:()=>loadDemo(),
  log:()=>openLog(today()),logday:d=>openLog(d.d),day:d=>d.d>today()?openPredict(d.d):openLog(d.d),
@@ -76,6 +76,7 @@ const ACT={
  wgo:d=>{wIdx=+d.v;wDraw()},wstep:d=>{wIdx=(wIdx+WCARDS.length+(+d.v))%WCARDS.length;wDraw()},wsave:()=>wSave(),
  pointsInfo:()=>{view='more';sub='points';render()}
 };
+if(typeof MUSLIM_ACT!=='undefined')Object.assign(ACT,MUSLIM_ACT);
 $('#app').addEventListener('click',e=>{if(e.target.closest('#lock'))return;const a=e.target.closest('[data-act]');if(!a)return;const f=ACT[a.dataset.act];if(f){e.preventDefault();f(a.dataset,a)}});
 $('#sheetw').addEventListener('click',e=>{if(e.target.id==='sheetw')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheetw').hidden)closeSheet()});

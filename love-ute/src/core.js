@@ -46,8 +46,8 @@ const CRAMPW=['none','barely there','mild','mild','noticeable','moderate','moder
 
 /* ================= state & storage ================= */
 const LSK='period-app-v1';
-const blank=()=>({v:2,setup:false,name:'',cycle:28,period:5,luteal:14,goal:'track',lmp:null,pill:{on:false,type:'21',start:null},rem:{period:true,fertile:true,pms:true,pill:true,log:false},units:{temp:'C',weight:'kg'},deviceOnly:false,pin:null,tags:[],logs:{},seed:null,demo:false,nudged:false,look:'art',cozy:false,cozyLook:'night',points:0,earned:{},letters:{},chat:[],chatDays:{},glow:[],doors:{},rs:{},stars:{},garden:[null,null,null,null,null,null],plays:0,sos:[],updated:0});
-const merge=x=>{const b=blank(),o=Object.assign(b,x||{});for(const k of ['pill','rem','units'])o[k]=Object.assign(blank()[k],(x&&x[k])||{});if(!Array.isArray(o.garden)||o.garden.length!==6)o.garden=blank().garden;return o};
+const blank=()=>({v:2,setup:false,name:'',cycle:28,period:5,luteal:14,goal:'track',lmp:null,pill:{on:false,type:'21',start:null},rem:{period:true,fertile:true,pms:true,pill:true,log:false},units:{temp:'C',weight:'kg'},deviceOnly:false,pin:null,tags:[],logs:{},seed:null,demo:false,nudged:false,look:'art',cozy:false,cozyLook:'night',points:0,earned:{},letters:{},chat:[],chatDays:{},glow:[],doors:{},rs:{},stars:{},garden:[null,null,null,null,null,null],plays:0,sos:[],muslim:{on:false,madhhab:'hanafi',adj:0,birth:null,owed:0,qada:[],ghusl:[],tasbih:0,tday:null},updated:0});
+const merge=x=>{const b=blank(),o=Object.assign(b,x||{});for(const k of ['pill','rem','units'])o[k]=Object.assign(blank()[k],(x&&x[k])||{});if(!Array.isArray(o.garden)||o.garden.length!==6)o.garden=blank().garden;o.muslim=Object.assign(blank().muslim,(x&&x.muslim)||{});return o};
 let S=blank();
 try{const t=localStorage.getItem(LSK);if(t)S=merge(JSON.parse(t))}catch(e){}
 let docRef=null,saveT,busy=false,again=false;

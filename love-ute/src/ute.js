@@ -17,6 +17,7 @@ function letterFor(d,phase,pday){
  const cl=CRAMPLINE(+l.cramp||0);if(cl)ps.push(cl);
  const all=[].concat(l.pain||[],l.digest||[],l.skin||[],l.crave||[],l.energy==='exhausted'||l.energy==='low'?['tired']:[]);const sy=all.find(x=>SYMLINE[x]);if(sy)ps.push(SYMLINE[sy]);
  const md=(l.mood||[]).find(m=>MOODLINE[m]);if(md)ps.push(MOODLINE[md]);
+ if(typeof mOn==='function'&&mOn()&&phase==='period')ps.push('And remember: this is something Allah has decreed for the daughters of Adam. Resting now is not falling behind.');
  ps.push(TIP[phase]||TIP.luteal);return{ps,sign:pick(SIGN,r)};
 }
 const GC={

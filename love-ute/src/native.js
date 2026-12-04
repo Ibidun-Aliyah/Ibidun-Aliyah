@@ -30,6 +30,10 @@ async function doSchedule(){
     if(S.rem.pms)push('PMS window starts today','Hormones are dropping. Keep snacks and the heat pad close.',at(add(s,-5),9))});
    if(S.rem.fertile)c.ovList.filter(o=>add(o,-5)>c.T).slice(0,3).forEach(o=>push('Fertile window starts today','Estimate only. Not a method of contraception.',at(add(o,-5),9)));
   }
+  if(typeof mOn==='function'&&mOn()&&!c.none&&S.goal!=='pregnant'){
+   const pe=c.inPeriod?add(c.pEnd,1):add(c.next,c.avgP);push('Ghusl reminder','If your hayd has ended, remember ghusl before your next prayer.',at(pe,7));
+   const ram=ramadanAround(c.T),q=mQada();if(ram&&!ram.now&&q.left)push('Ramadan is in 2 weeks',`You have ${pl(q.left,'qada fast')} left to make up.`,at(add(ram.start,-14),10));
+  }
   if(S.pill.on&&S.rem.pill){const [h,m]=(S.pill.time||'21:00').split(':').map(Number);list.push({id:90,title:'Pill Pal',body:'Time for your pill. Open the app to mark it taken.',schedule:{on:{hour:h,minute:m},allowWhileIdle:true},isExactNotification:false})}
   if(S.rem.log)list.push({id:91,title:'Dear Ute...',body:'How was today? Log your flow, cramps and mood.',schedule:{on:{hour:20,minute:30},allowWhileIdle:true},isExactNotification:false});
   if(list.length)await LN.schedule({notifications:list});

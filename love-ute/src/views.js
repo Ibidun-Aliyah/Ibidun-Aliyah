@@ -23,6 +23,7 @@ function vSetup(){
  <label class="f" for="su-last">When did your last period start?</label><input type="date" id="su-last" max="${today()}" value="${add(today(),-12)}">
  <div class="two"><div><label class="f" for="su-cyc">Usual cycle length</label><input type="number" id="su-cyc" min="15" max="60" value="28"></div><div><label class="f" for="su-per">Usual period length</label><input type="number" id="su-per" min="1" max="12" value="5"></div></div>
  <p class="mut sm" style="margin-top:8px">Not sure? Keep 28 and 5. Predictions learn from what you log.</p>
+ <label class="row" style="margin-top:12px;cursor:pointer;gap:10px"><input type="checkbox" id="su-muslim" style="width:22px;height:22px;accent-color:var(--per)"><span class="sm"><b>Muslimah mode</b>: hayd and istihada status, ghusl reminders, Ramadan qada tracker</span></label>
  <button class="btn" data-act="setup" style="margin-top:10px">Start tracking</button>
  <button class="btn sec" data-act="demo" style="margin-top:10px">Explore with demo data</button>
  <p class="mut xs" style="margin-top:14px">Predictions are estimates. This app is not a method of contraception and doesn't replace medical advice.</p></div>`;
@@ -50,6 +51,7 @@ function vToday(){
  <p class="mut sm" style="margin:4px 0 0">${hi}${S.name?', '+esc(S.name):''} · ${PH[c.phase][1]}</p>
  <div class="plate" data-act="plateFull" id="plateBox">${plateSVG(st)}<span class="zoom">tap to see the full plate</span></div>
  <div class="status"><small>${small}</small><b>${big}</b><span class="pill p-${c.phase}">${PH[c.phase][0]}</span><p class="mut sm" style="margin:8px 0 0">${line}</p></div>
+ ${typeof muslimToday==='function'?muslimToday(c):''}
  ${c.inPeriod?`<div class="card"><h3>Flow today</h3><div class="chips" style="margin-top:8px">${['spotting','light','medium','heavy'].map(f=>`<button class="chip" data-act="qflow" data-v="${f}" aria-pressed="${l.flow===f}">${f}</button>`).join('')}<button class="chip" data-act="qflow" data-v="none" aria-pressed="${l.flow==='none'}">period ended</button></div></div>`
   :`${c.phase==='late'?`<div class="card"><h3>Your period is ${pl(c.late,'day')} late</h3><p class="sm mut" style="margin:4px 0 8px">Took a pregnancy test? Log the result.</p><div class="chips"><button class="chip" data-act="pregTest" data-v="negative" aria-pressed="${l.preg==='negative'}">negative</button><button class="chip" data-act="pregTest" data-v="positive" aria-pressed="${l.preg==='positive'}">positive</button></div></div>`:''}<button class="btn" data-act="startToday" style="margin-top:8px">Period started today</button><div style="text-align:center"><button class="link" data-act="pastPeriods">Started another day? Mark it on the calendar</button></div>`}
  ${crampOpen?crampCard(l):`<div style="text-align:center"><button class="link" data-act="crampOpen">Cramps today? Log them</button></div>`}

@@ -10,6 +10,7 @@ function vEscape(){
  let doors='';for(let i=1;i<=8;i++){const d=c.last?add(c.last.start,i-1):null,opened=d&&S.doors[d]!=null,ready=c.inPeriod&&d===T&&!opened;doors+=`<button class="door ${opened?'open':''} ${ready?'ready':''}" data-act="door" data-d="${d||''}" ${(opened||ready)?'':'disabled'} aria-label="Door ${i}">${opened?'♡':i}</button>`}
  const unopened=S.glow.filter(g=>!g.opened).length,played=Object.keys(S.earned).filter(k=>k.startsWith('game:'+T)).length;
  return `<button class="btn" data-act="sos" style="margin-top:8px;background:var(--ovu);color:#fff">I'm not okay</button>
+ ${typeof muslimEscape==='function'?muslimEscape(c):''}
  <h2>Mini games</h2><p class="mut sm" style="margin-top:-4px">Somewhere to disappear for five minutes. No losing, no timers that matter. +2 points a game (${Math.min(played,5)}/5 today).</p>
  <div class="games">${GAMES.map(([k,n,d])=>`<button class="game" data-act="game" data-v="${k}"><svg viewBox="0 0 180 70" aria-hidden="true">${GART[k]}</svg><b>${n}</b><span>${d}</span></button>`).join('')}</div>
  <h2>Special Delivery</h2><div class="card"><p class="mut sm" style="margin:0 0 8px">${c.inPeriod?"One little door for each period day. Open today's.":`The doors open on period days. Next delivery in about ${pl(Math.max(0,c.none||c.late>0?0:diff(T,c.next)),'day')}.`}</p><div class="doors">${doors}</div></div>
