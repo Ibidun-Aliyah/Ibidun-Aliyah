@@ -1365,11 +1365,72 @@ function sniffBinary(u, name){
   if (u[0] === 0xD0 && u[1] === 0xCF) return 'Word';
   return '';
 }
+// Big files (whole mailbox exports, up to 500 MB) are scanned in pieces. Only this year's application emails
+// are kept; older years are just counted for the L scrapbook. Nothing leaves the browser.
+const MAX_FILE = 500e6, BIG_FILE = 20e6, MAX_KEEP = 3000;
+const JOB_HINT = /applica|applied|applying|candidate|interview|position|\brole\b|recruit|talent|hiring|intern|fellowship|scholarship|\boffer\b|unfortunately|regret to/i;
+const BOUND_RE = /^(?:From \S+ [^\n]*\d{4}[^\n]*|[-=_*]{3,}[ \t]*)$|\n(?=\n(?:From|Subject):[ \t])/gm;
+const looksEml = m => /^(received|message-id|mime-version|return-path|delivered-to|x-gm-thrid|from|subject|date):/im.test(m.slice(0, 1500)) && /\n\s*\n/.test(m) && /^(received|message-id|mime-version|return-path|delivered-to|x-gm-thrid|content-type):/im.test(m.slice(0, 6000));
+async function scanBigFile(f, onProgress){
+  const reader = f.stream().getReader();
+  const head = new Uint8Array(await f.slice(0, 4).arrayBuffer());
+  const dec = new TextDecoder(head[0] === 0xFF && head[1] === 0xFE ? 'utf-16le' : head[0] === 0xFE && head[1] === 0xFF ? 'utf-16be' : 'utf-8');
+  let buf = '', read = 0, scanned = 0, jobs = 0, lastYield = performance.now();
+  const kept = [], byYear = {};
+  const take = m => {
+    if (!m || m.length < 40) return;
+    scanned++;
+    if (m.length > 400000) m = m.slice(0, 400000);
+    if (!JOB_HINT.test(m)) return;
+    let text; try { text = looksEml(m) ? emlToText(m) : m.trim(); } catch { return; }
+    const e = parseEmail(text.replace(/\r\n?/g, '\n')), k = classify(e);
+    if (k === 'unknown') return;
+    jobs++;
+    const y = e.date ? e.date.getFullYear() : NOW_YEAR;
+    if (y === NOW_YEAR) { if (kept.length < MAX_KEEP) kept.push(text); }
+    else if (y >= NOW_YEAR - 5 && y < NOW_YEAR) { const b = byYear[y] = byYear[y] || { L: 0, W: 0 }; if (k === 'L') b.L++; if (k === 'offer') b.W++; }
+  };
+  const flush = final => {
+    let cut = -1; BOUND_RE.lastIndex = 0;
+    if (final) cut = buf.length; else { for (const m of buf.matchAll(BOUND_RE)) cut = m.index; }
+    if (cut <= 0) { if (buf.length > 40e6) buf = buf.slice(-2e6); return; }
+    const chunk = buf.slice(0, cut); buf = buf.slice(cut);
+    chunk.split(BOUND_RE).forEach(take);
+  };
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    read += value.byteLength;
+    buf += dec.decode(value, { stream: true }).replace(/\r\n?/g, '\n');
+    if (buf.length > 4e6) flush(false);
+    if (performance.now() - lastYield > 120) { onProgress(read / f.size, jobs); await new Promise(r => setTimeout(r)); lastYield = performance.now(); }
+  }
+  buf += dec.decode(); flush(true);
+  onProgress(1, jobs);
+  return { kept, byYear, scanned, jobs };
+}
 async function addFiles(files){
   const out = [], notes = [];
   let count = 0;
+  const msg = $('#filemsg');
   for (const f of files) {
-    if (f.size > 25e6) { notes.push(`${f.name} is too big (${(f.size / 1e6).toFixed(0)} MB). Copy just this year's emails into a smaller file.`); continue; }
+    if (f.size > MAX_FILE) { notes.push(`${f.name} is too big (${(f.size / 1e6).toFixed(0)} MB, limit 500 MB). Export just this year's emails, or only your Inbox.`); continue; }
+    if (f.size > BIG_FILE) {
+      try {
+        const kind = sniffBinary(new Uint8Array(await f.slice(0, 8).arrayBuffer()), f.name);
+        if (kind) { notes.push(`${f.name} is a ${kind} file, not text. Open it, select all, copy, and paste into the box.`); continue; }
+        go.disabled = true; msg.hidden = false; msg.dataset.bad = '';
+        const r = await scanBigFile(f, (p, j) => { msg.textContent = `Scanning ${f.name}… ${Math.round(p * 100)}% · ${plural(j, 'application email')} found so far`; });
+        out.push(...r.kept); count += r.kept.length;
+        let pastNote = '';
+        const yrs = Object.keys(r.byYear).filter(y => r.byYear[y].L || r.byYear[y].W);
+        yrs.forEach(y => { const l = document.getElementById('pyl' + y), w = document.getElementById('pyw' + y); if (l && !l.value) l.value = r.byYear[y].L; if (w && !w.value) w.value = r.byYear[y].W; });
+        if (yrs.length) { $('#pastyears').open = true; pastNote = ` Also counted your Ls from ${yrs.sort().join(', ')} for your scrapbook.`; }
+        notes.push(`Scanned ${r.scanned.toLocaleString()} emails in ${f.name} and kept ${plural(r.kept.length, 'application email')} from ${NOW_YEAR}${r.kept.length >= MAX_KEEP ? ' (the first 3,000)' : ''}. Everything else was skipped.${pastNote}`);
+        if (!r.kept.length) notes.push(`No ${NOW_YEAR} application emails found in it. Check it's the right mailbox.`);
+      } catch { notes.push(`Couldn't finish reading ${f.name}. Try a smaller export, or copy the emails in.`); }
+      continue;
+    }
     try {
       const buf = await f.arrayBuffer(), u = new Uint8Array(buf), kind = sniffBinary(u, f.name);
       if (kind) { notes.push(`${f.name} is a ${kind} file, not text. Open it, select all, copy, and paste into the box.`); continue; }
@@ -1385,10 +1446,11 @@ async function addFiles(files){
     } catch { notes.push(`Couldn't read ${f.name}. Open it, copy the text and paste it into the box instead.`); }
   }
   if (out.length) { ta.value = (ta.value.trim() ? ta.value.trim() + '\n---\n' : '') + out.join('\n---\n'); updateLive(); }
-  const msg = $('#filemsg');
-  msg.textContent = (count ? `Added ${plural(count, 'email')} from ${files.length === 1 ? files[0].name : plural(files.length, 'file')}. ` : '') + notes.join(' ');
+  const bigOnly = files.every(f => f.size > BIG_FILE);
+  msg.textContent = (count && !bigOnly ? `Added ${plural(count, 'email')} from ${files.length === 1 ? files[0].name : plural(files.length, 'file')}. ` : '') + notes.join(' ');
   msg.dataset.bad = count ? '' : '1';
   msg.hidden = !msg.textContent;
+  refreshGo();
 }
 $('#files').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
 const drop = $('#drop');
