@@ -19,6 +19,11 @@ def between(s, a, b):
 engine = between(v1, '/* ================= parsing', 'function analyze(text, totalApplied)')
 sample = between(v1, '/* ================= sample data', '/* ================= intake UI')
 eml = between(v1, '// .eml / .txt import', 'async function addFiles')
+# Faster HTML-to-text with no DOM parsing, so big mailbox scans never stall the page.
+import re as _re
+eml = _re.sub(r"function stripHtml\(h\)\{[^\n]*\n", lambda m: r"""function stripHtml(h){ return h.replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d|table)>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&#39;|&rsquo;|&#8217;/gi, "'").replace(/&quot;|&ldquo;|&rdquo;/gi, '"').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n+/g, '\n\n'); }
+""", eml, count=1)
+assert 'DOMParser' not in eml
 
 t = (here / 'template.html').read_text()
 t = t.replace('/*@@ENGINE@@*/', engine).replace('/*@@SAMPLE@@*/', sample).replace('/*@@EML@@*/', eml)
