@@ -17,6 +17,31 @@ def between(s, a, b):
 
 
 engine = between(v1, '/* ================= parsing', 'function analyze(text, totalApplied)')
+# NEW_CLASSIFY: acceptances often say "unfortunately" in passing (travel, funding); only a real rejection phrase makes an L.
+engine = engine.replace("""  /welcome (?:aboard|to the team|to the (?:cohort|program|programme|fellowship))/i, /(?:excited|thrilled) to offer/i,
+];""", """  /welcome (?:aboard|to the team|to the (?:cohort|program|programme|fellowship))/i, /(?:excited|thrilled) to offer/i,
+  /(?:selected|chosen|accepted|admitted) (?:to join|to participate in|to be part of|into|for|as) (?:the |our |a )?(?:[\\\\w'’-]+ ){0,4}(?:fellows?(?:hip)?|program(?:me)?|cohort|class|scholars?(?:hip)?|team|residency|accelerator)/i,
+  /pleased to (?:inform|let) you (?:know )?that you(?:'ve| have)? (?:been|are|were) (?!not)/i,
+  /welcome to the (?:class of|\\\\d{4} cohort|fellowship|program|programme)/i,
+  /(?:happy|delighted|thrilled|excited) to (?:welcome you|inform you that you|let you know that you)/i,
+];""", 1)
+i = engine.index("function classify(e){"); j = engine.find("\n}\n", i); j = len(engine) if j < 0 else j + 3
+engine = engine[:i] + """function classify(e){
+  const t = e.all;
+  const strongRej = REJ.slice(1).filter(r => r.test(t)).length + (/\\\\b(?:won['’]t|wouldn['’]t|can['’]t|cannot|will not|aren['’]t able to|are not able to)\\\\b[^.\\\\n]{0,30}\\\\b(?:moving|move|proceed\\\\w*|progress\\\\w*|offer\\\\w*|advanc\\\\w*)\\\\b/i.test(t) ? 1 : 0);
+  const soft = REJ[0].test(t);
+  const offerStrong = OFFER.filter(r => r.test(t)).length;
+  const interview = INTERVIEW.filter(r => r.test(t)).length;
+  const ack = ACK.filter(r => r.test(t)).length;
+  if (offerStrong && (strongRej === 0 || (offerStrong >= 2 && strongRej <= 1))) return 'offer';
+  if (CONGRATS.test(t) && !interview && !strongRej && !soft) return 'offer';
+  if (strongRej || soft) return 'L';
+  if (interview) return 'interview';
+  if (ack) return 'pending';
+  return 'unknown';
+}
+""" + engine[j:]
+assert 'offerStrong >= 2 && strongRej' in engine
 sample = between(v1, '/* ================= sample data', '/* ================= intake UI')
 eml = between(v1, '// .eml / .txt import', 'async function addFiles')
 # Faster HTML-to-text with no DOM parsing, so big mailbox scans never stall the page.

@@ -110,7 +110,7 @@ textarea#emails:focus{border-color:var(--ink);outline:none}
 .stage{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;background:var(--bg);isolation:isolate}
 .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .navbtn{display:none}
-@media (min-width:700px) and (min-aspect-ratio:4/5){
+@media (min-width:700px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4), (min-width:700px) and (min-aspect-ratio:4/5) and (max-width:959px){
   .story{grid-template-columns:1fr auto 1fr;gap:28px;padding:24px}
   .stage{height:min(calc(100vh - 48px),940px);width:auto;aspect-ratio:9/16;border-radius:30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
   .navbtn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,244,232,.12);color:#fff4e8;transition:background .2s,transform .2s}
@@ -245,6 +245,8 @@ textarea#emails:focus{border-color:var(--ink);outline:none}
 .final{display:grid;gap:14px;justify-items:center;text-align:center;padding-bottom:24px}
 .final img,.sheet img{max-width:100%;border-radius:14px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default;display:block}
 .final img{width:auto;max-height:46vh}
+.final img:not([src]){width:min(100%,300px);aspect-ratio:4/5;border-radius:14px;background:linear-gradient(110deg,color-mix(in srgb,var(--fg) 10%,transparent) 30%,color-mix(in srgb,var(--fg) 22%,transparent) 50%,color-mix(in srgb,var(--fg) 10%,transparent) 70%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;color:transparent}
+@keyframes shimmer{to{background-position:-200% 0}}
 .fmt{display:inline-flex;gap:4px;background:color-mix(in srgb,var(--fg) 14%,transparent);padding:4px;border-radius:999px}
 .fmt button{border:0;border-radius:999px;padding:6px 12px;background:transparent;color:var(--fg);font:700 13px var(--body);cursor:pointer}
 .fmt button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
@@ -419,6 +421,59 @@ textarea#emails:focus{border-color:var(--ink);outline:none}
 .pastgrid input:focus{border-color:var(--ink);outline:none}
 .filemsg{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#e3f3e6;color:#1d4a2a;font-size:13.5px;line-height:1.45}
 .filemsg[data-bad="1"]{background:#fde4df;color:#7a1d10}
+/* desktop and landscape tablets: a wide stage, slides in two columns */
+@media (min-width:960px) and (min-aspect-ratio:5/4){
+  .story{grid-template-columns:1fr auto 1fr;gap:20px;padding:24px}
+  .stage{width:min(calc(100vw - 190px),1280px);height:min(calc(100vh - 48px),800px);border-radius:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+  .navbtn{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,244,232,.12);color:#fff4e8;transition:background .2s,transform .2s}
+  .navbtn:hover{background:rgba(255,244,232,.22);transform:scale(1.06)}
+  .navbtn.prev{justify-self:end}.navbtn.next{justify-self:start}
+  .navbtn[hidden]{display:grid!important;visibility:hidden}
+  .slide{padding:96px clamp(48px,6vw,96px) 112px}
+  .slide.has-marquee{padding-bottom:180px}
+  .slide > .content{max-width:760px}
+  .slide > .content.cols{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}
+  .content.cols > .col{min-width:0}
+  .big{font-size:clamp(52px,6.4vw,104px)}
+  .huge{font-size:clamp(150px,17vw,260px)}
+  .say{font-size:clamp(24px,2.3vw,34px)}
+  .final{max-width:1100px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 48px;align-items:start;text-align:left;justify-items:stretch}
+  .final > .col:first-child{position:sticky;top:0;display:grid;gap:14px;justify-items:center;text-align:center}
+  .final > .col:last-child{display:grid;gap:16px}
+  .final img{max-height:58vh}
+  .pile{left:10%;right:10%}
+  .bubbles{right:8%;width:min(34%,340px)}
+  .tapnote::after{content:" · arrow keys work too"}
+}
+/* Check & fix */
+.fixbtn{margin-left:auto;border:0;border-radius:999px;padding:6px 12px;background:var(--ink);color:var(--paper);font:700 12px var(--body);cursor:pointer}
+.review{position:fixed;inset:0;z-index:60;background:rgba(15,8,11,.7);display:grid;place-items:center;padding:16px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px))}
+.review-panel{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.review-head{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding:20px 20px 10px}
+.review-head h2{margin:0 0 4px;font:800 26px/1.1 var(--display)}
+.review-head p{margin:0;font-size:14px;color:#6d5960;max-width:52ch}
+.btn-done{border:0;border-radius:999px;padding:10px 18px;background:var(--ink);color:var(--paper);font:700 15px var(--body);cursor:pointer;flex:none}
+.review-filters{display:flex;gap:6px;flex-wrap:wrap;padding:6px 20px 12px;border-bottom:1px solid #e3d7c4}
+.review-filters button{border:1.5px solid #cbbda9;background:transparent;border-radius:999px;padding:5px 11px;font:600 12.5px var(--body);cursor:pointer;color:var(--ink)}
+.review-filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.review-list{overflow-y:auto;padding:6px 12px 12px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid #ece1cf;border-left:4px solid transparent;padding-left:12px}
+.rrow.k-L{border-left-color:#e8392b}.rrow.k-interview{border-left-color:#6b4eff}.rrow.k-offer{border-left-color:#0f5c45}.rrow.k-pending{border-left-color:#c79a00}.rrow.k-skip{opacity:.55}
+.rrow.fixed{background:#fff6dd}
+.rmain{min-width:0;display:grid;gap:2px}
+.rmain b{font:700 14px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmain span{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmain small{font-size:12px;color:#6d5960;overflow-wrap:anywhere}
+.rrow select{border:2px solid #d9cdbb;border-radius:10px;background:#fffaf2;padding:7px 8px;font:600 13px var(--body);color:var(--ink);max-width:150px}
+@media (max-width:520px){.rrow{grid-template-columns:1fr}.rrow select{max-width:none}}
+#review-more{margin:8px 20px 16px;align-self:flex-start}
+/* guided counting */
+.howcount{background:#efe5d4;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-bottom:16px}
+.howcount .gm{font-weight:700;white-space:nowrap}
+.howcount .muted{color:#6d5960}
+.gcount{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.gcount a{font:700 12.5px var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.gcount button{border:0;background:transparent;padding:0;font:600 12px var(--body);color:#6d5960;text-decoration:underline;cursor:pointer}
 canvas.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 @media (max-width:360px){.cover{width:40px;height:40px}.slide{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}.topbar>span:first-child{font-size:10px;letter-spacing:.1em}.legend b{font-size:28px}.toplist li{grid-template-columns:36px 1fr auto;gap:10px}.toplist .n{font-size:34px}}
 @media (max-height:700px){.huge{font-size:clamp(110px,30vw,180px)}.months{height:140px}.aura{width:min(100%,200px)}}
@@ -455,11 +510,11 @@ canvas.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:5;point
   <form class="card" id="form" autocomplete="off" novalidate>
     <div class="challenge" id="challenge" hidden></div>
     <div class="tabs" role="tablist" aria-label="How do you want to make your Wrapped?">
-      <button type="button" role="tab" id="tab-emails" aria-selected="true" aria-controls="mode-emails">Paste emails<small>full story</small></button>
-      <button type="button" role="tab" id="tab-quick" aria-selected="false" aria-controls="mode-quick">Just my numbers<small>30 seconds</small></button>
+      <button type="button" role="tab" id="tab-quick" aria-selected="true" aria-controls="mode-quick">Count it<small>easiest · 3 min</small></button>
+      <button type="button" role="tab" id="tab-emails" aria-selected="false" aria-controls="mode-emails">Paste or upload emails<small>full story</small></button>
     </div>
 
-    <div id="mode-emails" role="tabpanel" aria-labelledby="tab-emails">
+    <div id="mode-emails" role="tabpanel" aria-labelledby="tab-emails" hidden>
       <label class="lbl" for="emails">Your emails</label>
       <div class="dropzone" id="drop">
         <textarea id="emails" spellcheck="false" placeholder="From: Brightloom Careers &lt;careers@brightloom.example&gt;
@@ -479,7 +534,7 @@ From: ...
       </div>
       <p class="filemsg" id="filemsg" role="status" hidden></p>
       <button type="button" class="ghost" id="stopscan" hidden style="margin-top:8px">Stop scanning</button>
-      <div class="live" id="live" aria-live="polite"><span class="hint">Paste something and we'll show what we detect here.</span></div>
+      <div class="live" id="live" aria-live="polite" title="We guess from each email's wording. Use Check &amp; fix to correct any we got wrong."><span class="hint">Paste something and we'll show what we detect here.</span></div>
       <div class="fields">
         <div><label class="lbl" for="name">Name on your card</label><input id="name" maxlength="28" placeholder="Optional"></div>
         <div><label class="lbl" for="total">Total applications sent</label><input id="total" type="number" min="0" max="5000" inputmode="numeric" placeholder="Optional, e.g. 80"><small>Lets us count who never replied.</small></div>
@@ -487,7 +542,8 @@ From: ...
       <label class="check"><input type="checkbox" id="hide" checked><span><b>Hide company names</b> in my Wrapped and share cards. Recommended before you post.</span></label>
     </div>
 
-    <div id="mode-quick" role="tabpanel" aria-labelledby="tab-quick" hidden>
+    <div id="mode-quick" role="tabpanel" aria-labelledby="tab-quick">
+      <div class="howcount"><b>No copying, no files.</b> Tap a <span class="gm">Count in Gmail ↗</span> link: Gmail opens with the search done for you. The number of results is at the top right (like <i>1–37 of 37</i>). Skim it, take away any that don't belong, and type the number here. <span class="muted">Not on Gmail? Copy the search into Outlook or Yahoo's search bar.</span></div>
       <p class="lbl">Your numbers for the year</p>
       <div class="qgrid">
         <div><label for="q-apps">Applications sent</label><input id="q-apps" type="number" min="0" max="5000" inputmode="numeric" placeholder="80"></div>
@@ -520,6 +576,15 @@ From: ...
     <div class="err" id="err"></div>
   </form>
 </main>
+
+<div class="review" id="review" hidden role="dialog" aria-modal="true" aria-labelledby="review-title">
+  <div class="review-panel">
+    <div class="review-head"><div><h2 id="review-title">Check what we found</h2><p>We guess each email from its wording, so some will be wrong. Change any label below. Your Wrapped uses your answers, not our guesses.</p></div><button type="button" class="btn-done" id="review-close">Done</button></div>
+    <div class="review-filters" id="review-filters" role="toolbar" aria-label="Show"></div>
+    <div class="review-list" id="review-list"></div>
+    <button type="button" class="ghost" id="review-more" hidden>Show more</button>
+  </div>
+</div>
 
 <section class="story" id="story" lang="en" hidden aria-roledescription="story">
   <button class="navbtn prev" id="navprev" type="button" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -642,6 +707,10 @@ const OFFER = [
   /offer (?:letter|of employment|of admission)/i, /(?:would|'d) (?:like|love) to (?:extend|make|offer) (?:you )?(?:an )?offer/i,
   /you(?:'ve| have) been (?:selected|accepted|admitted|awarded)/i, /delighted to (?:offer|welcome|inform you that you)/i,
   /welcome (?:aboard|to the team|to the (?:cohort|program|programme|fellowship))/i, /(?:excited|thrilled) to offer/i,
+  /(?:selected|chosen|accepted|admitted) (?:to join|to participate in|to be part of|into|for|as) (?:the |our |a )?(?:[\\w'’-]+ ){0,4}(?:fellows?(?:hip)?|program(?:me)?|cohort|class|scholars?(?:hip)?|team|residency|accelerator)/i,
+  /pleased to (?:inform|let) you (?:know )?that you(?:'ve| have)? (?:been|are|were) (?!not)/i,
+  /welcome to the (?:class of|\\d{4} cohort|fellowship|program|programme)/i,
+  /(?:happy|delighted|thrilled|excited) to (?:welcome you|inform you that you|let you know that you)/i,
 ];
 const CONGRATS = /\bcongratulations\b/i;
 const INTERVIEW = [/\binterview/i, /next (?:round|stage|step)s?\b/i, /schedule (?:a |some )?(?:call|chat|time|meeting|conversation)/i, /phone screen/i, /\bassessment\b/i, /coding (?:challenge|test|exercise)/i, /calendly|book a (?:time|slot)/i, /\bshortlisted\b/i, /your availability/i];
@@ -745,17 +814,19 @@ const wc = s => (s.match(/\b[\w'’-]+\b/g) || []).length;
 
 function classify(e){
   const t = e.all;
-  const rej = REJ.filter(r => r.test(t)).length;
+  const strongRej = REJ.slice(1).filter(r => r.test(t)).length + (/\\b(?:won['’]t|wouldn['’]t|can['’]t|cannot|will not|aren['’]t able to|are not able to)\\b[^.\\n]{0,30}\\b(?:moving|move|proceed\\w*|progress\\w*|offer\\w*|advanc\\w*)\\b/i.test(t) ? 1 : 0);
+  const soft = REJ[0].test(t);
   const offerStrong = OFFER.filter(r => r.test(t)).length;
   const interview = INTERVIEW.filter(r => r.test(t)).length;
   const ack = ACK.filter(r => r.test(t)).length;
-  const offer = offerStrong + (CONGRATS.test(t) && !interview ? 1 : 0);
-  if (offer && (rej === 0 || (offerStrong >= 2 && rej <= 1))) return 'offer';
-  if (rej) return 'L';
+  if (offerStrong && (strongRej === 0 || (offerStrong >= 2 && strongRej <= 1))) return 'offer';
+  if (CONGRATS.test(t) && !interview && !strongRej && !soft) return 'offer';
+  if (strongRej || soft) return 'L';
   if (interview) return 'interview';
   if (ack) return 'pending';
   return 'unknown';
 }
+
 
 /* ================= sample data (fictional companies, .example domains) ================= */
 const SAMPLE = `From: Brightloom Careers <no-reply@brightloom.example>
@@ -879,21 +950,34 @@ const TIERS = ['Paper', 'Leather', 'Kevlar', 'Titanium', 'Vibranium'];
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 
 let PARSE_CACHE = { text: null, emails: [] };
+const OVERRIDES = {}; // the person's own corrections from Check & fix, keyed per email
+// Undo email encoding leftovers: quoted-printable (=E2=80=99), UTF-8 read as Latin-1 (â€™), HTML entities, invisible spacers.
+function cleanText(t){
+  if ((t.match(/=[0-9A-F]{2}/g) || []).length > 3) t = utf8(t.replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))));
+  if (/[ÃÂâ][\u0080-¿€™œ‚-„]/.test(t)) { try { t = t.replace(/[\u0080-ÿ€™œ‚-„ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]+/g, run => { const bytes = []; for (const ch of run) { const c = ch.charCodeAt(0); const map = { 0x20ac: 0x80, 0x201a: 0x82, 0x192: 0x83, 0x201e: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2c6: 0x88, 0x2030: 0x89, 0x160: 0x8a, 0x2039: 0x8b, 0x152: 0x8c, 0x17d: 0x8e, 0x2018: 0x91, 0x2019: 0x92, 0x201c: 0x93, 0x201d: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2dc: 0x98, 0x2122: 0x99, 0x161: 0x9a, 0x203a: 0x9b, 0x153: 0x9c, 0x17e: 0x9e, 0x178: 0x9f }; bytes.push(c < 256 ? c : map[c] ?? 0x3f); } try { return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes)); } catch { return run; } }); } catch {} }
+  return t.replace(/&#(\d{2,6});/g, (_, n) => { try { return String.fromCodePoint(+n); } catch { return ''; } }).replace(/&#x([0-9a-f]{2,5});/gi, (_, h) => { try { return String.fromCodePoint(parseInt(h, 16)); } catch { return ''; } })
+    .replace(/&(?:nbsp|zwnj|zwj|shy|ensp|emsp|thinsp);/gi, ' ').replace(/&[mn]dash;/gi, '–').replace(/&hellip;/gi, '…').replace(/&[lr]squo;/gi, "'").replace(/&[lr]dquo;/gi, '"').replace(/&amp;/gi, '&')
+    .replace(/[­͏؜ᅟᅠ឴឵᠎​-‏‪-‮⁠-⁤⁪-⁯ㅤ﻿ﾠ]/g, '').replace(/\[image:[^\]]*\]/gi, '').replace(/[ \t ]{2,}/g, ' ');
+}
+const emailKey = e => { let h = 0; for (const ch of (e.from || '') + '|' + (e.subject || '') + '|' + (e.date ? +e.date : '') + '|' + e.text.slice(0, 240)) h = (h * 31 + ch.charCodeAt(0)) | 0; return 'k' + (h >>> 0).toString(36); };
+function parsedEmails(text){
+  if (PARSE_CACHE.text === text) return PARSE_CACHE.emails;
+  const seen = new Set();
+  const emails = splitEmails(text).map(part => parseEmail(cleanText(part))).filter(e => { const k = emailKey(e); if (seen.has(k)) return false; seen.add(k); return true; });
+  emails.forEach(e => {
+    const head = { from: e.from, subject: e.subject, text: e.text.slice(0, 2000) };
+    e.autoKind = classify(e); e.key = emailKey(e); e.company = companyOf(head); e.role = roleOf(head); e.words = wc(e.text);
+    e.bot = BOT.test(e.from) || BOT_BODY.test(e.text);
+    e.warm = (e.text.match(WARM) || []).length;
+    e.type = (KINDS.find(([, r]) => r.test(e.all)) || ['Jobs'])[0];
+  });
+  PARSE_CACHE = { text, emails };
+  return emails;
+}
 function statsFromEmails(text, total, hide){
-  let emails;
-  if (PARSE_CACHE.text === text) emails = PARSE_CACHE.emails;
-  else {
-    emails = splitEmails(text).map(parseEmail);
-    emails.forEach(e => {
-      const head = { from: e.from, subject: e.subject, text: e.text.slice(0, 2000) };
-      e.kind = classify(e); e.company = companyOf(head); e.role = roleOf(head); e.words = wc(e.text);
-      e.bot = BOT.test(e.from) || BOT_BODY.test(e.text);
-      e.heartbreak = e.kind === 'L' && HEARTBREAK.test(e.all);
-      e.warm = (e.text.match(WARM) || []).length;
-      e.type = (KINDS.find(([, r]) => r.test(e.all)) || ['Jobs'])[0];
-    });
-    PARSE_CACHE = { text, emails };
-  }
+  let emails = parsedEmails(text);
+  emails.forEach(e => { e.kind = OVERRIDES[e.key] || e.autoKind; e.heartbreak = e.kind === 'L' && HEARTBREAK.test(e.all); });
+  emails = emails.filter(e => e.kind !== 'skip');
   const by = k => emails.filter(e => e.kind === k);
   const Ls = by('L'), unknown = by('unknown');
   const S = { mode: 'emails', hide, emailsFound: emails.length, nL: Ls.length, nI: by('interview').length, nO: by('offer').length, nP: by('pending').length, nUnknown: unknown.length };
@@ -979,6 +1063,13 @@ function enrich(S){
   if (nL >= 1 && nL <= 4) P.push({ key: 'fresh', name: 'Fresh Recruit', theme: 't-paper', icon: 'seed', line: N(`${plural(nL, 'L')} so far. Lock in. Everybody start from somewhere.`, `${plural(nL, 'L')} so far. Everyone's L count starts somewhere. Yours just started.`) });
   if (nL === 0) P.push({ key: 'untouched', name: 'Untouched', theme: 't-paper', icon: 'seed', line: `Zero Ls detected. Either you're winning or you haven't started shooting yet.` });
   P.push({ key: 'collector', name: 'Professional L Collector', theme: 't-red', icon: 'stack', line: N(`Every L is a rep, and you got ${nL} in. No dulling.`, `Every L is a rep, and you got ${nL} of them in. That's what shooting your shot looks like.`) });
+  const tot = S.total || 0, seedP = (nL * 7 + (S.nI || 0) * 13 + (S.nO || 0) * 17 + (S.ghosted || 0) * 3 + tot) % 97;
+  const gr = tot ? (S.ghosted || 0) / tot : 0;
+  const SC = { motion: tot >= 50 ? 1.2 + Math.min(tot, 300) / 300 : 0, plot: S.nO ? 1.6 + Math.min(S.nO, 3) * .2 : 0, final: S.heart >= 2 ? .9 + S.heart / Math.max(nL, 1) * 2 : 0,
+    builder: nProj >= 2 ? .9 + nProj * .25 : 0, ghost: tot && S.ghosted ? (gr >= .5 ? .4 + gr * 1.8 : .3 + gr) : 0, algo: S.bot != null && nL >= 4 ? .5 + (S.bot / nL) * 1.4 : 0,
+    loyal: S.repeat ? .7 + S.repeat.n * .2 : 0, fra: nL >= 30 ? .9 + nL / 80 : 0, fresh: nL >= 1 && nL <= 4 ? 1.2 : 0, untouched: nL === 0 ? 3 : 0, collector: .6 };
+  P.forEach(x => x.score = (SC[x.key] || 0) + ((seedP + x.key.length * 13) % 7) / 100);
+  P.sort((a, b) => b.score - a.score);
   S.persona = P[0]; S.rising = P.find(p => p !== P[0] && p.key !== 'collector') || null;
 
   // aura
@@ -1019,7 +1110,8 @@ function enrich(S){
   S.bingoCount = cells.filter(c => c.hit && !c.free).length;
   S.readMins = S.Lwords ? S.Lwords / 230 : null;
   // club: one of six, with a role that grows with your thick-skin tier
-  const ck = S.nO ? 'testimony' : nProj >= 2 ? 'builders' : (S.heart >= 2 || (nL >= 4 && S.heart / nL >= .3)) ? 'final' : (S.ghosted >= 5 && S.ghosted >= nL) ? 'ghosted' : ((S.total || 0) >= 30 || nL >= 15) ? 'motion' : 'fresh';
+  const CLUB_OF = { motion: 'motion', fra: 'motion', loyal: 'motion', plot: 'testimony', final: 'final', builder: 'builders', ghost: 'ghosted', algo: 'ghosted', fresh: 'fresh', untouched: 'fresh', collector: ((S.total || 0) >= 25 || nL >= 10) ? 'motion' : 'fresh' };
+  const ck = CLUB_OF[S.persona.key] || 'motion';
   const C = CLUBS[ck];
   S.club = { key: ck, ...C, role: C.roles[S.tier >= 3 ? 2 : S.tier >= 2 ? 1 : 0] };
   // takeaways and next year's plan
@@ -1234,7 +1326,7 @@ const Confetti = (() => {
 /* ================= intake UI ================= */
 const ta = $('#emails'), live = $('#live'), go = $('#go'), err = $('#err');
 const COLORS = { L: '#e8392b', interview: '#6b4eff', offer: '#0f5c45', pending: '#c79a00', unknown: '#9c8a90' };
-let mode = 'emails', liveTimer;
+let mode = 'quick', liveTimer;
 const yearStr = String(NOW_YEAR);
 $('#yr').textContent = yearStr;
 const SEARCH_TERMS = ['"unfortunately"', '"other candidates"', '"regret to inform"', '"not to move forward"'];
@@ -1263,6 +1355,18 @@ tickLaunch(); setInterval(tickLaunch, 30000);
 if (CHALLENGER) { const ch = $('#challenge'); ch.innerHTML = `<b>⚔️ ${esc(CHALLENGER.name)} challenged you</b>They took ${plural(CHALLENGER.nL, 'L')} this year${CHALLENGER.ghosted ? ` and got ghosted ${CHALLENGER.ghosted} times` : ''}. Make yours to see who took more.`; ch.hidden = false; }
 $('#pastgrid').innerHTML = '<span class="h">Year</span><span class="h">Ls</span><span class="h">Ws (offers)</span>' + [5, 4, 3, 2, 1].map(k => { const y = NOW_YEAR - k; return `<b>${y}</b><input id="pyl${y}" type="number" min="0" max="5000" inputmode="numeric" placeholder="Ls" aria-label="Ls in ${y}"><input id="pyw${y}" type="number" min="0" max="200" inputmode="numeric" placeholder="Ws" aria-label="Ws in ${y}">`; }).join('');
 $('#jump').addEventListener('click', () => $('#form').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }));
+// Gmail searches for each number on the counting tab
+const GSEARCH = {
+  'q-apps': `in:sent (application OR applying OR "cover letter" OR resume OR CV) after:${NOW_YEAR}/01/01`,
+  'q-ls': `("unfortunately" OR "other candidates" OR "not to move forward" OR "regret to inform" OR "not been selected" OR "not successful") after:${NOW_YEAR}/01/01 -in:sent`,
+  'q-int': `(interview OR "next round" OR "schedule a call") ("your application" OR applying OR applied) after:${NOW_YEAR}/01/01 -in:sent`,
+  'q-off': `("pleased to offer" OR "offer letter" OR "you have been selected" OR "pleased to inform you") (position OR role OR fellowship OR program OR scholarship OR admission) after:${NOW_YEAR}/01/01 -in:sent`,
+};
+Object.entries(GSEARCH).forEach(([id, q]) => {
+  const inp = document.getElementById(id); if (!inp) return;
+  inp.insertAdjacentHTML('afterend', `<span class="gcount"><a href="https://mail.google.com/mail/u/0/#search/${encodeURIComponent(q)}" target="_blank" rel="noopener">Count in Gmail ↗</a><button type="button" data-q="${esc(q)}">Copy search</button></span>`);
+});
+$('#mode-quick').addEventListener('click', async e => { const b = e.target.closest('.gcount button'); if (!b) return; const ok = await copyText(b.dataset.q); b.textContent = ok ? 'Copied' : 'Copy blocked'; setTimeout(() => b.textContent = 'Copy search', 1500); });
 $('#tab-emails').addEventListener('click', () => setMode('emails'));
 $('#tab-quick').addEventListener('click', () => setMode('quick'));
 function refreshGo(){
@@ -1294,6 +1398,25 @@ $('#addproj').addEventListener('click', addProjRow);
 $('#builds').addEventListener('toggle', () => { if ($('#builds').open && !projlist.children.length) addProjRow(); });
 
 
+const KIND_LABEL = { L: 'Rejection (L)', interview: 'Interview', offer: 'Offer / accepted', pending: 'Received, waiting', unknown: 'Not sure', skip: 'Not a job email' };
+let reviewFilter = 'all', reviewShown = 80;
+function openReview(){ reviewFilter = 'all'; reviewShown = 80; renderReview(); $('#review').hidden = false; document.body.style.overflow = 'hidden'; $('#review-close').focus(); }
+function closeReview(){ $('#review').hidden = true; document.body.style.overflow = ''; updateLive(); }
+function renderReview(){
+  const all = parsedEmails(ta.value).map(e => ({ e, k: OVERRIDES[e.key] || e.autoKind }));
+  const counts = {}; all.forEach(x => counts[x.k] = (counts[x.k] || 0) + 1);
+  $('#review-filters').innerHTML = [['all', `All ${all.length}`], ...Object.keys(KIND_LABEL).filter(k => counts[k]).map(k => [k, `${KIND_LABEL[k]} ${counts[k]}`])].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === reviewFilter}">${esc(l)}</button>`).join('');
+  const list = all.filter(x => reviewFilter === 'all' || x.k === reviewFilter).sort((a, b) => (b.e.date || 0) - (a.e.date || 0));
+  $('#review-list').innerHTML = list.slice(0, reviewShown).map(({ e, k }) => `<div class="rrow k-${k}${OVERRIDES[e.key] ? ' fixed' : ''}"><div class="rmain"><b>${esc((e.from || '').replace(/<[^>]*>/, '').replace(/["']/g, '').trim() || e.company || 'Unknown sender')}</b><span>${esc((e.subject || '(no subject)').slice(0, 90))}</span><small>${e.date ? e.date.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' : ''}“${esc(keySentence(e.text).slice(0, 150))}”</small></div><select data-key="${e.key}" aria-label="What is this email?">${Object.entries(KIND_LABEL).map(([v, l]) => `<option value="${v}"${v === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`).join('') || '<p class="hint" style="padding:16px">Nothing here.</p>';
+  $('#review-more').hidden = list.length <= reviewShown;
+}
+$('#live').addEventListener('click', e => { if (e.target.closest('#review-open')) openReview(); });
+$('#review-close').addEventListener('click', closeReview);
+$('#review').addEventListener('keydown', e => { if (e.key === 'Escape') closeReview(); });
+$('#review-filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; reviewFilter = b.dataset.f; reviewShown = 80; renderReview(); });
+$('#review-more').addEventListener('click', () => { reviewShown += 120; renderReview(); });
+$('#review-list').addEventListener('change', e => { const sel = e.target.closest('select'); if (!sel) return; const em = parsedEmails(ta.value).find(x => x.key === sel.dataset.key); if (!em) return; if (sel.value === em.autoKind) delete OVERRIDES[sel.dataset.key]; else OVERRIDES[sel.dataset.key] = sel.value; sel.closest('.rrow').className = `rrow k-${sel.value}${OVERRIDES[sel.dataset.key] ? ' fixed' : ''}`; });
+
 function updateLive(){
   const S = statsFromEmails(ta.value, $('#total').value, false);
   const n = S.emailsFound;
@@ -1301,7 +1424,7 @@ function updateLive(){
   if (mode === 'emails') updateOrb(S.responses ? S : null);
   if (!n) { live.innerHTML = '<span class="hint">Paste something and we\'ll show what we detect here.</span>'; return; }
   const pill = (k, label, c) => c ? `<span class="pill"><span class="dot" style="background:${COLORS[k]}"></span>${c} ${label}</span>` : '';
-  live.innerHTML = `<b>${n} email${n === 1 ? '' : 's'} found</b>` + pill('L', S.nL === 1 ? 'L' : 'Ls', S.nL) + pill('interview', 'interview' + (S.nI === 1 ? '' : 's'), S.nI) + pill('offer', 'offer' + (S.nO === 1 ? '' : 's'), S.nO) + pill('pending', 'received', S.nP) + pill('unknown', 'unclear', S.nUnknown);
+  live.innerHTML = `<b>${n} email${n === 1 ? '' : 's'} found</b>` + `<button type="button" class="fixbtn" id="review-open">Check &amp; fix ›</button>` + pill('L', S.nL === 1 ? 'L' : 'Ls', S.nL) + pill('interview', 'interview' + (S.nI === 1 ? '' : 's'), S.nI) + pill('offer', 'offer' + (S.nO === 1 ? '' : 's'), S.nO) + pill('pending', 'received', S.nP) + pill('unknown', 'unclear', S.nUnknown);
 }
 function updateOrb(S){
   const form = $('#form');
@@ -1405,7 +1528,7 @@ async function scanCore(f, onProgress){
   const reader = f.stream().getReader();
   const head = new Uint8Array(await f.slice(0, 4).arrayBuffer());
   const dec = new TextDecoder(head[0] === 0xFF && head[1] === 0xFE ? 'utf-16le' : head[0] === 0xFE && head[1] === 0xFF ? 'utf-16be' : 'utf-8');
-  let buf = '', read = 0, scanned = 0, jobs = 0, nextFlush = 1e6, lastYield = Date.now();
+  let buf = '', read = 0, scanned = 0, jobs = 0, nextFlush = 1e6, lastYield = Date.now(), carryCR = false;
   const kept = [], byYear = {};
   const take = m => {
     if (!m || m.length < 40) return;
@@ -1414,7 +1537,7 @@ async function scanCore(f, onProgress){
     const hinted = JOB_HINT.test(m);
     const encoded = !hinted && m.length < 300000 && /content-transfer-encoding:\s*(base64|quoted-printable)/i.test(m);
     if (!hinted && !encoded) return;
-    let text; try { text = looksEml(m) ? emlToText(m) : m.trim(); } catch (err) { return; }
+    let text; try { text = cleanText(looksEml(m) ? emlToText(m) : m.trim()); } catch (err) { return; }
     if (!hinted && !JOB_HINT.test(text)) return;
     const e = parseEmail(text.replace(/\r\n?/g, '\n')), k = jobKind(e, m);
     if (k === 'unknown') return;
@@ -1436,7 +1559,10 @@ async function scanCore(f, onProgress){
     const { value, done } = await reader.read();
     if (done) break;
     read += value.byteLength;
-    buf += dec.decode(value, { stream: true }).replace(/\r\n?/g, '\n');
+    let piece = dec.decode(value, { stream: true });
+    if (carryCR) piece = '\r' + piece;
+    carryCR = piece.endsWith('\r'); if (carryCR) piece = piece.slice(0, -1);
+    buf += piece.replace(/\r\n?/g, '\n');
     if (buf.length > nextFlush) { await flush(false); nextFlush = buf.length + 1e6; }
     await breathe();
   }
@@ -1447,7 +1573,7 @@ async function scanCore(f, onProgress){
 function workerSource(){
   const consts = `const NOW_YEAR=${NOW_YEAR};const MONTHS=${JSON.stringify(MONTHS)};const REJ=[${REJ.join(',')}];const OFFER=[${OFFER.join(',')}];const CONGRATS=${CONGRATS};const INTERVIEW=[${INTERVIEW.join(',')}];const ACK=[${ACK.join(',')}];const JOB_HINT=${JOB_HINT};const JOB_CTX=${JOB_CTX};const APP_CTX=${APP_CTX};const STRICT_ACK=${STRICT_ACK};const BOUND_RE=${BOUND_RE};const MAX_KEEP=${MAX_KEEP};const KEEP_CHARS=${KEEP_CHARS};`;
   const strip = `function stripHtml(h){return h.replace(/<(style|script)\\b[\\s\\S]*?<\\/\\1>/gi,' ').replace(/<br\\s*\\/?>|<\\/(p|div|tr|li|h\\d|table)>/gi,'\\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&#39;|&rsquo;|&#8217;/gi,"'").replace(/&quot;|&ldquo;|&rdquo;/gi,'"').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/[ \\t]+/g,' ').replace(/\\n\\s*\\n\\s*\\n+/g,'\\n\\n');}`;
-  const fns = [mkDate, parseDate, parseEmail, classify, jobKind, decodeQP, utf8, decodeHeader, emlToText, looksEml, scanCore].map(fn => fn.toString()).join('\n');
+  const fns = [mkDate, parseDate, parseEmail, classify, jobKind, cleanText, decodeQP, utf8, decodeHeader, emlToText, looksEml, scanCore].map(fn => fn.toString()).join('\n');
   return `${consts}\n${strip}\n${fns}\nself.onmessage=async e=>{try{const r=await scanCore(e.data,(p,j)=>self.postMessage({type:'progress',p,j}));self.postMessage({type:'done',kept:r.kept,byYear:r.byYear,scanned:r.scanned,jobs:r.jobs});}catch(err){self.postMessage({type:'error',message:String(err&&err.message||err)});}};`;
 }
 let stopScan = null;
@@ -2063,6 +2189,7 @@ function show(i){
   el.setAttribute('aria-live', 'polite');
   el.innerHTML = (s.art ? `<div class="art" aria-hidden="true">${s.art()}</div>` : '') + `<div class="content">${typeof s.h === 'function' ? s.h() : s.h}</div>` + (s.marquee ? `<div class="marquee" aria-hidden="true"><div>${('<span>' + s.marquee.map(w => esc(w)).join(' <b>✦</b> ') + ' <b>✦</b></span>').repeat(6)}</div></div>` : '');
   if (s.marquee) el.classList.add('has-marquee');
+  if (WIDE.matches && !s.gate && !s.bonusGate) twoColumns(el.querySelector(':scope > .content'), !!s.final);
   el.querySelectorAll('.toplist li').forEach((li, k) => { const pt = li.querySelector('.p'), n = li.querySelector('.n'); if (pt && n) n.insertAdjacentHTML('afterend', coverHTML(pt.textContent, k)); });
   if (!REDUCED && old.firstChild) {
     const w = document.createElement('div'), th = PAL[ROLE[s.t] || 'night'] || PAL.night;
@@ -2097,6 +2224,23 @@ function show(i){
   if (T.dur) T.raf = requestAnimationFrame(tick);
 }
 // Scale a slide's content down when it is taller than the screen (small phones, landscape).
+// On wide screens, headlines go left and lists, charts and cards go right.
+const WIDE = matchMedia('(min-width: 960px) and (min-aspect-ratio: 5/4)');
+const LEFT = '.eyebrow,.big,.huge,.say,.sub,.stamp,.badge,.club,.yoy';
+function twoColumns(content, isFinal){
+  const host = isFinal ? content.querySelector(':scope > .final') : content;
+  if (!host) return;
+  const kids = [...host.children];
+  const isLeft = isFinal ? (k => k.matches('.eyebrow,img,.fmt') || (k.matches('.actions') && !k.closest('.composer') && !kids.slice(0, kids.indexOf(k)).some(x => x.matches('.actions')))) : (k => k.matches(LEFT));
+  const left = kids.filter(isLeft), right = kids.filter(k => !isLeft(k));
+  if (!left.length || !right.length) return;
+  if (!isFinal && !left.some(k => k.matches('.big,.huge,.say,.club,.yoy'))) return; // a lone label on the left looks empty: keep one column
+  const a = document.createElement('div'), b = document.createElement('div'); a.className = b.className = 'col';
+  left.forEach(k => a.appendChild(k)); right.forEach(k => b.appendChild(k));
+  host.append(a, b);
+  if (!isFinal) host.classList.add('cols');
+}
+WIDE.addEventListener('change', () => { if (!story.hidden && slides.length) show(cur); });
 function fitWidth(root){
   root.querySelectorAll('.big,.huge').forEach(h => {
     h.style.fontSize = '';
