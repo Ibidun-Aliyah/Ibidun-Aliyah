@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2650,9 +2650,40 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-04",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-04",
+   "headline": "Atiku tells voters to 'protect and defend' their votes on 16 January and repeats pledge to restore fuel subsidy",
+   "source": "The Guardian (Nigeria)",
+   "url": "https://guardian.ng/politics/2027-atiku-urges-nigerians-to-protect-defend-their-votes-insists-tinubu-must-go/",
+   "impact": "low",
+   "model_change": "None. Campaign message; playbook logs rhetoric only."
+  },
+  {
+   "date": "2026-12-04",
+   "headline": "No new step in the ADC appeal on Atiku's nomination; Court of Appeal hearing date still not fixed, and the eligibility suit against Tinubu remains pending",
+   "source": "Channels TV / Sahara Reporters",
+   "url": "https://saharareporters.com/2026/11/20/court-stops-atiku-presenting-fresh-evidence-suit-seeking-disqualify-tinubu-over-alleged",
+   "impact": "low",
+   "model_change": "None. Atiku off-ballot chance stays 25% until a ruling or hearing date."
+  },
   {
    "date": "2026-12-02",
    "headline": "ADC says the Court of Appeal has still not fixed a hearing date for its appeal, with under 50 days to the election",
