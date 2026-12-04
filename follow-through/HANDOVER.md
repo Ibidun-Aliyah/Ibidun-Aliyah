@@ -296,3 +296,10 @@ if the conversation is summarised or a new session starts. Rule: after finishing
   "Prep my interview" in the item. **Pending:** her confirmation of the Egbin details (date applied, exact programme name).
 - **3 Dec · Also asked (earlier) "Do you think I have ADHD?"**: answered that it can't be judged from here; pointed to the
   ASRS screener and a professional assessment in Lagos. Personal; nothing to build.
+- **4 Dec · "Suggest improvements"**: grounded in her data (101 saves: 43 "Not an opportunity" mostly launcher/system UI/
+  settings captures, 19 open opps, 4 applied, 13 unreviewed Suggested, 9 open with no deadline, 27 tips never resurfaced;
+  "Saved from" shows package names). Offered: 1 smarter bubble (ignore launcher/systemui/settings + 3s undo), 2 friendly app
+  names, 3 swipe review of Bisi's picks, 4 "apply or let go?" after 5 idle days, 5 best-bets ranking, 6 no-deadline cleanup
+  (Rolling), 7 interview tracker (date/time reminders, how did it go, thank-you draft), 8 3-week follow-up email draft,
+  9 tips resurfacing in context + tip of the day, 10 all deadlines to calendar, 11–15 earlier leftovers (icon shortcuts, pin +
+  countdown widget, labels, fees, ADHD trio). Recommended 1, 3, 4, 7, 9. **Pending:** her picks.
