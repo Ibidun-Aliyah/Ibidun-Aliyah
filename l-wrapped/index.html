@@ -883,15 +883,22 @@ Unfortunately, after careful consideration we are unable to move forward with yo
 const TIERS = ['Paper', 'Leather', 'Kevlar', 'Titanium', 'Vibranium'];
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 
+let PARSE_CACHE = { text: null, emails: [] };
 function statsFromEmails(text, total, hide){
-  const emails = splitEmails(text).map(parseEmail);
-  emails.forEach(e => {
-    e.kind = classify(e); e.company = companyOf(e); e.role = roleOf(e); e.words = wc(e.text);
-    e.bot = BOT.test(e.from) || BOT_BODY.test(e.text);
-    e.heartbreak = e.kind === 'L' && HEARTBREAK.test(e.all);
-    e.warm = (e.text.match(WARM) || []).length;
-    e.type = (KINDS.find(([, r]) => r.test(e.all)) || ['Jobs'])[0];
-  });
+  let emails;
+  if (PARSE_CACHE.text === text) emails = PARSE_CACHE.emails;
+  else {
+    emails = splitEmails(text).map(parseEmail);
+    emails.forEach(e => {
+      const head = { from: e.from, subject: e.subject, text: e.text.slice(0, 2000) };
+      e.kind = classify(e); e.company = companyOf(head); e.role = roleOf(head); e.words = wc(e.text);
+      e.bot = BOT.test(e.from) || BOT_BODY.test(e.text);
+      e.heartbreak = e.kind === 'L' && HEARTBREAK.test(e.all);
+      e.warm = (e.text.match(WARM) || []).length;
+      e.type = (KINDS.find(([, r]) => r.test(e.all)) || ['Jobs'])[0];
+    });
+    PARSE_CACHE = { text, emails };
+  }
   const by = k => emails.filter(e => e.kind === k);
   const Ls = by('L'), unknown = by('unknown');
   const S = { mode: 'emails', hide, emailsFound: emails.length, nL: Ls.length, nI: by('interview').length, nO: by('offer').length, nP: by('pending').length, nUnknown: unknown.length };
@@ -1373,7 +1380,28 @@ function sniffBinary(u, name){
 }
 // Big files (whole mailbox exports, up to 500 MB) are scanned in a background worker so the page never freezes.
 // Only this year's application emails are kept; older years are just counted for the L scrapbook. Nothing leaves the browser.
-const MAX_FILE = 500e6, BIG_FILE = 2e6, MAX_KEEP = 1500, KEEP_CHARS = 5000;
+const MAX_FILE = 500e6, BIG_FILE = 2e6, MAX_KEEP = 1000, KEEP_CHARS = 3000;
+const JOB_CTX = /\b(?:applica\w*|applied|applying|candidate\w*|position|role|opportunit\w*|vacanc\w*|recruit\w*|hiring|internship|fellowship|scholarship|program(?:me)?|cohort|admission\w*)\b/i;
+const APP_CTX = /\b(?:position|role|job|internship|intern|fellowship|scholarship|candidate\w*|candidacy|hiring|recruit\w*|careers?|vacanc\w*|programme|program|cohort|admissions?|graduate|talent)\b/i;
+const STRICT_ACK = /received your application|thank you for (?:applying|your application|submitting your application)|application (?:has been |was )?(?:received|submitted)|we(?:'ve| have) received your application/i;
+// A mailbox is mostly newsletters and shop emails that say "congratulations", "offer" or "next steps".
+// Only keep an email when it clearly reads like a reply to a job, school or programme application.
+function jobKind(e, raw){
+  const t = e.all;
+  if (!JOB_CTX.test(t)) return 'unknown';
+  const bulk = /^(?:list-unsubscribe|list-id|precedence:\s*(?:bulk|list))/im.test(raw.slice(0, 6000));
+  const k = classify(e);
+  if (k === 'L') {
+    const strong = REJ.slice(1).some(r => r.test(t)) || /\b(?:won['’]t|wouldn['’]t|can['’]t|cannot|will not|aren['’]t able to|are not able to)\b[^.\n]{0,30}\b(?:moving|move|proceed\w*|progress\w*|offer\w*|advanc\w*)\b/i.test(t);
+    const personal = /\b(?:your application|your candidacy|you applied|applying (?:to|for)|applied (?:to|for)|thank you for (?:applying|your application|your interest in (?:the|our|joining))|thanks for applying|interview(?:ing)? with us)\b/i.test(t);
+    return strong && APP_CTX.test(t) && (personal || !bulk) ? 'L' : 'unknown';
+  }
+  if (bulk) return 'unknown';
+  if (k === 'offer') return OFFER.some(r => r.test(t)) && APP_CTX.test(t) ? 'offer' : 'unknown';
+  if (k === 'interview') return /\binterview/i.test(t) && APP_CTX.test(t) && /\b(?:your application|you applied|applying|your candidacy|thank you for (?:applying|your interest in the))/i.test(t) ? 'interview' : 'unknown';
+  if (k === 'pending') return STRICT_ACK.test(t) && APP_CTX.test(t) ? 'pending' : 'unknown';
+  return 'unknown';
+}
 const JOB_HINT = /applica|applied|applying|candidate|interview|position|\brole\b|recruit|talent|hiring|intern|fellowship|scholarship|\boffer\b|unfortunately|regret to/i;
 const BOUND_RE = /^(?:From \S+ [^\n]*\d{4}[^\n]*|[-=_*]{3,}[ \t]*)$|\n(?=\n(?:From|Subject):[ \t])/gm;
 function looksEml(m){ return /^(received|message-id|mime-version|return-path|delivered-to|x-gm-thrid|content-type):/im.test(m.slice(0, 6000)) && /\n\s*\n/.test(m); }
@@ -1393,7 +1421,7 @@ async function scanCore(f, onProgress){
     if (!hinted && !encoded) return;
     let text; try { text = looksEml(m) ? emlToText(m) : m.trim(); } catch (err) { return; }
     if (!hinted && !JOB_HINT.test(text)) return;
-    const e = parseEmail(text.replace(/\r\n?/g, '\n')), k = classify(e);
+    const e = parseEmail(text.replace(/\r\n?/g, '\n')), k = jobKind(e, m);
     if (k === 'unknown') return;
     jobs++;
     const y = e.date ? e.date.getFullYear() : NOW_YEAR;
@@ -1422,9 +1450,9 @@ async function scanCore(f, onProgress){
   return { kept, byYear, scanned, jobs };
 }
 function workerSource(){
-  const consts = `const NOW_YEAR=${NOW_YEAR};const MONTHS=${JSON.stringify(MONTHS)};const REJ=[${REJ.join(',')}];const OFFER=[${OFFER.join(',')}];const CONGRATS=${CONGRATS};const INTERVIEW=[${INTERVIEW.join(',')}];const ACK=[${ACK.join(',')}];const JOB_HINT=${JOB_HINT};const BOUND_RE=${BOUND_RE};const MAX_KEEP=${MAX_KEEP};const KEEP_CHARS=${KEEP_CHARS};`;
+  const consts = `const NOW_YEAR=${NOW_YEAR};const MONTHS=${JSON.stringify(MONTHS)};const REJ=[${REJ.join(',')}];const OFFER=[${OFFER.join(',')}];const CONGRATS=${CONGRATS};const INTERVIEW=[${INTERVIEW.join(',')}];const ACK=[${ACK.join(',')}];const JOB_HINT=${JOB_HINT};const JOB_CTX=${JOB_CTX};const APP_CTX=${APP_CTX};const STRICT_ACK=${STRICT_ACK};const BOUND_RE=${BOUND_RE};const MAX_KEEP=${MAX_KEEP};const KEEP_CHARS=${KEEP_CHARS};`;
   const strip = `function stripHtml(h){return h.replace(/<(style|script)\\b[\\s\\S]*?<\\/\\1>/gi,' ').replace(/<br\\s*\\/?>|<\\/(p|div|tr|li|h\\d|table)>/gi,'\\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&#39;|&rsquo;|&#8217;/gi,"'").replace(/&quot;|&ldquo;|&rdquo;/gi,'"').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/[ \\t]+/g,' ').replace(/\\n\\s*\\n\\s*\\n+/g,'\\n\\n');}`;
-  const fns = [mkDate, parseDate, parseEmail, classify, decodeQP, utf8, decodeHeader, emlToText, looksEml, scanCore].map(fn => fn.toString()).join('\n');
+  const fns = [mkDate, parseDate, parseEmail, classify, jobKind, decodeQP, utf8, decodeHeader, emlToText, looksEml, scanCore].map(fn => fn.toString()).join('\n');
   return `${consts}\n${strip}\n${fns}\nself.onmessage=async e=>{try{const r=await scanCore(e.data,(p,j)=>self.postMessage({type:'progress',p,j}));self.postMessage({type:'done',kept:r.kept,byYear:r.byYear,scanned:r.scanned,jobs:r.jobs});}catch(err){self.postMessage({type:'error',message:String(err&&err.message||err)});}};`;
 }
 let stopScan = null;
@@ -1460,7 +1488,7 @@ async function addFiles(files){
         const yrs = Object.keys(r.byYear).filter(y => r.byYear[y].L || r.byYear[y].W);
         yrs.forEach(y => { const l = document.getElementById('pyl' + y), w = document.getElementById('pyw' + y); if (l && !l.value) l.value = r.byYear[y].L; if (w && !w.value) w.value = r.byYear[y].W; });
         if (yrs.length) { $('#pastyears').open = true; pastNote = ` Also counted your Ls from ${yrs.sort().join(', ')} for your scrapbook.`; }
-        notes.push(`Scanned ${r.scanned.toLocaleString()} emails in ${f.name} and kept ${plural(r.kept.length, 'application email')} from ${NOW_YEAR}${r.kept.length >= MAX_KEEP ? ' (the first 1,500)' : ''}. Everything else was skipped.${pastNote}`);
+        notes.push(`Scanned ${r.scanned.toLocaleString()} emails in ${f.name} and kept ${plural(r.kept.length, 'application email')} from ${NOW_YEAR}${r.kept.length >= MAX_KEEP ? ' (the first 1,000)' : ''}. Everything else was skipped.${pastNote}`);
         if (!r.kept.length) notes.push(`No ${NOW_YEAR} application emails found in it. Check it's the right mailbox.`);
       } catch (err) { $('#stopscan').hidden = true; notes.push(err && err.message === 'stopped' ? `Stopped scanning ${f.name}. Nothing from it was added.` : `Couldn't finish reading ${f.name}. Try a smaller export, or copy the emails in.`); }
       continue;
