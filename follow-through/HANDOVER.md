@@ -74,7 +74,17 @@ iPhone/web: docs/ on GitHub Pages ──▶ same kind of script (each person has
 
 ## 3. Current state (26 Nov 2026)
 
-- **App version 6.12** (versionCode 42) built and pushed. The next build should be 6.13 / 43.
+- **App version 6.13** (versionCode 43) built and pushed. The next build should be 6.14 / 44.
+- **6.13 `assets/care.js` (FTCare)**: "Still into these?" (Saved opps idle ≥5 days, max 2, `ft-letgo`; Start it → Preparing +
+  week pick; Not this time → askWhy → Closed "Didn't apply"), interview tracker (panel for Shortlisted/Interview, `ft-iv`,
+  two Notes reminders: 19:00 the evening before + 1h before; writes "Interview: …" line to Notes and sets Outcome Interview;
+  Today cards INTERVIEW TODAY/TOMORROW and "How did it go?" → rating, interviewer, questions (appended to Notes), thank-you
+  email draft + mailto), tips resurfacing (Tip of the day under For you; "From your saved tips" chips in items by context),
+  refreshable picks ("New batch": reasons → dismiss current Suggested → writes doc `scout-request`; the HOURLY Claude check
+  step 0 runs a fresh scout when `scout-request` first line ≠ `scout-done`; `ft-scout-req` shows "Bisi is hunting").
+  Bubble (Java): skips launcher/systemui/settings/installer/own app screens, real app labels via PackageManager (+ <queries>
+  in manifest), 5-s "Saved · UNDO" overlay pill (`Tracker.lastId`, `Tracker.undo` deletes or drops the queued file).
+  `FTKit.appName` makes old package names readable.
 - **Tracker tabs (6.12)**: Opportunities · **Applied** (everything applied(r), newest first, outcome chip + inline "Heard back?"
   chips `data-qo` that open the item and press the outcome) · Events · Tips · Closed (closed, not applied) · Archived. Typing in
   the Tracker search now searches ALL rows + tips. "Log one I applied to" (`logApplied()`): capture + update as Submitted/Closed
@@ -303,3 +313,6 @@ if the conversation is summarised or a new session starts. Rule: after finishing
   (Rolling), 7 interview tracker (date/time reminders, how did it go, thank-you draft), 8 3-week follow-up email draft,
   9 tips resurfacing in context + tip of the day, 10 all deadlines to calendar, 11–15 earlier leftovers (icon shortcuts, pin +
   countdown widget, labels, fees, ADHD trio). Recommended 1, 3, 4, 7, 9. **Pending:** her picks.
+- **4 Dec · Picked 7, 9, 4, 1, 2 + refreshable Bisi picks** → v6.13 (see section 3). Updated the hourly check trigger
+  (trig_01VDsFmQeJVRRCE7y7hwmXYh) with step 0 "New batch requests". Requests after 23:00 wait for the 07:17 run.
+  **Not verified on a real phone**: undo pill, junk-screen skip, reminder notes firing. **Pending:** her feedback.

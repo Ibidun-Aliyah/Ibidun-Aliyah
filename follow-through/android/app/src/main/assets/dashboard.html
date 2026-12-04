@@ -494,11 +494,13 @@ section{margin-top:28px}
     <div id="misfiled"></div>
     <div id="evcards"></div>
     <div class="tiles" id="tiles"></div>
+    <div id="care"></div>
     <div id="kreset"></div>
     <div id="plan"></div>
     <input class="search gsearch" id="gq" type="search" placeholder="Search everything: opportunities, tips, notes…" aria-label="Search everything">
     <div id="gresults"></div>
     <div id="foryou"></div>
+    <div id="tipday"></div>
     <section>
       <div class="sh"><h2>Needs you</h2><small>swipe left to archive</small></div>
       <div class="list" id="needs"></div>
@@ -657,6 +659,7 @@ section{margin-top:28px}
 <script src="hive.js"></script>
 <script src="kit.js"></script>
 <script src="local.js"></script>
+<script src="care.js"></script>
 <script>
 (() => {
 /* ---------- bridge to the Android app ---------- */
@@ -862,6 +865,7 @@ function render(){
   part(() => { if (window.FTEvents){ const ec = $('#evcards'); if (ec) ec.innerHTML = FTEvents.todayCards(rows); } });
   if (window.FTHive) part(() => { $('#plan').innerHTML = FTHive.plan(rows); $('#report').innerHTML = FTHive.report(rows); $('#heat').innerHTML = FTHive.heat(rows); $('#v-wall').innerHTML = FTHive.wall(rows); $('#hivebuild').innerHTML = FTHive.builder(rows); FTHive.renderPouch(); });
   part(() => { const ml = $('#me-local'); if (ml && window.FTLocal) ml.innerHTML = FTLocal.meCard(); });
+  if (window.FTCare) part(() => { $('#care').innerHTML = FTCare.ivToday(rows) + FTCare.letGo(rows); $('#tipday').innerHTML = FTCare.tipOfDay(); });
   if (window.FTKit) part(() => { $('#kreset').innerHTML = FTKit.resetCard(rows); $('#v-insight').innerHTML = FTKit.insights(rows); });
   const nick = window.FTWelcome ? (FTWelcome.profile().nickname || '') : '';
   $('#hello').innerHTML = (nick ? `Hi ${esc(nick)}! ` : '') + (need.length ? `<em>${need.length} ${need.length===1?'thing needs':'things need'} you</em> today.` :
@@ -1046,7 +1050,7 @@ function forYou(rows){
       <div class="row"><button class="btn small primary" data-act="accept" data-kind="row" data-id="${esc(r.ID)}">Add to my tracker</button>
       <button class="btn small" data-open="${esc(r.ID)}">Details</button>
       <button class="btn small ghost" data-act="dismiss" data-kind="row" data-id="${esc(r.ID)}">Not for me</button></div></div>`; }).join('')}
-    ${s.length > 5 ? `<button class="btn small ghost" data-fyall style="margin-top:8px">${fyAll ? 'Show fewer' : `See all ${s.length}`}</button>` : ''}</section>` : '';
+    ${s.length > 5 ? `<button class="btn small ghost" data-fyall style="margin-top:8px">${fyAll ? 'Show fewer' : `See all ${s.length}`}</button>` : ''}${window.FTCare ? FTCare.picksBar(rows, s.length) : ''}</section>` : (window.FTCare ? FTCare.picksBar(rows, 0) : '');
 }
 let fyAll = false;
 document.addEventListener('click', e => { if (e.target.closest('[data-fyall]')){ fyAll = !fyAll; render(); } });
@@ -1261,7 +1265,7 @@ function renderMisfiled(rows){
   el.innerHTML = mis.length ? `<div class="card misfiled"><b>🙈 Bisi filed ${mis.length === 1 ? 'this' : 'these'} as “not an opportunity”</b>
     ${mis.slice(0, 3).map(r => { let host = ''; try { host = new URL(r.Link).hostname.replace(/^www\./, ''); } catch(e){}
       return `<div class="mis-item"><div class="mis-t">${esc(r.Title || r.Link)}</div>
-        <div class="note">${esc([host, r['Saved from'] ? 'saved from ' + r['Saved from'] : '', r.Captured ? new Date(r.Captured).toLocaleString('en-GB', { weekday:'short', hour:'numeric', minute:'2-digit' }) : ''].filter(Boolean).join(' · '))}</div>
+        <div class="note">${esc([host, r['Saved from'] ? 'saved from ' + (window.FTKit ? FTKit.appName(r['Saved from']) : r['Saved from']) : '', r.Captured ? new Date(r.Captured).toLocaleString('en-GB', { weekday:'short', hour:'numeric', minute:'2-digit' }) : ''].filter(Boolean).join(' · '))}</div>
         <div class="row"><button class="btn small primary" data-mis="track" data-id="${esc(r.ID)}">Wrong, track it</button><button class="btn small" data-url="${esc(r.Link)}">Open link</button><button class="btn small ghost" data-mis="junk" data-id="${esc(r.ID)}">Junk</button></div></div>`; }).join('')}</div>` : '';
 }
 async function trackIt(id){
@@ -1782,12 +1786,13 @@ function openItem(id){
         ${r.Organisation?`<dt>From</dt><dd>${esc(r.Organisation)}</dd>`:''}
         ${r['What it offers']?`<dt>Offers</dt><dd>${esc(r['What it offers'])}</dd>`:''}
         ${r['Remind on']?`<dt>Reminder</dt><dd>${esc(fmt(r['Remind on']))}</dd>`:''}
-        ${r['Saved from']?`<dt>Saved from</dt><dd>${esc(r['Saved from'])}</dd>`:''}
+        ${r['Saved from']?`<dt>Saved from</dt><dd>${esc(window.FTKit ? FTKit.appName(r['Saved from']) : r['Saved from'])}</dd>`:''}
         ${r.Notes?`<dt>Notes</dt><dd style="white-space:pre-wrap">${esc(r.Notes)}</dd>`:''}
       </dl>
       ${req.length?`<div><div class="row" style="justify-content:space-between;margin-bottom:4px"><div class="note">What you need</div>${ring(r, 40)}</div>
         <div>${reqs(r).map((x,i)=>`<label class="chk ${x.done?'done':''}"><input type="checkbox" data-req="${i}" ${x.done?'checked':''} aria-label="${esc(x.text)}"><span>${esc(x.text)}</span></label>`).join('')}</div></div>`:''}
       ${window.FTHive ? FTHive.hint(r) : ''}
+      ${window.FTCare ? FTCare.tipsFor(r) : ''}
       ${isOpp && r.Status!=='New' ? `<div class="ai">
         <h4>Get it written</h4>
         <div class="row">
@@ -1813,6 +1818,7 @@ function openItem(id){
         <div class="row"><button class="btn small primary" data-x="review" ${D.ai.hasKey?'':'disabled'}>Review it</button><button class="btn small" data-hive="save-draft">Save to essay library</button></div>
         <div class="result" id="x-review" hidden></div>
       </div>`:''}
+      ${window.FTCare ? FTCare.ivPanel(r) : ''}
       ${(r.Outcome==='Shortlisted'||r.Outcome==='Interview') ? `<div class="ai">
         <h4>Interview prep</h4>
         <div class="note">Likely questions with answers built from your real CV, in a Google Doc.</div>
@@ -2116,6 +2122,8 @@ try { render(); } catch(e){ console.error(e); }
 load();
 if (window.FTLocal) FTLocal.init({ toast, openSheet, closeSheet, open, load: () => load(true), rawCall: call,
   copy: t => { if (window.Android && Android.copy && !Android.web){ Android.copy(t); toast('Copied ✓'); } else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Copied ✓'), () => toast('Couldn\'t copy.')); } });
+if (window.FTCare) FTCare.init({ days, fmt, iso, parse, today: () => TODAY, render, call, toast, openSheet, closeSheet, current: () => current,
+  rows: () => (D && D.rows || []).filter(r => r.Outcome !== 'Deleted'), tips: () => (D && D.tips) || [], reqs, active, setFields, askWhy, logWhy, whyNote, load: () => load(true) });
 if (window.FTKit) FTKit.init({ days, fmt, iso, parse, today: () => TODAY, render, toast, openSheet, closeSheet, openItem, current: () => current,
   rows: () => (D && D.rows || []).filter(r => r.Outcome !== 'Deleted'), reqs, applied, appliedDate, active, urgency });
 if (window.FTWelcome){

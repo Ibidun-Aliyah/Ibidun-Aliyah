@@ -259,6 +259,15 @@ const STYLE = `
 `;
 function init(h){ H = h; const s = document.createElement('style'); s.textContent = STYLE; document.head.appendChild(s); }
 const safe = f => (...a) => { if (!H) return ''; try { return f(...a); } catch(e){ console.error('FTKit', e); return ''; } };
-window.FTKit = { init, buzz, kitHtml: safe(kitHtml), placeChips: safe(placeChips), filterPlace: l => { try { return H ? filterPlace(l) : l; } catch(e){ return l; } },
+/* ================= 2. friendly app names for old captures ================= */
+const APPS = { 'com.google.android.googlequicksearchbox': 'Google', 'com.android.systemui': 'Notifications', 'com.instagram.android': 'Instagram', 'com.whatsapp': 'WhatsApp',
+  'com.whatsapp.w4b': 'WhatsApp Business', 'com.android.chrome': 'Chrome', 'com.twitter.android': 'X', 'com.linkedin.android': 'LinkedIn', 'org.telegram.messenger': 'Telegram',
+  'com.google.android.gm': 'Gmail', 'com.google.android.youtube': 'YouTube', 'com.zhiliaoapp.musically': 'TikTok', 'com.facebook.katana': 'Facebook', 'com.android.settings': 'Settings' };
+function appName(s){
+  s = String(s || ''); if (!/^[a-z][\w]*(\.[\w]+){1,}$/i.test(s)) return s;
+  if (APPS[s]) return APPS[s]; if (/launcher|home/i.test(s)) return 'Home screen';
+  const last = s.split('.').filter(x => !/^(com|org|android|app|apps|net|co)$/i.test(x)).pop() || s; return last.charAt(0).toUpperCase() + last.slice(1);
+}
+window.FTKit = { init, appName, buzz, kitHtml: safe(kitHtml), placeChips: safe(placeChips), filterPlace: l => { try { return H ? filterPlace(l) : l; } catch(e){ return l; } },
   placeTag: safe(placeTag), resetCard: safe(resetCard), insights: safe(insights), isPick: id => { try { return H ? isPick(id) : false; } catch(e){ return false; } }, placeOf };
 })();

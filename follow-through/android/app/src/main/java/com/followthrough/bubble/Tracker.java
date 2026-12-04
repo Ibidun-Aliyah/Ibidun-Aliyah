@@ -79,6 +79,7 @@ final class Tracker {
             } catch (Exception ignored) {}
 
             enrich(body);
+            lastId = null;
             boolean ok = send(ctx, body);
             if (!ok) enqueue(ctx, body);
             else flushQueueNow(ctx);
@@ -288,12 +289,34 @@ final class Tracker {
 
     /* ---------- network ---------- */
 
+    /** ID of the last capture the sheet accepted (for the bubble's Undo). */
+    static volatile String lastId = null;
+
+    /** Removes a capture (bubble Undo); falls back to the offline queue's newest file when it never reached the sheet. */
+    static void undo(Context c, String id, Done cb) {
+        final Context ctx = c.getApplicationContext();
+        IO.execute(() -> {
+            boolean ok;
+            if (id != null) {
+                try { JSONObject b = new JSONObject().put("action", "delete").put("id", id); ok = send(ctx, b); if (!ok) enqueue(ctx, b); ok = true; }
+                catch (Exception e) { ok = false; }
+            } else {
+                File[] f = queueDir(ctx).listFiles(); ok = false;
+                if (f != null && f.length > 0) { Arrays.sort(f); ok = f[f.length - 1].delete(); }
+            }
+            final boolean fOk = ok;
+            MAIN.post(() -> cb.done(fOk, fOk ? "Undone. Gone like it never happened 🐝" : "Couldn't undo that one."));
+        });
+    }
+
     private static boolean send(Context c, JSONObject body) {
         String[] conn = connection(c);
         if (conn == null) return false;
         try {
             String res = http(conn[0], body.toString(), 30000);
-            return new JSONObject(res).optBoolean("ok");
+            JSONObject j = new JSONObject(res);
+            if (j.optBoolean("ok") && "capture".equals(body.optString("action"))) lastId = j.optString("id", null);
+            return j.optBoolean("ok");
         } catch (Exception e) {
             return false;
         }

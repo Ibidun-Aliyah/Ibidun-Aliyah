@@ -233,6 +233,11 @@ public class BubbleService extends AccessibilityService {
         }
         if (url != null && !url.startsWith("http")) url = "https://" + url;
 
+        if ((sharedText == null || sharedText.isEmpty()) && sharedUrl == null && isJunk(pkg)) {
+            bubble.setVisibility(View.VISIBLE); busy = false;
+            Toast.makeText(this, "Nothing to save on this screen 🐝 Open the post or page first.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         final String fApp = appName(pkg), fUrl = url, fText = text.toString();
         takeScreenshot(Display.DEFAULT_DISPLAY, getMainExecutor(), new TakeScreenshotCallback() {
             @Override public void onSuccess(ScreenshotResult r) {
@@ -298,7 +303,7 @@ public class BubbleService extends AccessibilityService {
         flash(false);
         Tracker.capture(this, app, url, text, shot, null, (ok, msg) -> {
             flash(ok);
-            Toast.makeText(this, ok && n > 1 ? "Saved " + n + " slides as one post 🐝" : msg, Toast.LENGTH_SHORT).show();
+            showUndo(ok && n > 1 ? "Saved " + n + " slides 🐝" : ok ? "Saved 🐝" : msg, ok ? Tracker.lastId : null);
             if (ok) Tracker.sortNow(this, (sorted, what) -> {
                 if (sorted) Toast.makeText(this, what, Toast.LENGTH_LONG).show();
             });
@@ -327,7 +332,50 @@ public class BubbleService extends AccessibilityService {
         for (int i = 0; i < n.getChildCount(); i++) walk(n.getChild(i), out, link, depth + 1);
     }
 
-    private static String appName(String pkg) {
+    /** Home screen, notification shade, settings, installers and this app itself: nothing worth saving. */
+    private boolean isJunk(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        if (pkg.equals(getPackageName()) || pkg.equals("com.android.systemui") || pkg.contains("launcher") || pkg.contains("packageinstaller")
+                || pkg.equals("com.android.settings") || pkg.endsWith(".settings") || pkg.contains("permissioncontroller")) return true;
+        try {
+            android.content.pm.ResolveInfo home = getPackageManager().resolveActivity(
+                    new android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME), 0);
+            if (home != null && home.activityInfo != null && pkg.equals(home.activityInfo.packageName)) return true;
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    /** A small "Saved · Undo" pill under the bubble for 5 seconds. */
+    private View undoPill;
+    private void showUndo(String text, String id) {
+        try {
+            if (undoPill != null && undoPill.isAttachedToWindow()) wm.removeView(undoPill);
+            android.widget.TextView t = new android.widget.TextView(this);
+            t.setText(text + "   ·   UNDO");
+            t.setTextColor(android.graphics.Color.parseColor("#FFD23F"));
+            t.setTextSize(15); t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            int pad = (int) (12 * getResources().getDisplayMetrics().density);
+            t.setPadding(pad * 3 / 2, pad, pad * 3 / 2, pad);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setColor(android.graphics.Color.parseColor("#1E1606")); bg.setCornerRadius(pad * 3);
+            t.setBackground(bg);
+            WindowManager.LayoutParams p = new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, android.graphics.PixelFormat.TRANSLUCENT);
+            p.gravity = android.view.Gravity.BOTTOM | android.view.Gravity.CENTER_HORIZONTAL;
+            p.y = (int) (120 * getResources().getDisplayMetrics().density);
+            final View pill = t; undoPill = t;
+            t.setOnClickListener(v -> {
+                if (pill.isAttachedToWindow()) wm.removeView(pill);
+                Tracker.undo(this, id, (ok, msg) -> Toast.makeText(this, msg, Toast.LENGTH_SHORT).show());
+            });
+            wm.addView(t, p);
+            main.postDelayed(() -> { if (pill.isAttachedToWindow()) wm.removeView(pill); }, 5000);
+        } catch (Exception e) {
+            Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private String appName(String pkg) {
         if (pkg.contains("instagram")) return "Instagram";
         if (pkg.contains("twitter") || pkg.equals("com.x.android")) return "X (Twitter)";
         if (pkg.contains("linkedin")) return "LinkedIn";
@@ -340,6 +388,8 @@ public class BubbleService extends AccessibilityService {
         if (pkg.contains("chrome") || pkg.contains("firefox") || pkg.contains("opera")
                 || pkg.contains("sbrowser") || pkg.contains("browser") || pkg.contains("brave"))
             return "Browser";
-        return pkg.isEmpty() ? "Unknown" : pkg;
+        if (pkg.isEmpty()) return "Unknown";
+        try { return getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(pkg, 0)).toString(); }
+        catch (Exception e) { return pkg; }
     }
 }
