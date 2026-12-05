@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2665,9 +2665,32 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-05",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-05",
+   "headline": "Obasanjo urges Tinubu and Atiku to quit the race and backs an Obi\u2013Kwankwaso ticket; ADC campaign and APC reject the call",
+   "source": "Daily Trust / Legit.ng",
+   "url": "https://dailytrust.com/apc-adc-tackle-obasanjo-over-call-on-tinubu-atiku-to-quit-race/",
+   "impact": "low",
+   "model_change": "None. Playbook: endorsements by ex-presidents are log-only. Atiku says he stays in; off-ballot chance stays 25%."
+  },
   {
    "date": "2026-12-04",
    "headline": "Atiku tells voters to 'protect and defend' their votes on 16 January and repeats pledge to restore fuel subsidy",
