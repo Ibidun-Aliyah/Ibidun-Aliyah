@@ -5,13 +5,13 @@ Newest messages are appended at the bottom under **Message log**.
 
 ---
 
-## 1. Where things stand (as of 4 Dec 2026)
+## 1. Where things stand (as of 5 Dec 2026)
 
 - **App name:** Love, Ute — a period tracker where your uterus ("Ute") writes you letters.
-- **Current version:** 1.1 (Android `versionCode 2`), APK `LoveUte-1.1.apk` sent in chat.
+- **Current version:** 1.2 (Android `versionCode 3`), APK `LoveUte-1.2.apk` sent in chat.
 - **Code:** GitHub repo `Ibidun-Aliyah/Ibidun-Aliyah`, branch `ccr-94455cb2-651tr3`, folder `love-ute/`.
 - **Web version (claude.ai artifact):** https://claude.ai/artifact/ViapmMCQw1YkUnq2krdz6A
-  (built from `love-ute/src/`; does NOT yet include Muslimah mode — republish to update).
+  (built from `love-ute/src/`; republished 5 Dec with Muslimah mode).
 - **Platform:** plain HTML/CSS/JS (no framework) wrapped with Capacitor 9 for Android.
 - **Data:** stays on the phone (localStorage). Web version also syncs to the user's private
   artifact database. Nothing is shared or sold.
@@ -70,7 +70,12 @@ Newest messages are appended at the bottom under **Message log**.
 - **Looks** menu: Art Print (default), Night Garden, Pine & Dandy, Soft Clay, Bold Print; mood
   shortcuts; Snow Day Mode switches to a cozy look automatically on period days.
 
-**Muslimah mode (v1.1)** — More → Muslimah mode
+**Muslimah mode (v1.1, restyled in v1.2)** — More → Muslimah mode
+- v1.2 look: "illuminated manuscript" — cream paper, emerald #1f5c55 + antique gold #b08a3a,
+  eight-pointed-star (khatam) pattern bands, gold crescent, Amiri Arabic calligraphy, Hijri date
+  in Arabic and English, lantern Ramadan pill, rosette dividers, qada shown as moons that fill
+  gold, tasbih as a ring of 33 beads, madhhab and Hijri adjustment as pill buttons, ghusl steps
+  with Arabic numerals. Code: UI section of `src/muslim.js`, styles at the end of `src/app.css`.
 - Madhhab: Hanafi (3–10 days, 15 purity, nifas 40), Maliki (no minimum–15, 15, 60),
   Shafi'i (1–15, 15, 60), Hanbali (1–15, 13, 40). Counted in whole days. Shown as a guide,
   not a fatwa.
@@ -145,7 +150,6 @@ Newest messages are appended at the bottom under **Message log**.
 
 ## 6. Known gaps / ideas for next steps
 
-- Republish the web artifact with Muslimah mode.
 - Bundle fonts into the APK (they load from Google Fonts online; offline they fall back).
 - Ask (AI) doesn't work in the APK.
 - Share sheet not visually confirmed on the emulator (logic tested).
@@ -180,3 +184,4 @@ Short summaries of each user message, in order.
 19. "Resume" (after session restart) — finished emulator testing.
 20. Add features specific to Muslim women.
 21. Context almost full: create a log of everything discussed; after every new message, add it to the log before replying.
+22. The Muslim features could be more aesthetic.
