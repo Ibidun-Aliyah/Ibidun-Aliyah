@@ -214,5 +214,29 @@
   "url": "https://dailytrust.com/apc-adc-tackle-obasanjo-over-call-on-tinubu-atiku-to-quit-race/",
   "impact": "low",
   "model_change": "None. Playbook: endorsements by ex-presidents are log-only. Atiku says he stays in; off-ballot chance stays 25%."
+ },
+ {
+  "date": "2026-12-06",
+  "headline": "Reports say INEC confirms candidates who withdraw after the statutory deadline would stay on the ballot, complicating any late opposition consolidation",
+  "source": "Channels TV (via news aggregators)",
+  "url": "https://www.channelstv.com/2026/12/04/2027-obasanjo-backs-obi-kwankwaso-ticket-urges-tinubu-atiku-to-let-nigeria-breathe/",
+  "impact": "low",
+  "model_change": "None. Not yet confirmed by an INEC release; the model already keeps every nominee on the ballot unless a court removes them."
+ },
+ {
+  "date": "2026-12-06",
+  "headline": "Polymarket prices Tinubu 82.5%, Obi 15.5%, Atiku 2.5% (4 Dec)",
+  "source": "BusinessDay",
+  "url": "https://businessday.ng/news/article/obasanjo-endorses-obi-kwankwaso-ticket-urges-tinubu-atiku-to-step-down/",
+  "impact": "low",
+  "model_change": "Not used. Betting markets are not an input. Noted for comparison: the market is more bullish on Tinubu and much lower on Atiku than this model."
+ },
+ {
+  "date": "2026-12-06",
+  "headline": "Upcoming INEC deadlines: parties submit polling-agent lists by 10 Dec; final voter register due 15 Dec",
+  "source": "Vanguard",
+  "url": "https://www.vanguardngr.com/2026/12/2027-election-apc-adc-kicks-as-obj-endorses-obi-kwankwaso/",
+  "impact": "low",
+  "model_change": "None. Scheduled steps; the final register may later refine the turnout base."
  }
 ]
