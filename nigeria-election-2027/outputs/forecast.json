@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2695,9 +2695,40 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-07",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-07",
+   "headline": "Atiku unveils economic pledges at Lagos town hall: restore petrol/diesel subsidy, scrap 5% fuel surcharge, raise zero-tax threshold to N2m",
+   "source": "Legit.ng",
+   "url": "https://legit.ng/politics/1745184-atiku-explains-what-fuel-subsidy-electricity-tariffs-elected",
+   "impact": "low",
+   "model_change": "None. Campaign promises are log-only."
+  },
+  {
+   "date": "2026-12-07",
+   "headline": "40 days out: Tinubu, Atiku and others still fighting candidacy cases in court; ADC chieftain warns 'no election' if Atiku is excluded; camps trade accusations over planned violence",
+   "source": "Leadership / Advocate / Vanguard",
+   "url": "https://leadership.ng/40-days-to-elections-tinubu-atiku-adebayo-pantami-uzodimma-others-still-battling-candidacy-cases-in-court",
+   "impact": "low",
+   "model_change": "None. No ruling or hearing date; Atiku off-ballot chance stays 25%. Rhetoric about violence is not a security event."
+  },
   {
    "date": "2026-12-06",
    "headline": "Reports say INEC confirms candidates who withdraw after the statutory deadline would stay on the ballot, complicating any late opposition consolidation",
