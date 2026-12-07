@@ -254,5 +254,13 @@
   "url": "https://leadership.ng/40-days-to-elections-tinubu-atiku-adebayo-pantami-uzodimma-others-still-battling-candidacy-cases-in-court",
   "impact": "low",
   "model_change": "None. No ruling or hearing date; Atiku off-ballot chance stays 25%. Rhetoric about violence is not a security event."
+ },
+ {
+  "date": "2026-12-07",
+  "headline": "Over 80 killed in Barkin Ladi, Plateau, including security personnel; Obi cancels his engagements and asks for national mourning; Obidient Movement pauses campaigning for a day",
+  "source": "The Sun / Blueprint",
+  "url": "https://thesun.ng/plateau-killings-obi-cancels-political-engagements-calls-for-nationwide-mourning/",
+  "impact": "medium",
+  "model_change": "None. A grave attack, but in one area of Plateau, not a whole zone, so ZONE_SD stays as is (playbook widens it only for zone-wide insecurity). Will watch for further North Central attacks."
  }
 ]
