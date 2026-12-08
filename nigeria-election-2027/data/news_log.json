@@ -262,5 +262,21 @@
   "url": "https://thesun.ng/plateau-killings-obi-cancels-political-engagements-calls-for-nationwide-mourning/",
   "impact": "medium",
   "model_change": "None. A grave attack, but in one area of Plateau, not a whole zone, so ZONE_SD stays as is (playbook widens it only for zone-wide insecurity). Will watch for further North Central attacks."
+ },
+ {
+  "date": "2026-12-08",
+  "headline": "Atiku accuses Tinubu and Wike of interfering with the judiciary and plotting to block a northern candidate; no new ruling in either his nomination appeal or his eligibility suit against Tinubu",
+  "source": "Premium Times",
+  "url": "https://www.premiumtimesng.com/regional/nwest/929072-2027-atiku-accuses-tinubu-of-plot-to-block-northern-presidential-candidate.html",
+  "impact": "low",
+  "model_change": "None. Allegations only; Atiku off-ballot chance stays 25%."
+ },
+ {
+  "date": "2026-12-08",
+  "headline": "INEC plans IDP voting centres in 9 Plateau LGAs (about 47,000 displaced registered voters); final voter register still due 15 Dec",
+  "source": "Blueprint / Sahara Reporters",
+  "url": "https://saharareporters.com/2026/12/02/2027-elections-inec-chairman-amupitan-says-final-voters-register-be-released-december-15",
+  "impact": "low",
+  "model_change": "None. Small relative to Plateau's ~2.8m registered voters; state-level turnout noise already covers it."
  }
 ]

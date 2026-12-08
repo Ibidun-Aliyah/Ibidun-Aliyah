@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2710,9 +2710,40 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-08",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-08",
+   "headline": "Atiku accuses Tinubu and Wike of interfering with the judiciary and plotting to block a northern candidate; no new ruling in either his nomination appeal or his eligibility suit against Tinubu",
+   "source": "Premium Times",
+   "url": "https://www.premiumtimesng.com/regional/nwest/929072-2027-atiku-accuses-tinubu-of-plot-to-block-northern-presidential-candidate.html",
+   "impact": "low",
+   "model_change": "None. Allegations only; Atiku off-ballot chance stays 25%."
+  },
+  {
+   "date": "2026-12-08",
+   "headline": "INEC plans IDP voting centres in 9 Plateau LGAs (about 47,000 displaced registered voters); final voter register still due 15 Dec",
+   "source": "Blueprint / Sahara Reporters",
+   "url": "https://saharareporters.com/2026/12/02/2027-elections-inec-chairman-amupitan-says-final-voters-register-be-released-december-15",
+   "impact": "low",
+   "model_change": "None. Small relative to Plateau's ~2.8m registered voters; state-level turnout noise already covers it."
+  },
   {
    "date": "2026-12-07",
    "headline": "Atiku unveils economic pledges at Lagos town hall: restore petrol/diesel subsidy, scrap 5% fuel surcharge, raise zero-tax threshold to N2m",
