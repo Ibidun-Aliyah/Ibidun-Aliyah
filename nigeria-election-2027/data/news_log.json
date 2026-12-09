@@ -278,5 +278,21 @@
   "url": "https://saharareporters.com/2026/12/02/2027-elections-inec-chairman-amupitan-says-final-voters-register-be-released-december-15",
   "impact": "low",
   "model_change": "None. Small relative to Plateau's ~2.8m registered voters; state-level turnout noise already covers it."
+ },
+ {
+  "date": "2026-12-09",
+  "headline": "Federal Government denies any plot to stop Atiku from contesting, after claims by a US lobbying firm; says nominations are for parties and INEC",
+  "source": "Daily Trust / Premium Times",
+  "url": "https://premiumtimesng.com/news/top-news/931198-fg-denies-plotting-to-stop-ex-vp-atiku-from-contesting-2027-election.html",
+  "impact": "low",
+  "model_change": "None. Statements only; the Court of Appeal has still not fixed a hearing, so Atiku off-ballot chance stays 25%."
+ },
+ {
+  "date": "2026-12-09",
+  "headline": "Local endorsements: Emir of Birnin Gwari and a Plateau coalition back candidates",
+  "source": "Legit.ng",
+  "url": "https://legit.ng/politics/1745561-atiku-tinubu-emir-birnin-gwari-announces-preferred-candidate-2027-election",
+  "impact": "low",
+  "model_change": "None. Playbook: endorsements by traditional leaders are log-only."
  }
 ]

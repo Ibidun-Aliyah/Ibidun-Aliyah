@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2725,9 +2725,40 @@
    },
    "runoff": 0.1754,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-09",
+   "win": {
+    "tinubu": 0.7457,
+    "atiku": 0.1287,
+    "obi": 0.1257
+   },
+   "share": {
+    "tinubu": 0.39,
+    "atiku": 0.2185,
+    "obi": 0.329
+   },
+   "runoff": 0.1754,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-09",
+   "headline": "Federal Government denies any plot to stop Atiku from contesting, after claims by a US lobbying firm; says nominations are for parties and INEC",
+   "source": "Daily Trust / Premium Times",
+   "url": "https://premiumtimesng.com/news/top-news/931198-fg-denies-plotting-to-stop-ex-vp-atiku-from-contesting-2027-election.html",
+   "impact": "low",
+   "model_change": "None. Statements only; the Court of Appeal has still not fixed a hearing, so Atiku off-ballot chance stays 25%."
+  },
+  {
+   "date": "2026-12-09",
+   "headline": "Local endorsements: Emir of Birnin Gwari and a Plateau coalition back candidates",
+   "source": "Legit.ng",
+   "url": "https://legit.ng/politics/1745561-atiku-tinubu-emir-birnin-gwari-announces-preferred-candidate-2027-election",
+   "impact": "low",
+   "model_change": "None. Playbook: endorsements by traditional leaders are log-only."
+  },
   {
    "date": "2026-12-08",
    "headline": "Atiku accuses Tinubu and Wike of interfering with the judiciary and plotting to block a northern candidate; no new ruling in either his nomination appeal or his eligibility suit against Tinubu",
