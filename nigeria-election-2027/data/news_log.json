@@ -294,5 +294,21 @@
   "url": "https://legit.ng/politics/1745561-atiku-tinubu-emir-birnin-gwari-announces-preferred-candidate-2027-election",
   "impact": "low",
   "model_change": "None. Playbook: endorsements by traditional leaders are log-only."
+ },
+ {
+  "date": "2026-12-10",
+  "headline": "SBM Intelligence Voter Sentiment Tracker (Wave 3): Obi 49.1%, Atiku 21.8%, Tinubu 17.3% among 1,135 registered voters, face-to-face in 14 states, 21–29 Nov; sample unweighted",
+  "source": "Nairametrics / The Sun",
+  "url": "https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/",
+  "impact": "medium",
+  "model_change": "INCUMBENT_HARDSHIP_SHIFT -0.15 -> -0.20. Meets the n>=1,000 and published-method bar and clearly disagrees with the model on Tinubu, but it is unweighted and covers 14 states only, and SBM says it is not a prediction, so only half the maximum 0.1 nudge."
+ },
+ {
+  "date": "2026-12-10",
+  "headline": "No Court of Appeal hearing date yet on Atiku's nomination; INEC keeps his name on the portal pending appeal",
+  "source": "Legit.ng",
+  "url": "https://www.legit.ng/politics/1744406-inec-explains-delay-deciding-atikus-2027-candidacy-adc/",
+  "impact": "low",
+  "model_change": "None. Atiku off-ballot chance stays 25%."
  }
 ]

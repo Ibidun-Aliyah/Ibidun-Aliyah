@@ -34,7 +34,7 @@ ATIKU_OFF_BALLOT_PROB = 0.25
 # The regression learns an "incumbent party" effect from 2019 and 2023, both
 # won by the ruling party. 2024-26 brought subsidy removal, naira devaluation
 # and record inflation, so we subtract an extra penalty from Tinubu (logit units).
-INCUMBENT_HARDSHIP_SHIFT = -0.15
+INCUMBENT_HARDSHIP_SHIFT = -0.20  # was -0.15; -0.05 on 10 Dec 2026 after SBM Wave 3 poll
 INCUMBENT_HARDSHIP_SD = 0.15
 
 # --- Governor defections -----------------------------------------------------
