@@ -310,5 +310,21 @@
   "url": "https://www.legit.ng/politics/1744406-inec-explains-delay-deciding-atikus-2027-candidacy-adc/",
   "impact": "low",
   "model_change": "None. Atiku off-ballot chance stays 25%."
+ },
+ {
+  "date": "2026-12-11",
+  "headline": "Supreme Court dismisses appeal seeking to deregister ADC, Accord and three other parties (appellant lacked standing); ADC's registration is now settled",
+  "source": "Arise TV / Sahara Reporters / Gazette",
+  "url": "https://www.arise.tv/supreme-court-dismisses-appeal-seeking-deregistration-of-adc-accord-three-other-parties/",
+  "impact": "medium",
+  "model_change": "None. This is the party-registration case, separate from the 5 Nov ruling that voided Atiku's nomination, which the 25% off-ballot chance reflects. That appeal still has no hearing date."
+ },
+ {
+  "date": "2026-12-11",
+  "headline": "Tinubu at Ondo rally says Atiku and Obi have 'nothing to offer'; APC's Alake rates Tinubu above rivals",
+  "source": "Tribune / P.M. News",
+  "url": "https://tribuneonlineng.com/2027-atiku-obi-have-nothing-to-offer-nigerians-tinubu-declares-at-ondo-rally/",
+  "impact": "low",
+  "model_change": "None. Rallies and rhetoric are not used."
  }
 ]

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2755,9 +2755,40 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-11",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-11",
+   "headline": "Supreme Court dismisses appeal seeking to deregister ADC, Accord and three other parties (appellant lacked standing); ADC's registration is now settled",
+   "source": "Arise TV / Sahara Reporters / Gazette",
+   "url": "https://www.arise.tv/supreme-court-dismisses-appeal-seeking-deregistration-of-adc-accord-three-other-parties/",
+   "impact": "medium",
+   "model_change": "None. This is the party-registration case, separate from the 5 Nov ruling that voided Atiku's nomination, which the 25% off-ballot chance reflects. That appeal still has no hearing date."
+  },
+  {
+   "date": "2026-12-11",
+   "headline": "Tinubu at Ondo rally says Atiku and Obi have 'nothing to offer'; APC's Alake rates Tinubu above rivals",
+   "source": "Tribune / P.M. News",
+   "url": "https://tribuneonlineng.com/2027-atiku-obi-have-nothing-to-offer-nigerians-tinubu-declares-at-ondo-rally/",
+   "impact": "low",
+   "model_change": "None. Rallies and rhetoric are not used."
+  },
   {
    "date": "2026-12-10",
    "headline": "SBM Intelligence Voter Sentiment Tracker (Wave 3): Obi 49.1%, Atiku 21.8%, Tinubu 17.3% among 1,135 registered voters, face-to-face in 14 states, 21\u201329 Nov; sample unweighted",
