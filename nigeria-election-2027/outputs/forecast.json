@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2770,9 +2770,48 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-12",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-12",
+   "headline": "INEC rejects calls to postpone; 16 January date stands, final register still due 15 Dec",
+   "source": "Afreeque / Vanguard",
+   "url": "https://afreeque.com/en/news/inec-maintains-nigeria-s-presidential-election-date-of-16-january-2027",
+   "impact": "low",
+   "model_change": "None. Date unchanged."
+  },
+  {
+   "date": "2026-12-12",
+   "headline": "Wike concedes Tinubu may not win Kano and Kaduna outright (predicts 40%+ in each); APC's Morka says Obi and Atiku 'are working for Tinubu'",
+   "source": "Legit.ng / Channels TV",
+   "url": "https://www.legit.ng/politics/1745361-2027-election-wike-mentions-kano-1-states-tinubu-win/",
+   "impact": "low",
+   "model_change": "None. Partisan claims. For reference the model has Tinubu at 38% in Kano (Obi leads there with Kwankwaso on his ticket) and 36% in Kaduna, slightly below Wike's 40%."
+  },
+  {
+   "date": "2026-12-12",
+   "headline": "Ohanaeze Youth Council (Anambra) endorses Obi-Kwankwaso ticket",
+   "source": "News Minimalist",
+   "url": "https://newsminimalist.com/articles/ohanaeze-youth-back-obi-kwankwaso-ticket-for-2027-election-d26214dd",
+   "impact": "low",
+   "model_change": "None. Endorsements are log-only."
+  },
   {
    "date": "2026-12-11",
    "headline": "Supreme Court dismisses appeal seeking to deregister ADC, Accord and three other parties (appellant lacked standing); ADC's registration is now settled",
