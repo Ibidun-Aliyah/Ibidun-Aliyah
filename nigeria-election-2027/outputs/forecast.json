@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2800,9 +2800,40 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-14",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-14",
+   "headline": "Action Alliance candidate Oluwadare Faduri joins Wike's 'Rainbow Coalition' and backs Tinubu",
+   "source": "Legit.ng",
+   "url": "https://www.legit.ng/politics/1746077-major-2027-presidential-candidate-steps-tinubu-atiku-obi-saga/",
+   "impact": "low",
+   "model_change": "None. Minor candidate inside the fixed 'others' share (~2%); his name stays on the ballot."
+  },
+  {
+   "date": "2026-12-14",
+   "headline": "Aregbesola files a separate appeal against Justice Lifu's 5 Nov judgment, citing lack of jurisdiction; still no hearing date for the ADC appeals",
+   "source": "Gazette",
+   "url": "https://gazettengr.com/aregbesola-appeals-judgement-sacking-mark-led-adc/",
+   "impact": "low",
+   "model_change": "None. Atiku off-ballot chance stays 25%."
+  },
   {
    "date": "2026-12-13",
    "headline": "Quiet day: campaign rhetoric only (APC's Morka repeats that Atiku and Obi help Tinubu; Tinubu promises a free and fair vote); no hearing date in Atiku's nomination appeal",
