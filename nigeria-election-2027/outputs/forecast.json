@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2815,9 +2815,40 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-15",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-15",
+   "headline": "Final voter register due today; INEC expects about 100m registered voters after removing ~2.4m invalid entries (down from 103.4m)",
+   "source": "Sahara Reporters / allAfrica",
+   "url": "https://saharareporters.com/2026/12/02/2027-elections-inec-chairman-amupitan-says-final-voters-register-be-released-december-15",
+   "impact": "low",
+   "model_change": "None yet. Turnout weights come from 2023 votes cast; state totals from the final register can be checked once published."
+  },
+  {
+   "date": "2026-12-15",
+   "headline": "IMPI think-tank analysis says Tinubu is best placed to meet the 25%-in-24-states rule",
+   "source": "TVC News",
+   "url": "https://www.tvcnews.tv/tinubu-better-positioned-than-atiku-obi-to-meet-25-threshold-in-24-states-impi/",
+   "impact": "low",
+   "model_change": "Not used. Analysis, not data; for reference the model gives Tinubu an average of 26 states at 25%+, vs 19 for Obi and 16 for Atiku."
+  },
   {
    "date": "2026-12-14",
    "headline": "Action Alliance candidate Oluwadare Faduri joins Wike's 'Rainbow Coalition' and backs Tinubu",
