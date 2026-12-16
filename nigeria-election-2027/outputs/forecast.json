@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2830,9 +2830,48 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-16",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-16",
+   "headline": "INEC presents final register: 100,679,324 voters (51.75% women), after removing 1.6m invalid entries; warns an independent audit now could jeopardise the polls",
+   "source": "Tribune / allAfrica",
+   "url": "https://tribuneonlineng.com/2027-inec-presents-final-voters-register-of-100-67m-to-parties/",
+   "impact": "low",
+   "model_change": "None. The model weights states by 2023 votes cast, not registration; the register is about 7% larger than 2023's 93.5m and the national total doesn't change relative weights."
+  },
+  {
+   "date": "2026-12-16",
+   "headline": "Report: court adjourns Atiku's certificate-forgery suit against Tinubu to 29 Jan 2027, after the election; Atiku's lawyers asked Justice Ekwo to step aside",
+   "source": "Legit.ng",
+   "url": "https://www.legit.ng/politics/1745486-atiku-tinubu-court-takes-major-decision-suit-challenging-presidents-eligibility-2027/",
+   "impact": "low",
+   "model_change": "None. Single-source; the model never assumed Tinubu could be disqualified before the vote."
+  },
+  {
+   "date": "2026-12-16",
+   "headline": "Atiku briefly paused his campaign over the Plateau killings; NDC challenges Tinubu to a live debate with Obi; PIG projects a tight three-way race with Tinubu narrowly ahead",
+   "source": "Legit.ng / Premium Times / P.M. News",
+   "url": "https://pmnewsnigeria.com/2026/12/15/2027-showdown-pig-projects-tinubu-to-win-tight-three-horse-race/",
+   "impact": "low",
+   "model_change": "None. Campaign activity and third-party projections are not inputs."
+  },
   {
    "date": "2026-12-15",
    "headline": "Final voter register due today; INEC expects about 100m registered voters after removing ~2.4m invalid entries (down from 103.4m)",
