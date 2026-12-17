@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2845,9 +2845,40 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-17",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-17",
+   "headline": "Rival camps trade attacks on mobile billboards in Miami ahead of the G20 summit; Atiku camp denies sponsoring anti-Tinubu ads",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/politics/article/nigerias-2027-election-takes-controversial-turn-as-candidates-trade-attacks-in-us/",
+   "impact": "low",
+   "model_change": "None. Campaign activity."
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Talks among some opposition candidates on stepping down for a single challenger described as a work in progress; Atiku still listed by INEC pending appeal",
+   "source": "The Gazelle News / WithinNigeria",
+   "url": "https://www.withinnigeria.com/2026/12/17/2027-presidential-election-key-december-2026-updates-that-could-shape-tinubu-atiku-and-peter-obis-contest/",
+   "impact": "low",
+   "model_change": "None. No withdrawal by a main candidate; late withdrawals stay on the ballot anyway."
+  },
   {
    "date": "2026-12-16",
    "headline": "INEC presents final register: 100,679,324 voters (51.75% women), after removing 1.6m invalid entries; warns an independent audit now could jeopardise the polls",

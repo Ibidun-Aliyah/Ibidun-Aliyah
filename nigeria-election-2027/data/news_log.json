@@ -414,5 +414,21 @@
   "url": "https://pmnewsnigeria.com/2026/12/15/2027-showdown-pig-projects-tinubu-to-win-tight-three-horse-race/",
   "impact": "low",
   "model_change": "None. Campaign activity and third-party projections are not inputs."
+ },
+ {
+  "date": "2026-12-17",
+  "headline": "Rival camps trade attacks on mobile billboards in Miami ahead of the G20 summit; Atiku camp denies sponsoring anti-Tinubu ads",
+  "source": "BusinessDay",
+  "url": "https://businessday.ng/politics/article/nigerias-2027-election-takes-controversial-turn-as-candidates-trade-attacks-in-us/",
+  "impact": "low",
+  "model_change": "None. Campaign activity."
+ },
+ {
+  "date": "2026-12-17",
+  "headline": "Talks among some opposition candidates on stepping down for a single challenger described as a work in progress; Atiku still listed by INEC pending appeal",
+  "source": "The Gazelle News / WithinNigeria",
+  "url": "https://www.withinnigeria.com/2026/12/17/2027-presidential-election-key-december-2026-updates-that-could-shape-tinubu-atiku-and-peter-obis-contest/",
+  "impact": "low",
+  "model_change": "None. No withdrawal by a main candidate; late withdrawals stay on the ballot anyway."
  }
 ]
