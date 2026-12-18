@@ -430,5 +430,21 @@
   "url": "https://www.withinnigeria.com/2026/12/17/2027-presidential-election-key-december-2026-updates-that-could-shape-tinubu-atiku-and-peter-obis-contest/",
   "impact": "low",
   "model_change": "None. No withdrawal by a main candidate; late withdrawals stay on the ballot anyway."
+ },
+ {
+  "date": "2026-12-18",
+  "headline": "774 Elections poll (~13,000 adults, all 36 states + FCT, November): raw Tinubu 30.8%, Obi 20.7%, Atiku 16.2%, 30.9% undecided; with the undecided modelled (Stears-style), about Tinubu 40%, Obi 33%, Atiku 23%",
+  "source": "BusinessDay / Legit.ng",
+  "url": "https://businessday.ng/politics/article/new-survey-places-obi-as-top-challenger-for-nigeria-presidency-ahead-tinubu-atiku/",
+  "impact": "medium",
+  "model_change": "None. A large national poll that agrees closely with the model's vote shares (38.4 / 33.2 / 22.1), so the playbook's 'clearly disagrees' test is not met. It also suggests the SBM poll (Obi 49%) overstated Obi; the -0.05 nudge from 10 Dec is kept rather than reversed, as one poll each way roughly balance."
+ },
+ {
+  "date": "2026-12-18",
+  "headline": "NBS: November headline inflation 13.92% (sixth straight fall, from 14.06%), but month-on-month rose to 1.10% and core inflation rose to 11.49%",
+  "source": "Nairametrics / Daily Trust",
+  "url": "https://nairametrics.com/2026/12/15/nigerias-headline-inflation-eases-to-13-92-in-november-2026/",
+  "impact": "low",
+  "model_change": "None. Mixed signal (annual rate down, monthly and core up), so INCUMBENT_HARDSHIP_SHIFT stays at -0.20."
  }
 ]
