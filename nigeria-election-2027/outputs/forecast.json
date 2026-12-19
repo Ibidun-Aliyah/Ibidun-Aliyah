@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2875,9 +2875,40 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-19",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-19",
+   "headline": "Bloomberg Economics: Tinubu and Obi could face Nigeria's first-ever runoff if Atiku is excluded; 774 Elections poll also finds about half rate Tinubu's performance negatively",
+   "source": "Parrot Nigeria (citing Bloomberg) / Guardian",
+   "url": "https://parrotnigeria.com/2026/12/18/tinubu-obi-could-face-historic-runoff-if-atiku-is-excluded-bloomberg-says/",
+   "impact": "low",
+   "model_change": "None. Analysis, not data. For reference the model gives a 20% runoff chance overall, and Obi's win chance roughly doubles in the Atiku-off scenarios."
+  },
+  {
+   "date": "2026-12-19",
+   "headline": "Obi questions the impartiality of electoral officials; no hearing date yet in Atiku's nomination appeal",
+   "source": "WithinNigeria",
+   "url": "https://www.withinnigeria.com/2026/12/17/2027-presidential-election-key-december-2026-updates-that-could-shape-tinubu-atiku-and-peter-obis-contest/",
+   "impact": "low",
+   "model_change": "None."
+  },
   {
    "date": "2026-12-18",
    "headline": "774 Elections poll (~13,000 adults, all 36 states + FCT, November): raw Tinubu 30.8%, Obi 20.7%, Atiku 16.2%, 30.9% undecided; with the undecided modelled (Stears-style), about Tinubu 40%, Obi 33%, Atiku 23%",

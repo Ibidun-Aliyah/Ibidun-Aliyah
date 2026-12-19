@@ -446,5 +446,21 @@
   "url": "https://nairametrics.com/2026/12/15/nigerias-headline-inflation-eases-to-13-92-in-november-2026/",
   "impact": "low",
   "model_change": "None. Mixed signal (annual rate down, monthly and core up), so INCUMBENT_HARDSHIP_SHIFT stays at -0.20."
+ },
+ {
+  "date": "2026-12-19",
+  "headline": "Bloomberg Economics: Tinubu and Obi could face Nigeria's first-ever runoff if Atiku is excluded; 774 Elections poll also finds about half rate Tinubu's performance negatively",
+  "source": "Parrot Nigeria (citing Bloomberg) / Guardian",
+  "url": "https://parrotnigeria.com/2026/12/18/tinubu-obi-could-face-historic-runoff-if-atiku-is-excluded-bloomberg-says/",
+  "impact": "low",
+  "model_change": "None. Analysis, not data. For reference the model gives a 20% runoff chance overall, and Obi's win chance roughly doubles in the Atiku-off scenarios."
+ },
+ {
+  "date": "2026-12-19",
+  "headline": "Obi questions the impartiality of electoral officials; no hearing date yet in Atiku's nomination appeal",
+  "source": "WithinNigeria",
+  "url": "https://www.withinnigeria.com/2026/12/17/2027-presidential-election-key-december-2026-updates-that-could-shape-tinubu-atiku-and-peter-obis-contest/",
+  "impact": "low",
+  "model_change": "None."
  }
 ]
