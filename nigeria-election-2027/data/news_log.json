@@ -470,5 +470,13 @@
   "url": "https://nairametrics.com/2026/12/18/tinubu-leads-with-40-3-vote-intention-as-atiku-obi-trail-in-election-survey/",
   "impact": "low",
   "model_change": "None. The turnout gap is consistent with the poll's own adjusted shares, which already match the model; no hearing date yet in Atiku's nomination appeal."
+ },
+ {
+  "date": "2026-12-21",
+  "headline": "Quiet day. 774 Elections' low-turnout scenario puts Tinubu at 55.5% (Obi 24%, Atiku 17%); manifesto roundups published; no hearing date in Atiku's nomination appeal",
+  "source": "BusinessDay / All Time Post",
+  "url": "https://businessday.ng/politics/article/2027-poll-puts-tinubu-ahead-of-obi-atiku-despite-widespread-discontent/",
+  "impact": "low",
+  "model_change": "None. The low-turnout scenario is one of the poll's sensitivity cases, not new data; the model's turnout noise already covers this range."
  }
 ]
