@@ -478,5 +478,13 @@
   "url": "https://businessday.ng/politics/article/2027-poll-puts-tinubu-ahead-of-obi-atiku-despite-widespread-discontent/",
   "impact": "low",
   "model_change": "None. The low-turnout scenario is one of the poll's sensitivity cases, not new data; the model's turnout noise already covers this range."
+ },
+ {
+  "date": "2026-12-22",
+  "headline": "Bloomberg Economics' three scenarios (incl. an Atiku win at ~35% turnout, and a Tinubu-Obi runoff if Atiku is excluded) draw a welcome from Atiku and rejection from the APC campaign, which says Atiku stays INEC's recognised candidate until the highest court rules otherwise",
+  "source": "allAfrica / Chronicle",
+  "url": "https://allafrica.com/stories/202612210179.html",
+  "impact": "low",
+  "model_change": "None. Third-party scenarios and campaign reactions are not inputs; no hearing date yet in Atiku's nomination appeal."
  }
 ]

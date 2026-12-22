@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2920,9 +2920,32 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-22",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-22",
+   "headline": "Bloomberg Economics' three scenarios (incl. an Atiku win at ~35% turnout, and a Tinubu-Obi runoff if Atiku is excluded) draw a welcome from Atiku and rejection from the APC campaign, which says Atiku stays INEC's recognised candidate until the highest court rules otherwise",
+   "source": "allAfrica / Chronicle",
+   "url": "https://allafrica.com/stories/202612210179.html",
+   "impact": "low",
+   "model_change": "None. Third-party scenarios and campaign reactions are not inputs; no hearing date yet in Atiku's nomination appeal."
+  },
   {
    "date": "2026-12-21",
    "headline": "Quiet day. 774 Elections' low-turnout scenario puts Tinubu at 55.5% (Obi 24%, Atiku 17%); manifesto roundups published; no hearing date in Atiku's nomination appeal",
