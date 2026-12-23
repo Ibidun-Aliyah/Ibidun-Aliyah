@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2935,9 +2935,32 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-23",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-23",
+   "headline": "APC campaign council says Atiku and Obi have 'no path to victory', citing a Stuurman report giving Tinubu an 80% first-round chance; Atiku warns against a repeat of 2023's result-transmission disputes",
+   "source": "allAfrica / ThisDay",
+   "url": "https://allafrica.com/stories/202612210119.html",
+   "impact": "low",
+   "model_change": "None. Third-party projections and campaign claims are not inputs. Bloomberg's line that Atiku is 'not on the ballot' conflicts with INEC keeping him listed pending appeal; still no hearing date, so the off-ballot chance stays 25%."
+  },
   {
    "date": "2026-12-22",
    "headline": "Bloomberg Economics' three scenarios (incl. an Atiku win at ~35% turnout, and a Tinubu-Obi runoff if Atiku is excluded) draw a welcome from Atiku and rejection from the APC campaign, which says Atiku stays INEC's recognised candidate until the highest court rules otherwise",
