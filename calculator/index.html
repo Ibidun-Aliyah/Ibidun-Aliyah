@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scientific calculator</title>
+<meta name="claude:search" content="A full scientific calculator laid out like a Casio fx-991ES PLUS, with textbook-style fractions, roots and integrals on a green LCD above a plum keypad. It gives exact and decimal answers and has modes for equations, tables, graphs, statistics, matrices, vectors, Base-N and probability, plus constants and unit conversion. Works from the on-screen keys or a keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--body:#3b2242;--deep:#2b1731;--key:#573861;--num:#f3ecf5;--ink:#1c2618;--lcd:#dbe6c8;--lcd2:#c9d7b2;--soft:#55634a;--gold:#ffcf5c;--coral:#ff9a94;--go:#e4574f;--math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--body);color:#fff;font:16px/1.4 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+[hidden]{display:none!important}
+#app{height:100%;max-width:560px;margin:auto;padding:8px 10px 10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+header{display:flex;gap:6px;align-items:center}
+#tabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#tabs button,header>button{flex:none;padding:0 12px;height:40px;border-radius:20px;font-size:15px;color:#eadcef}
+#tabs [aria-selected=true]{background:var(--lcd);color:var(--ink);font-weight:600}
+header>button{background:var(--deep);min-width:44px}#bkeys[aria-pressed=false]{background:var(--gold);color:#2b1731}
+#lcd{position:relative;background:var(--lcd);color:var(--ink);border-radius:14px;box-shadow:inset 0 3px 0 #0003,inset 0 0 0 3px var(--deep);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#stat{display:flex;gap:12px;padding:8px 14px 0;font-size:13px;color:var(--soft);min-height:27px}
+#stat b{color:var(--ink)}
+#view,#panel{overflow:auto;padding:4px 14px 14px;overscroll-behavior:contain}
+#panel{position:absolute;inset:3px;background:var(--lcd);border-radius:11px;padding-top:0;z-index:2}
+.phead{position:sticky;top:0;background:var(--lcd);display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600;z-index:1}
+/* maths */
+.m,.row{font-family:var(--math)}
+.m{font-size:24px;line-height:1.25;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding:3px 2px;scrollbar-width:none}
+.row{display:inline-flex;align-items:center;min-height:1.2em}
+.row>span{flex:none}
+.row.e{min-width:.75em;border:1.5px dashed var(--soft);border-radius:3px;min-height:1em;justify-content:center}
+.op{padding:0 .2em}em{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.84em;margin:0 .12em;line-height:1.15}
+.fr>:first-child{border-bottom:1.5px solid;padding:0 .25em .06em;align-self:stretch;justify-content:center;text-align:center}
+.fr>:last-child{padding:.06em .25em 0}
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle}
+.rt>i{width:.62em;font-size:1em;color:transparent;overflow:hidden;background:currentColor;position:relative}
+.rt>i{background:var(--ink);-webkit-mask:var(--rad) 0 0/100% 100% no-repeat;mask:var(--rad) 0 0/100% 100% no-repeat;--rad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12l3-2 3.500 8L11.500.700H12' fill='none' stroke='%23000' stroke-width='1.400'/%3E%3C/svg%3E")}
+.rt>:last-child{border-top:1.5px solid;padding:.05em .12em 0 .06em}
+.sup{font-size:.68em;align-self:flex-start;transform:translateY(-.25em);margin-right:.05em}.fr+.sup,.rt+.sup{transform:translateY(-.5em)}
+.idx{font-size:.6em;align-self:flex-start;margin-right:-.4em}.sub{font-size:.65em;align-self:flex-end;transform:translateY(.25em)}
+.big{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;margin-right:.1em}.big>i{font-style:normal;font-size:1.45em;line-height:1}.big>.row{font-size:.62em}.big>span{font-size:.62em;display:inline-flex;align-items:center}
+.bar{border-left:1.5px solid;align-self:stretch;margin:0 .1em}
+.li{display:block}.li b{font-weight:600}
+.ov{border-top:1.5px solid}sup{font-size:.68em;line-height:1}
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c),auto);gap:2px 16px;border:solid;border-width:0 2px;border-radius:8px;padding:2px 10px;text-align:center;font-size:.85em}
+.car{width:0;align-self:stretch;min-height:1em;box-shadow:0 0 0 1px var(--ink);animation:bl 1.1s steps(1) infinite}@keyframes bl{55%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.car{animation:none}}
+/* calc view */
+#calc{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.h{border-bottom:1px solid #1c26182e;padding:2px 0;color:var(--soft);display:flex;gap:12px;justify-content:space-between;align-items:center;width:100%;text-align:left;flex:none}
+.h .m{font-size:18px}.h .m:last-child{color:var(--ink);flex:none;max-width:60%}
+#res{text-align:right;min-height:76px;flex:none}
+#res .m{font-size:32px}
+#alt{display:flex;justify-content:flex-end;gap:10px;align-items:center;font-size:14px;color:var(--soft);min-height:26px}#alt .m{font-size:18px;color:var(--ink)}
+.pre{opacity:.5}
+.err{color:#8c1d18;font-weight:600;text-align:left}.err small{display:block;font-weight:400;font-size:15px}
+/* fields, chips, lists */
+.f{background:#eef4e2;border:1.5px solid #8a9a78;border-radius:8px;min-height:44px;display:flex;align-items:center;padding:2px 8px;overflow-x:auto;scrollbar-width:none;font-size:20px;cursor:text;flex:1;white-space:nowrap}
+.f.on{border-color:var(--go);box-shadow:0 0 0 1.5px var(--go)}
+.ln{display:flex;align-items:center;gap:8px;margin:7px 0}.ln>label{flex:none;font-size:15px}.ln>.m,.ln>span{font-size:18px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.pick button{flex:none}
+.chips button,.b{min-height:44px;padding:0 13px;border-radius:9px;background:var(--lcd2);color:var(--ink);font-size:15px}
+.chips [aria-pressed=true],.b.go{background:var(--ink);color:var(--lcd)}
+.g{display:grid;gap:6px;grid-template-columns:repeat(var(--c),minmax(0,1fr));align-items:center}
+.g>small{font-size:14px;color:var(--soft)}
+.out{margin-top:8px;border-top:2px solid var(--ink);padding-top:6px}
+.kv{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;border-bottom:1px solid #1c26182e;min-height:38px}.kv>span:first-child{flex:none;min-width:92px;font-size:15px;color:var(--soft)}.kv .m{font-size:21px}.kv .m+.m{font-size:16px;color:var(--soft)}
+.li2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;min-height:44px;align-items:center;text-align:left;border-bottom:1px solid #1c26182e;font-size:15px;color:var(--ink)}.li2 .m{font-size:17px;text-align:right}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}.gr button{background:var(--lcd2);color:var(--ink);border-radius:9px;min-height:44px;font-size:15px;padding:4px 6px}
+h2{font-size:15px;margin:14px 0 6px}p{margin:8px 0;font-size:15px}
+table{border-collapse:collapse;width:100%;font:17px var(--math)}th,td{text-align:right;padding:5px 8px;border-bottom:1px solid #1c26182e}th{position:sticky;top:-4px;background:var(--lcd)}
+canvas{width:100%;height:clamp(190px,42dvh,520px);display:block;background:#eef4e2;border-radius:8px;touch-action:none;cursor:crosshair}
+/* keypad */
+#pad{display:grid;gap:5px;--k:clamp(33px,5.3dvh,50px)}
+.r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+.k{height:var(--k);border-radius:9px;background:var(--key);display:grid;grid-template-rows:auto 1fr;padding:2px 3px 3px;line-height:1;box-shadow:0 2px 0 var(--deep)}
+.k:active{transform:translateY(2px);box-shadow:none}
+.k small{display:flex;justify-content:space-between;gap:2px;font-size:clamp(10px,1.45dvh,12px);min-height:1.05em;white-space:nowrap}.k small i{font-style:normal;color:var(--gold)}.k small u{text-decoration:none;color:var(--coral)}
+.k .fr{font-size:9px;font-weight:700;margin:0}.k .fr span{font-size:9px}
+.k>span{font-size:17px;align-self:center;justify-self:center;white-space:nowrap}
+.n{background:var(--num);color:#2b1731}.n span{font-size:21px;font-weight:600}.n small i{color:#875300}.n small u{color:#b3241c}
+.k.eq{background:var(--go);color:#fff}.k.dl{background:#8d5b9c;color:#fff}.k.dl small i{color:var(--gold)}
+.k.sh{background:var(--gold);color:#2b1731}.k.al{background:var(--coral);color:#2b1731}.k.sh,.k.al,.k.ar{grid-template-rows:1fr}.k.sh span,.k.al span{font-size:14px;font-weight:700}.k.ar{background:var(--deep)}
+.k.hot{outline:3px solid #fff}
+@media(min-width:840px){#app{max-width:1240px;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 440px;gap:14px;padding:16px 20px}header{grid-column:1/-1}#pad{--k:clamp(36px,8dvh,64px);align-content:start}.nokeys #app,#app.nokeys{grid-template-columns:1fr}canvas{height:clamp(240px,52dvh,640px)}.m{font-size:28px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div id="tabs" role="tablist" aria-label="Mode"></div><button id="bkeys" aria-pressed="true" title="Show or hide the keypad">Keys</button><button id="bset">Setup</button></header>
+<main id="lcd"><div id="stat"></div><div id="view"></div><div id="panel" hidden></div></main>
+<div id="pad"></div>
+</div>
+<script id="engine">
+/* ===== Maths engine: no DOM in here ===== */
+const CalcEngine = (() => {
+  class CalcError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } }
+  const mathErr = m => { throw new CalcError('Math error', m); };
+  const synErr = m => { throw new CalcError('Syntax error', m); };
+
+  /* ---------- exact numbers: sums of (rational)·√n·π^k ---------- */
+  const babs = a => a < 0n ? -a : a;
+  const gcd = (a, b) => { a = babs(a); b = babs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const rat = (p, q = 1n) => { if (q < 0n) { p = -p; q = -q; } const g = gcd(p, q) || 1n; return { p: p / g, q: q / g }; };
+  const LIM_Q = 10n ** 60n, LIM_P = 10n ** 120n;
+  const ratBig = r => r.q !== 1n && (r.q > LIM_Q || babs(r.p) > LIM_P);
+  const ratF = r => Number(r.p) / Number(r.q);
+  const rAdd = (a, b) => rat(a.p * b.q + b.p * a.q, a.q * b.q), rMul = (a, b) => rat(a.p * b.p, a.q * b.q);
+  const exRat = (p, q) => p === 0n ? [] : [{ n: 1n, k: 0, a: rat(p, q) }];
+  const exInt = n => exRat(BigInt(n), 1n);
+  const exNorm = ts => {
+    const m = new Map();
+    for (const t of ts) { const key = t.n + ',' + t.k, o = m.get(key); m.set(key, o ? { ...o, a: rAdd(o.a, t.a) } : t); }
+    const out = [...m.values()].filter(t => t.a.p !== 0n);
+    return out.length > 6 || out.some(t => ratBig(t.a)) ? null : out;
+  };
+  const exF = x => { let s = 0; for (const t of x) s += ratF(t.a) * (t.n === 1n ? 1 : Math.sqrt(Number(t.n))) * (t.k ? Math.PI ** t.k : 1); return s; };
+  const exAdd = (a, b) => exNorm([...a, ...b]);
+  const exNeg = a => a.map(t => ({ ...t, a: { p: -t.a.p, q: t.a.q } }));
+  const exMul = (a, b) => {
+    const o = [];
+    for (const s of a) for (const t of b) { const g = gcd(s.n, t.n); o.push({ n: s.n * t.n / (g * g), k: s.k + t.k, a: rMul(rMul(s.a, t.a), { p: g, q: 1n }) }); }
+    return exNorm(o);
+  };
+  const exInv = a => {
+    if (a.length === 1) { const t = a[0]; return exNorm([{ n: t.n, k: -t.k, a: rat(t.a.q, t.a.p * t.n) }]); }
+    if (a.length === 2) {
+      const conj = [a[0], ...exNeg([a[1]])], d = exMul(a, conj);
+      return d && d.length === 1 ? exMul(conj, exInv(d)) : null;
+    }
+    return null;
+  };
+  const exAsRat = x => !x ? null : x.length === 0 ? { p: 0n, q: 1n } : x.length === 1 && x[0].n === 1n && x[0].k === 0 ? x[0].a : null;
+  const isqrt = n => { if (n < 2n) return n; let x = BigInt(Math.floor(Math.sqrt(Number(n)))); for (;;) { const y = (x + n / x) >> 1n; if (babs(y - x) <= 1n) { x = y; break; } x = y; } while (x * x > n) x--; while ((x + 1n) * (x + 1n) <= n) x++; return x; };
+  const ratSqrt = r => { // √(p/q) = √(pq)/q
+    let m = r.p * r.q; if (m > 10n ** 200n) return null;
+    const s = isqrt(m); if (s * s === m) return exRat(s, r.q);
+    if (m > 10n ** 10n) return null;
+    let v = Number(m), out = 1;
+    for (let d = 2; d * d <= v; d++) while (v % (d * d) === 0) { v /= d * d; out *= d; }
+    return [{ n: BigInt(v), k: 0, a: rat(BigInt(out), r.q) }];
+  };
+  const exSqrt = x => {
+    if (!x.length) return [];
+    if (x.length === 1 && x[0].n === 1n && x[0].k % 2 === 0) { const s = ratSqrt(x[0].a); return s && s.map(t => ({ ...t, k: x[0].k / 2 })); }
+    if (x.length === 2 && x.every(t => t.k === 0)) { // √(a+b√c) when it un-nests
+      const A = x.find(t => t.n === 1n), B = x.find(t => t.n !== 1n); if (!A || !B) return null;
+      const d = rAdd(rMul(A.a, A.a), rMul({ p: -B.n, q: 1n }, rMul(B.a, B.a))); if (d.p < 0n) return null;
+      const s = exAsRat(ratSqrt(d) || null); if (!s) return null;
+      const h = { p: 1n, q: 2n }, u = ratSqrt(rMul(h, rAdd(A.a, s))), v = ratSqrt(rMul(h, rAdd(A.a, { p: -s.p, q: s.q })));
+      return u && v ? exAdd(u, B.a.p < 0n ? exNeg(v) : v) : null;
+    }
+    return null;
+  };
+
+  /* ---------- reals {f: float, x: exact|null} ---------- */
+  let FAST = false; // numeric loops switch exact arithmetic off
+  const R = x => { const f = exF(x); if (!Number.isFinite(f)) mathErr('The number is too big (over 10³⁰⁸).'); return { f, x }; };
+  const F = f => { if (!Number.isFinite(f)) mathErr(Number.isNaN(f) ? 'That is undefined.' : 'The number is too big (over 10³⁰⁸).'); return { f, x: null }; };
+  const I = n => ({ f: n, x: exInt(n) });
+  const Z = I(0), ONE = I(1), PI = { f: Math.PI, x: [{ n: 1n, k: 1, a: { p: 1n, q: 1n } }] };
+  const radd = (a, b) => {
+    if (!FAST && a.x && b.x) { const x = exAdd(a.x, b.x); if (x) return R(x); }
+    let f = a.f + b.f; if (!FAST && Math.abs(f) < 5e-15 * Math.max(Math.abs(a.f), Math.abs(b.f))) f = 0;
+    return F(f);
+  };
+  const rneg = a => ({ f: a.f === 0 ? 0 : -a.f, x: a.x && exNeg(a.x) });
+  const rsub = (a, b) => radd(a, rneg(b));
+  const rmul = (a, b) => { if (!FAST && a.x && b.x) { const x = exMul(a.x, b.x); if (x) return R(x); } return F(a.f * b.f); };
+  const rdiv = (a, b) => {
+    if (b.f === 0) mathErr('You can’t divide by zero.');
+    if (!FAST && a.x && b.x) { const i = exInv(b.x), x = i && exMul(a.x, i); if (x) return R(x); }
+    return F(a.f / b.f);
+  };
+  const rsqrt = a => { if (!FAST && a.x) { const x = exSqrt(a.x); if (x) return R(x); } return F(Math.sqrt(a.f)); };
+  const rint = a => { const r = exAsRat(a.x); if (r) return r.q === 1n ? r.p : null; return Number.isInteger(a.f) && Math.abs(a.f) < 2 ** 53 ? BigInt(a.f) : null; };
+
+  /* ---------- angles ---------- */
+  const RADPER = { D: Math.PI / 180, R: 1, G: Math.PI / 200 };
+  const degExact = (a, u) => {
+    if (u !== 'R') { let r = exAsRat(a.x); if (!r && Number.isInteger(a.f) && Math.abs(a.f) < 2 ** 53) r = { p: BigInt(a.f), q: 1n }; return r && (u === 'D' ? r : rMul(r, { p: 9n, q: 10n })); }
+    if (!a.x) return null; if (!a.x.length) return { p: 0n, q: 1n };
+    return a.x.length === 1 && a.x[0].n === 1n && a.x[0].k === 1 ? rMul(a.x[0].a, { p: 180n, q: 1n }) : null;
+  };
+  const ex = (...ts) => ts.map(([n, p, q]) => ({ n: BigInt(n), k: 0, a: rat(BigInt(p), BigInt(q)) }));
+  const SIN = [[], ex([6, 1, 4], [2, -1, 4]), ex([1, 1, 2]), ex([2, 1, 2]), ex([3, 1, 2]), ex([6, 1, 4], [2, 1, 4]), ex([1, 1, 1])];
+  const sin15 = k => { k = ((k % 24) + 24) % 24; const s = k >= 12 ? -1 : 1; k %= 12; if (k > 6) k = 12 - k; return s < 0 ? exNeg(SIN[k]) : SIN[k]; };
+  const trig = (a, u, shift) => { // sin(a + shift·90°)
+    const d = FAST ? null : degExact(a, u);
+    if (d) {
+      const full = 360n * d.q; let p = ((d.p % full) + full) % full;
+      if (p % (15n * d.q) === 0n) return R(sin15(Number(p / (15n * d.q)) + 6 * shift));
+      const r = Number(p) / Number(d.q) * Math.PI / 180; return F(shift ? Math.cos(r) : Math.sin(r));
+    }
+    const r = u === 'R' ? a.f : (a.f % (u === 'D' ? 360 : 400)) * RADPER[u];
+    let v = shift ? Math.cos(r) : Math.sin(r);
+    if (!FAST && Math.abs(v) < 1e-15 && Math.abs(r) > 1) v = 0;
+    return F(v);
+  };
+  const rsin = (a, u) => trig(a, u, 0), rcos = (a, u) => trig(a, u, 1);
+  const rtan = (a, u) => {
+    const s = rsin(a, u), c = rcos(a, u); if (c.f === 0) mathErr('tan is undefined at this angle.');
+    return s.x && c.x ? rdiv(s, c) : F(s.f / c.f);
+  };
+  const fromDeg = (k, u) => u === 'D' ? R(exRat(BigInt(k), 1n)) : u === 'G' ? R(exRat(BigInt(k) * 10n, 9n)) : R(k ? [{ n: 1n, k: 1, a: rat(BigInt(k), 180n) }] : []);
+  const invTrig = (v, u, fn, rad) => {
+    if (!FAST) for (let k = -90; k <= 180; k += 15) { const r = k * Math.PI / 180; if (Math.abs(rad - r) < 1e-9 && Math.abs(fn(r) - v) < 4e-15 * Math.max(1, Math.abs(v))) return fromDeg(k, u); }
+    return F(rad / RADPER[u]);
+  };
+  const rasin = (a, u) => Math.abs(a.f) > 1 ? mathErr('sin⁻¹ needs a value from −1 to 1.') : invTrig(a.f, u, Math.sin, Math.asin(a.f));
+  const racos = (a, u) => Math.abs(a.f) > 1 ? mathErr('cos⁻¹ needs a value from −1 to 1.') : invTrig(a.f, u, Math.cos, Math.acos(a.f));
+  const ratan = (a, u) => invTrig(a.f, u, Math.tan, Math.atan(a.f));
+
+  /* ---------- complex {re, im} ---------- */
+  const C = (re, im = Z) => ({ t: 'c', re, im });
+  const isC = v => v && v.t === 'c', isM = v => v && v.t === 'm';
+  const isReal = c => c.im.f === 0;
+  const cadd = (a, b) => C(radd(a.re, b.re), isReal(a) && isReal(b) ? Z : radd(a.im, b.im));
+  const cneg = a => C(rneg(a.re), rneg(a.im)), csub = (a, b) => cadd(a, cneg(b));
+  const cmul = (a, b) => isReal(a) && isReal(b) ? C(rmul(a.re, b.re)) : isReal(a) ? C(rmul(a.re, b.re), rmul(a.re, b.im)) : isReal(b) ? C(rmul(a.re, b.re), rmul(a.im, b.re))
+    : C(rsub(rmul(a.re, b.re), rmul(a.im, b.im)), radd(rmul(a.re, b.im), rmul(a.im, b.re)));
+  const cdiv = (a, b) => {
+    if (isReal(b)) return C(rdiv(a.re, b.re), isReal(a) ? Z : rdiv(a.im, b.re));
+    const d = radd(rmul(b.re, b.re), rmul(b.im, b.im)), n = cmul(a, C(b.re, rneg(b.im)));
+    return C(rdiv(n.re, d), rdiv(n.im, d));
+  };
+  const cabs = a => isReal(a) ? (a.re.f < 0 ? rneg(a.re) : a.re) : (() => { const s = radd(rmul(a.re, a.re), rmul(a.im, a.im)); return s.x ? rsqrt(s) : F(Math.hypot(a.re.f, a.im.f)); })();
+  const carg = (a, u) => {
+    if (a.re.f === 0 && a.im.f === 0) return Z;
+    if (a.re.f === 0) return fromDeg(a.im.f > 0 ? 90 : -90, u);
+    const t = ratan(rdiv(a.im, a.re), u);
+    return a.re.f > 0 ? t : a.im.f >= 0 ? radd(t, fromDeg(180, u)) : rsub(t, fromDeg(180, u));
+  };
+  const csqrt = a => {
+    if (isReal(a)) return a.re.f >= 0 ? C(rsqrt(a.re)) : C(Z, rsqrt(rneg(a.re)));
+    const m = cabs(a), half = R(exRat(1n, 2n));
+    if (a.re.f >= 0) { const t = rsqrt(rmul(half, radd(m, a.re))); return C(t, rdiv(rmul(half, a.im), t)); }
+    const t = rsqrt(rmul(half, rsub(m, a.re))), s = a.im.f < 0 ? rneg(t) : t; return C(rdiv(rmul(half, a.im), s), s);
+  };
+  const rexp = a => a.f === 0 ? ONE : F(Math.exp(a.f));
+  const cexp = a => { const m = rexp(a.re); return isReal(a) ? C(m) : C(rmul(m, rcos(a.im, 'R')), rmul(m, rsin(a.im, 'R'))); };
+  const rln = a => a.f === 1 ? Z : a.f === Math.E ? ONE : F(Math.log(a.f));
+  const cln = a => {
+    if (a.re.f === 0 && a.im.f === 0) mathErr('The log of zero is undefined.');
+    return isReal(a) && a.re.f > 0 ? C(rln(a.re)) : C(rln(cabs(a)), carg(a, 'R'));
+  };
+  const powInt = (a, n, mul, one) => { let r = one, b = a; while (n > 0n) { if (n & 1n) r = mul(r, b); n >>= 1n; if (n) b = mul(b, b); } return r; };
+  const nthRootBig = (v, n) => { const g = BigInt(Math.round(Number(v) ** (1 / n))); for (const c of [g, g - 1n, g + 1n]) if (c >= 0n && c ** BigInt(n) === v) return c; return null; };
+  const rpowPos = (a, b) => { // a > 0
+    const e = exAsRat(b.x), r = exAsRat(a.x);
+    if (!FAST && e && a.x && babs(e.p) < 200n) {
+      if (e.q === 2n) { const s = rsqrt(a); if (s.x) return cpow(C(s), C(R(exRat(e.p, 1n)))).re; }
+      if (r && e.q > 1n && e.q < 60n) {
+        const p = nthRootBig(r.p, Number(e.q)), q = nthRootBig(r.q, Number(e.q));
+        if (p !== null && q !== null && q) return cpow(C(R(exRat(p, q))), C(R(exRat(e.p, 1n)))).re;
+      }
+    }
+    return F(a.f ** b.f);
+  };
+  function cpow(a, b) {
+    if (a.re.f === 0 && a.im.f === 0) { if (!isReal(b) || b.re.f <= 0) mathErr(b.re.f === 0 ? '0⁰ is undefined.' : 'You can’t divide by zero.'); return C(Z); }
+    if (isReal(b)) {
+      const n = rint(b.re);
+      if (n !== null && babs(n) <= 2000n) {
+        if (isReal(a) && (!a.re.x || FAST || n > 1100n)) return C(F(a.re.f ** Number(n)));
+        if (isReal(a) && a.re.x && Math.abs(Math.log10(Math.abs(a.re.f)) * Number(n)) > 308) return C(F(a.re.f ** Number(n)));
+        const r = powInt(a, babs(n), cmul, C(ONE)); return n < 0n ? cdiv(C(ONE), r) : r;
+      }
+      if (isReal(a)) {
+        if (a.re.f > 0) return C(rpowPos(a.re, b.re));
+        const e = exAsRat(b.re.x);
+        if (e && e.q % 2n === 1n && e.q < 10000n) { const m = rpowPos(rneg(a.re), b.re); return C(e.p % 2n ? rneg(m) : m); }
+        if (e && e.q === 2n) return cpow(csqrt(a), C(R(exRat(e.p, 1n))));
+      }
+    }
+    return cexp(cmul(b, cln(a)));
+  }
+  const croot = (n, a) => {
+    const k = isReal(n) ? rint(n.re) : null;
+    if (k === 2n) return csqrt(a);
+    if (k !== null && k % 2n && isReal(a) && a.re.f < 0) return cneg(croot(n, cneg(a)));
+    return k === 3n && isReal(a) && FAST ? C(F(Math.cbrt(a.re.f))) : cpow(a, k ? C(R(exRat(1n, k))) : cdiv(C(ONE), n));
+  };
+  const scaleA = (a, u) => u === 'R' ? a : cmul(a, C(F(RADPER[u])));
+  const half = C(R(exRat(1n, 2n))), IM = C(Z, ONE);
+  const csin = (a, u) => { if (isReal(a)) return C(rsin(a.re, u)); a = scaleA(a, u); const x = a.re.f, y = a.im.f; return C(F(Math.sin(x) * Math.cosh(y)), F(Math.cos(x) * Math.sinh(y))); };
+  const ccos = (a, u) => { if (isReal(a)) return C(rcos(a.re, u)); a = scaleA(a, u); const x = a.re.f, y = a.im.f; return C(F(Math.cos(x) * Math.cosh(y)), F(-Math.sin(x) * Math.sinh(y))); };
+  const ctan = (a, u) => isReal(a) ? C(rtan(a.re, u)) : cdiv(csin(a, u), ccos(a, u));
+  const realFn = (name, f, d) => (a, env) => {
+    if (isReal(a)) return C(f(a.re, env.angle));
+    if (env.step) { const v = f(a.re, env.angle); return C(v, F(a.im.f * d(a.re.f, v.f, RADPER[env.angle]))); }
+    mathErr(name + ' only takes real numbers here.');
+  };
+  const hyp = (fn, zero, dom, msg) => a => a.f === 0 && zero ? zero : dom && !dom(a.f) ? mathErr(msg) : F(fn(a.f));
+
+  /* ---------- whole-number helpers ---------- */
+  const need = (v, what = 'a real number') => { if (!isC(v) || !isReal(v)) mathErr('This needs ' + what + '.'); return v.re; };
+  const needInt = (v, what = 'a whole number') => { const n = isC(v) && isReal(v) ? rint(v.re) : null; if (n === null) mathErr('This needs ' + what + '.'); return n; };
+  const big = n => C(R(exRat(n, 1n)));
+  const fact = v => { const n = needInt(v, 'a whole number, 0 or more'); if (n < 0n) mathErr('Factorials need 0 or more.'); if (n > 170n) mathErr('Factorials stop at 170!.'); let r = 1n; for (let i = 2n; i <= n; i++) r *= i; return big(r); };
+  const nPr = (a, b, c) => {
+    const n = needInt(a), r0 = needInt(b); if (r0 < 0n || n < r0) mathErr('nPr and nCr need 0 ≤ r ≤ n.');
+    const r = c && r0 > n - r0 ? n - r0 : r0; if (r > 3000n) mathErr('That is too big to work out.');
+    let p = 1n; for (let i = 0n; i < r; i++) { p *= n - i; if (c) p /= i + 1n; } return big(p);
+  };
+  const factorise = n => {
+    n = Number(n); if (!Number.isSafeInteger(n) || n < 2 || n > 1e14) return null;
+    const out = []; for (let d = 2; d * d <= n; d += d === 2 ? 1 : 2) { let e = 0; while (n % d === 0) { n /= d; e++; } if (e) out.push([d, e]); }
+    if (n > 1) out.push([n, 1]); return out;
+  };
+
+  /* ---------- matrices ---------- */
+  const M = (rows, vec = false) => ({ t: 'm', rows, vec });
+  const mapM = (m, f) => M(m.rows.map(r => r.map(f)), m.vec);
+  const same = (a, b) => { if (a.rows.length !== b.rows.length || a.rows[0].length !== b.rows[0].length) mathErr('The sizes don’t match.'); };
+  const zipM = (a, b, f) => { same(a, b); return M(a.rows.map((r, i) => r.map((v, j) => f(v, b.rows[i][j]))), a.vec); };
+  const mmul = (a, b) => {
+    if (a.vec && b.vec) return cross(a, b);
+    if (a.rows[0].length !== b.rows.length) mathErr('Columns of the first must equal rows of the second.');
+    return M(a.rows.map(r => b.rows[0].map((_, j) => r.reduce((s, v, k) => cadd(s, cmul(v, b.rows[k][j])), C(Z)))), b.vec);
+  };
+  const flat = v => v.rows.map(r => r[0]);
+  const dot = (a, b) => { if (!isM(a) || !isM(b) || !a.vec || !b.vec) mathErr('Dot product needs two vectors.'); same(a, b); const q = flat(b); return flat(a).reduce((s, v, i) => cadd(s, cmul(v, q[i])), C(Z)); };
+  const cross = (a, b) => {
+    const p = flat(a), q = flat(b); while (p.length < 3) p.push(C(Z)); while (q.length < 3) q.push(C(Z));
+    return M([[1, 2], [2, 0], [0, 1]].map(([i, j]) => [csub(cmul(p[i], q[j]), cmul(p[j], q[i]))]), true);
+  };
+  const ident = n => M(Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => C(I(i === j ? 1 : 0)))));
+  const square = m => { if (m.rows.length !== m.rows[0].length) mathErr('This needs a square matrix.'); return m.rows.length; };
+  const mag = c => Math.hypot(c.re.f, c.im.f);
+  const reduce = (m, cols = m.rows[0].length) => { // Gauss–Jordan; also tracks det and rank
+    const a = m.rows.map(r => r.slice()), n = a.length, w = a[0].length; let det = C(ONE), r = 0;
+    const eps = 1e-13 * Math.max(...a.flat().map(mag), 1e-300);
+    const piv = [];
+    for (let c = 0; c < cols && r < n; c++) {
+      let p = r; for (let i = r + 1; i < n; i++) if (mag(a[i][c]) > mag(a[p][c])) p = i;
+      if (mag(a[p][c]) <= (a[p][c].re.x && a[p][c].im.x ? 0 : eps)) { for (let i = r; i < n; i++) a[i][c] = C(Z); det = C(Z); continue; }
+      if (p !== r) { [a[p], a[r]] = [a[r], a[p]]; det = cneg(det); }
+      const pv = a[r][c]; det = cmul(det, pv); a[r] = a[r].map(v => cdiv(v, pv));
+      for (let i = 0; i < n; i++) if (i !== r && mag(a[i][c])) { const k = a[i][c]; for (let j = 0; j < w; j++) a[i][j] = j === c ? C(Z) : csub(a[i][j], cmul(k, a[r][j])); }
+      piv.push(c); r++;
+    }
+    if (r < n) det = C(Z);
+    return { m: M(a), det, rank: r, piv };
+  };
+  const mdet = m => { square(m); return reduce(m).det; };
+  const minv = m => { const n = square(m), id = ident(n), x = reduce(M(m.rows.map((r, i) => [...r, ...id.rows[i]])), n); if (x.rank < n) mathErr('This matrix has no inverse (its determinant is 0).'); return M(x.m.rows.map(r => r.slice(n))); };
+  const trn = m => M(m.rows[0].map((_, j) => m.rows.map(r => r[j])));
+  const charPoly = m => { // Faddeev–LeVerrier, highest power first
+    const n = square(m); let c = [C(ONE)], X = ident(n);
+    for (let k = 1; k <= n; k++) { const AX = mmul(m, X); const tr = AX.rows.reduce((s, r, i) => cadd(s, r[i]), C(Z)); const ck = cneg(cdiv(tr, C(I(k)))); c.push(ck); X = zipM(AX, mapM(ident(n), v => cmul(v, ck)), cadd); }
+    return c;
+  };
+  const linSolve = (A, b) => {
+    const n = A.length, x = reduce(M(A.map((r, i) => [...r, b[i]])), n), last = x.m.rows.map(r => r[n]);
+    if (x.rank === n) return { kind: 'one', x: last };
+    return { kind: last.slice(x.rank).some(v => mag(v) > 1e-11) ? 'none' : 'many' };
+  };
+
+  /* ---------- polynomial roots ---------- */
+  const divisors = n => { n = Number(babs(n)); const o = []; for (let d = 1; d * d <= n; d++) if (n % d === 0) { o.push(d); if (d * d !== n) o.push(n / d); } return o; };
+  const quadratic = (a, b, c) => {
+    const d = csub(cmul(b, b), cmul(C(I(4)), cmul(a, c))), s = csqrt(d), t = cmul(C(I(2)), a);
+    return [cdiv(cadd(cneg(b), s), t), cdiv(csub(cneg(b), s), t)];
+  };
+  function polyRoots(cs) { // highest power first
+    while (cs.length && mag(cs[0]) === 0) cs = cs.slice(1);
+    if (cs.length < 2) mathErr('The leading coefficient can’t be zero.');
+    const out = []; cs = cs.slice();
+    while (cs.length > 1 && mag(cs[cs.length - 1]) === 0) { out.push(C(Z)); cs.pop(); }
+    let rs = cs.map(c => isReal(c) ? exAsRat(c.re.x) : null);
+    if (rs.every(Boolean) && cs.length > 3) {
+      let l = 1n; for (const r of rs) l = l / gcd(l, r.q) * r.q;
+      let z = rs.map(r => r.p * (l / r.q));
+      let found = true;
+      while (found && z.length > 3) {
+        found = false; const g = z.reduce(gcd); z = z.map(v => v / g);
+        const a0 = z[z.length - 1], an = z[0]; if (babs(a0) > 10n ** 10n || babs(an) > 10n ** 8n) break;
+        const P = divisors(a0), Q = divisors(an); if (P.length * Q.length > 40000) break;
+        outer: for (const q of Q) for (const p0 of P) for (const p of [p0, -p0]) {
+          const pb = BigInt(p), qb = BigInt(q); if (gcd(pb, qb) !== 1n) continue;
+          let v = 0n, qk = 1n; for (const c of z) { v = v * pb + c * qk; qk *= qb; }
+          if (v === 0n) { const nz = []; let r = { p: 0n, q: 1n }; for (const c of z.slice(0, -1)) { r = rAdd(rMul(r, rat(pb, qb)), { p: c, q: 1n }); nz.push(r); } let L = 1n; for (const x of nz) L = L / gcd(L, x.q) * x.q; z = nz.map(x => x.p * (L / x.q)); out.push(C(R(exRat(pb, qb)))); found = true; break outer; }
+        }
+      }
+      cs = z.map(v => C(R(exRat(v, 1n))));
+    }
+    const n = cs.length - 1;
+    if (n === 1) out.push(cneg(cdiv(cs[1], cs[0])));
+    else if (n === 2) out.push(...quadratic(...cs));
+    else if (n === 4 && !mag(cs[1]) && !mag(cs[3])) for (const u of quadratic(cs[0], cs[2], cs[4])) { const s = csqrt(u); out.push(s, cneg(s)); }
+    else if (n > 2) {
+      const a = cs.map(c => ({ x: c.re.f / cs[0].re.f, y: 0 })), rad = 1 + Math.max(...a.slice(1).map(c => Math.abs(c.x)));
+      if (!cs.every(isReal)) mathErr('Coefficients must be real.');
+      const mul = (p, q) => ({ x: p.x * q.x - p.y * q.y, y: p.x * q.y + p.y * q.x }), div = (p, q) => { const d = q.x * q.x + q.y * q.y; return { x: (p.x * q.x + p.y * q.y) / d, y: (p.y * q.x - p.x * q.y) / d }; };
+      const at = z => a.reduce((s, c) => { const m = mul(s, z); return { x: m.x + c.x, y: m.y + c.y }; }, { x: 0, y: 0 });
+      const r0 = Math.min(rad, Math.max(Math.abs(a[n].x) ** (1 / n), 1e-3));
+      let z = Array.from({ length: n }, (_, k) => ({ x: r0 * Math.cos(2 * Math.PI * k / n + .4), y: r0 * Math.sin(2 * Math.PI * k / n + .4) }));
+      for (let it = 0; it < 800; it++) { let mv = 0; z = z.map((p, i) => { let d = { x: 1, y: 0 }; z.forEach((q, j) => { if (j !== i) d = mul(d, { x: p.x - q.x, y: p.y - q.y }); }); const s = div(at(p), d); if (!Number.isFinite(s.x + s.y)) return { x: p.x + 1e-6, y: p.y - 1e-6 }; mv = Math.max(mv, Math.hypot(s.x, s.y) / Math.max(1e-300, Math.hypot(p.x, p.y))); return { x: p.x - s.x, y: p.y - s.y }; }); if (mv < 1e-16) break; }
+      for (const p of z) { const m = Math.hypot(p.x, p.y); out.push(C(F(Math.abs(p.x) < 1e-13 * m ? 0 : p.x), Math.abs(p.y) < 1e-11 * m ? Z : F(p.y))); }
+    }
+    return out.sort((p, q) => isReal(q) - isReal(p) || p.re.f - q.re.f || q.im.f - p.im.f);
+  }
+
+  /* ---------- numerical calculus ---------- */
+  const XK = [.991455371120812639206854697526329, .949107912342758524526189684047851, .864864423359769072789712788640926, .741531185599394439863864773280788, .58608723546769113029414483825873, .405845151377397166906606412076961, .207784955007898467600689403773245, 0];
+  const WK = [.022935322010529224963732008058970, .063092092629978553290700663189204, .104790010322250183839876322541518, .140653259715525918745189590510238, .16900472663926790282829543433, .190350578064785409913256402421014, .204432940075298892414161999234649, .209482141084727828012999174891714];
+  const WG = [.129484966168869693270611432679082, .27970539148927666790146777142378, .381830050505118944950369775488975, .417959183673469387755102040816327];
+  WK[4] = .169004726639267902826583426598550;
+  function integrate(f, a, b) {
+    if (a === b) return 0;
+    let g = f, lo = a, hi = b, sg = 1; if (lo > hi) { [lo, hi] = [hi, lo]; sg = -1; }
+    if (!Number.isFinite(lo) && !Number.isFinite(hi)) { g = t => f(t / (1 - t * t)) * (1 + t * t) / (1 - t * t) ** 2; lo = -1; hi = 1; }
+    else if (!Number.isFinite(hi)) { const s = lo; g = t => f(s + t / (1 - t)) / (1 - t) ** 2; lo = 0; hi = 1; }
+    else if (!Number.isFinite(lo)) { const s = hi; g = t => f(s - t / (1 - t)) / (1 - t) ** 2; lo = 0; hi = 1; }
+    const gk = (p, q) => { const c = (p + q) / 2, h = (q - p) / 2, m = g(c); let k = WK[7] * m, s = WG[3] * m, ab = WK[7] * Math.abs(m); for (let i = 0; i < 7; i++) { const u = g(c - h * XK[i]), v = g(c + h * XK[i]); k += WK[i] * (u + v); ab += WK[i] * (Math.abs(u) + Math.abs(v)); if (i % 2) s += WG[(i - 1) / 2] * (u + v); } return { p, q, v: k * h, e: Math.abs(k - s) * h, ab: ab * h }; };
+    let L = []; for (let i = 0; i < 8; i++) L.push(gk(lo + (hi - lo) * i / 8, lo + (hi - lo) * (i + 1) / 8));
+    for (let n = 0; ; n++) {
+      let V = 0, E = 0, A = 0, w = 0; L.forEach((s, i) => { V += s.v; E += s.e; A += s.ab; if (s.e > L[w].e) w = i; });
+      if (!Number.isFinite(V)) mathErr('The integral can’t be worked out over this range.');
+      if (E <= 1e-13 * A || (n > 600 && E <= 1e-8 * A)) return Math.abs(V) < 1e-14 * A ? 0 : sg * V;
+      const s = L[w], c = (s.p + s.q) / 2;
+      if (n > 600 || c <= s.p || c >= s.q) { if (E <= 1e-8 * A) return sg * V; mathErr('This integral doesn’t settle. It may be infinite.'); }
+      L.splice(w, 1, gk(s.p, c), gk(c, s.q));
+    }
+  }
+  const tidy = (fn, r) => { const y = Math.abs(fn(r)); for (let d = 1; d <= 13; d++) { const c = +r.toPrecision(d); if (Math.abs(c - r) < 1e-6 * Math.max(1, Math.abs(r)) && Math.abs(fn(c)) <= y) return c; } return r; };
+  function findRoots(fn, xs) { // sign changes plus touching roots
+    const ys = xs.map(fn), out = [], n = xs.length; let zeros = 0;
+    const push = r => { r = tidy(fn, r); if (Math.abs(r) < 1e-13) r = 0; if (!out.some(o => Math.abs(o - r) < 1e-7 * Math.max(1, Math.abs(r)))) out.push(r); };
+    for (let i = 0; i < n; i++) {
+      if (ys[i] === 0) { zeros++; if (zeros < 60) push(xs[i]); continue; }
+      if (i && ys[i - 1] * ys[i] < 0) {
+        let a = xs[i - 1], b = xs[i], fa = ys[i - 1]; const big = Math.max(Math.abs(fa), Math.abs(ys[i]));
+        for (let k = 0; k < 120; k++) { const c = (a + b) / 2, fc = fn(c); if (c === a || c === b) break; if (fc === 0) { a = b = c; break; } if (fa * fc < 0) b = c; else { a = c; fa = fc; } }
+        const v = Math.abs(fn(a)); if (v <= big * 1.0001 && v < 1e6 && Math.min(v, Math.abs(fn(b))) <= Math.max(1e-7 * big, 1e-9)) push(Math.abs(fn(b)) < v ? b : a);
+      } else if (i > 1 && ys[i - 2] * ys[i] > 0 && Math.abs(ys[i - 1]) <= Math.abs(ys[i]) && Math.abs(ys[i - 1]) <= Math.abs(ys[i - 2]) && ys[i - 1] * ys[i] > 0) {
+        let a = xs[i - 2], b = xs[i]; for (let k = 0; k < 90; k++) { const p = a + (b - a) / 3, q = b - (b - a) / 3; if (Math.abs(fn(p)) < Math.abs(fn(q))) b = q; else a = p; }
+        const r = (a + b) / 2; if (Math.abs(fn(r)) < 1e-12 * Math.max(Math.abs(ys[i]), Math.abs(ys[i - 2]))) push(r);
+      }
+    }
+    if (zeros > n * .5) return { all: true, roots: [] };
+    return { all: false, roots: out.sort((a, b) => a - b) };
+  }
+  const solveGrid = (guess = 0, wide = false) => {
+    const xs = [], s = wide ? 1 : .02, lim = wide ? 1500 : 30;
+    for (let x = 0; x <= lim; x += s) xs.push(+x.toFixed(4)); for (let x = lim * 1.01; x < 1e9; x *= 1.02) xs.push(x);
+    return [...xs.slice(1).reverse().map(v => -v), ...xs].map(v => v + guess);
+  };
+
+  /* ---------- statistics ---------- */
+  const LG = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  const lnGamma = z => { if (z < .5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lnGamma(1 - z); z--; let x = .99999999999980993; LG.forEach((c, i) => x += c / (z + i + 1)); const t = z + 7.5; return .5 * Math.log(2 * Math.PI) + (z + .5) * Math.log(t) - t + Math.log(x); };
+  const gammaPQ = (a, x) => { // [lower, upper] regularised
+    if (x <= 0) return [0, 1]; const k = Math.exp(-x + a * Math.log(x) - lnGamma(a));
+    if (x < a + 1) { let s = 1 / a, t = s; for (let n = 1; n < 1e5; n++) { t *= x / (a + n); s += t; if (t < s * 1e-17) break; } return [s * k, 1 - s * k]; }
+    let b = x + 1 - a, c = 1e300, d = 1 / b, h = d; for (let i = 1; i < 1e5; i++) { const an = -i * (i - a); b += 2; d = 1 / (an * d + b); c = b + an / c; const e = d * c; h *= e; if (Math.abs(e - 1) < 1e-16) break; } return [1 - k * h, k * h];
+  };
+  const normP = t => t < 0 ? gammaPQ(.5, t * t / 2)[1] / 2 : 1 - gammaPQ(.5, t * t / 2)[1] / 2;
+  const normRange = (a, b) => a > 0 ? normP(-a) - normP(-b) : normP(b) - normP(a);
+  const normInv = p => { let a = -40, b = 40; for (let i = 0; i < 200; i++) { const c = (a + b) / 2; if (normP(c) < p) a = c; else b = c; } return (a + b) / 2; };
+  const binPdf = (k, n, p) => k < 0 || k > n ? 0 : p === 0 ? +(k === 0) : p === 1 ? +(k === n) : Math.exp(lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1) + k * Math.log(p) + (n - k) * Math.log1p(-p));
+  const poiPdf = (k, m) => k < 0 ? 0 : Math.exp(-m + k * Math.log(m) - lnGamma(k + 1));
+
+  /* ---------- parsing: rows of keys -> tree ---------- */
+  const VARS = ['A', 'B', 'C', 'D', 'E', 'F', 'X', 'Y', 'M'];
+  const STRUCT = { frac: 2, mixed: 3, sqrt: 1, root: 2, pow: 1, logb: 2, abs: 1, int: 3, diff: 2, sum: 3, prod: 3 };
+  const RAW = { e: 'e', i: 'i', x: 'X', y: 'Y', a: 'A', b: 'B', c: 'C', d: 'D', f: 'F', m: 'M' };
+  const N = (op, ...a) => ({ op, a });
+  function parse(row, opt = {}) {
+    let p = 0; const base = opt.base;
+    const peek = (o = 0) => row[p + o] && row[p + o].k, isDig = k => k !== undefined && (/^[0-9.]$/.test(k) || (base && /^[A-F]$/.test(k)));
+    const ops = (next, map) => () => { let l = next(); while (peek() in map) { const o = map[row[p++].k]; l = N(o, l, next()); } return l; };
+    const starts = k => k !== undefined && !(k in { '+': 1, '−': 1, '×': 1, '÷': 1, ')': 1, ',': 1, '=': 1, '•': 1, '∠': 1, nPr: 1, nCr: 1, and: 1, or: 1, xor: 1, xnor: 1, '!': 1, '%': 1, '°': 1, pow: 1, EE: 1, dg: 1, rd: 1, gr: 1 }) && !k.startsWith('cv:');
+    const digits = () => { let s = ''; while (isDig(peek())) s += row[p++].k; return s; };
+    const literal = () => {
+      let s = digits();
+      if (base) { if ([...s].some(c => parseInt(c, 36) >= base || c === '.')) synErr(`${s} isn’t a base-${base} number.`); return { op: 'big', s }; }
+      if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) synErr('Check the decimal point.');
+      let e = 0; if (peek() === 'EE') e = expo();
+      const [w, f = ''] = s.split('.'), ee = e - f.length, n = BigInt((w + f) || '0');
+      if (Math.abs(e) > 400) mathErr('The number is too big (over 10³⁰⁸).');
+      const x = Math.abs(ee) > 120 ? null : ee >= 0 ? exRat(n * 10n ** BigInt(ee), 1n) : exRat(n, 10n ** BigInt(-ee));
+      const fl = parseFloat(s + 'e' + e); return { op: 'num', v: C(x && !(x[0] && ratBig(x[0].a)) ? { f: fl, x } : F(fl)) };
+    };
+    const expo = () => { p++; let sg = 1; if (peek() === '−' || peek() === '+') sg = row[p++].k === '−' ? -1 : 1; const d = digits(); if (!/^\d+$/.test(d)) synErr('×10ˣ needs a whole-number power.'); return sg * +d; };
+    const sub = r => { if (!r.length) synErr('Fill in the empty box.'); return parse(r, opt); };
+    const primary = () => {
+      const it = row[p]; if (!it) synErr('Something is missing at the end.'); const k = it.k;
+      if (isDig(k)) {
+        let v = literal();
+        if (peek() === '°') { p++; const parts = [v]; while (parts.length < 3 && isDig(peek())) { const save = p, w = literal(); if (peek() !== '°') { p = save; break; } p++; parts.push(w); } v = N('dms', ...parts); }
+        return v;
+      }
+      p++;
+      if (k === '(') { const v = expr(); close(); return v; }
+      if (k.endsWith('(')) { const a = [expr()]; while (peek() === ',') { p++; a.push(expr()); } close(); return { op: 'fn', f: k.slice(0, -1), a }; }
+      if (k in STRUCT && k !== 'pow') return { op: k, a: it.s.map(sub) };
+      if (VARS.includes(k)) return { op: 'var', n: k };
+      if (k in RAW) k in { e: 1, i: 1 } || 0; if (k === 'e' || k === 'i' || k === 'π' || k === '∞' || k === 'Ans' || k === 'PreAns' || k === 'Ran#') return { op: 'sym', n: k };
+      if (k in RAW) return { op: 'var', n: RAW[k] };
+      if (/^(Mat|Vct)[A-D]$/.test(k)) return { op: 'mat', n: k };
+      if (k.startsWith('k:')) return { op: 'const', n: k.slice(2) };
+      synErr(k.length === 1 && /[a-z]/.test(k) ? `“${k}” isn’t a name I know.` : `“${k}” is out of place.`);
+    };
+    const close = () => { if (peek() === ')') p++; else if (p < row.length) synErr('Check the brackets.'); };
+    const postfix = () => {
+      let v = primary();
+      for (;;) {
+        const k = peek();
+        if (k === 'pow') v = N('pow', v, sub(row[p++].s[0]));
+        else if (k === '!' || k === '%' || k === 'dg' || k === 'rd' || k === 'gr') { p++; v = N(k, v); }
+        else if (k === 'EE') v = N('mul', v, N('pow', { op: 'num', v: C(I(10)) }, { op: 'num', v: C(I(expo())) }));
+        else return v;
+      }
+    };
+    const unary = () => { if (peek() === '−') { p++; return N('neg', unary()); } if (peek() === '+') { p++; return unary(); } if (base && peek() === 'not(') { p++; const v = expr(); close(); return N('not', v); } return postfix(); };
+    const conv = () => { let v = unary(); while (peek() && peek().startsWith('cv:')) v = { op: 'conv', n: row[p++].k.slice(3), a: [v] }; return v; };
+    const implicit = () => { let l = conv(); while (starts(peek())) l = N('mul', l, conv()); return l; };
+    const comb = ops(implicit, { nPr: 'nPr', nCr: 'nCr', '∠': 'ang' }), dots = ops(comb, { '•': 'dot' });
+    const term = ops(dots, { '×': 'mul', '÷': 'div' }), sum = ops(term, { '+': 'add', '−': 'sub' });
+    const and = ops(sum, { and: 'and' }), expr = ops(and, { or: 'or', xor: 'xor', xnor: 'xnor' });
+    if (!row.length) synErr('Nothing to work out yet.');
+    let v = expr(); if (peek() === '=' && opt.eq) { p++; v = N('eq', v, expr()); }
+    if (p < row.length) synErr(peek() === '=' ? 'Use SOLVE for an equation with “=”.' : peek() === ')' ? 'There is an extra “)”.' : 'Check the expression.');
+    return v;
+  }
+
+  /* ---------- evaluation ---------- */
+  const withFast = (on, f) => { const o = FAST; FAST = on; try { return f(); } finally { FAST = o; } };
+  const arith = (a, b, cc, mm) => isC(a) && isC(b) ? cc(a, b) : isM(a) && isM(b) ? mm(a, b) : mathErr('You can’t mix a number and a matrix like that.');
+  const real1 = f => a => C(f(need(a)));
+  const floorR = a => { const r = exAsRat(a.x); if (r) { let q = r.p / r.q; if (r.p < 0n && r.p % r.q) q--; return R(exRat(q, 1n)); } return F(Math.floor(a.f)); };
+  const FN = {
+    sin: (a, e) => csin(a, e.angle), cos: (a, e) => ccos(a, e.angle), tan: (a, e) => ctan(a, e.angle),
+    'sin⁻¹': realFn('sin⁻¹', rasin, (x, _, k) => 1 / Math.sqrt(1 - x * x) / k), 'cos⁻¹': realFn('cos⁻¹', racos, (x, _, k) => -1 / Math.sqrt(1 - x * x) / k), 'tan⁻¹': realFn('tan⁻¹', ratan, (x, _, k) => 1 / (1 + x * x) / k),
+    sinh: a => isReal(a) ? C(hyp(Math.sinh, Z)(a.re)) : cmul(half, csub(cexp(a), cexp(cneg(a)))), cosh: a => isReal(a) ? C(hyp(Math.cosh, ONE)(a.re)) : cmul(half, cadd(cexp(a), cexp(cneg(a)))),
+    tanh: (a, e) => isReal(a) ? C(hyp(Math.tanh, Z)(a.re)) : cdiv(FN.sinh(a, e), FN.cosh(a, e)),
+    'sinh⁻¹': realFn('sinh⁻¹', hyp(Math.asinh, Z), x => 1 / Math.sqrt(x * x + 1)), 'cosh⁻¹': realFn('cosh⁻¹', hyp(Math.acosh, null, x => x >= 1, 'cosh⁻¹ needs 1 or more.'), x => 1 / Math.sqrt(x * x - 1)),
+    'tanh⁻¹': realFn('tanh⁻¹', hyp(Math.atanh, Z, x => Math.abs(x) < 1, 'tanh⁻¹ needs a value between −1 and 1.'), x => 1 / (1 - x * x)),
+    ln: a => cln(a), log: a => logB(C(I(10)), a), exp: a => cexp(a),
+    Arg: (a, e) => C(carg(a, e.angle)), Conjg: a => C(a.re, rneg(a.im)), Re: a => C(a.re), Im: a => C(a.im),
+    Int: a => { const r = need(a); return C(r.f < 0 ? rneg(floorR(rneg(r))) : floorR(r)); }, Intg: real1(floorR),
+    Rnd: (a, e) => { const r = need(a).f, s = e.fmt || { t: 'norm' }; return C(FromDec(s.t === 'fix' ? r.toFixed(s.n) : s.t === 'sci' ? r.toPrecision(s.n || 10) : r.toPrecision(10))); }
+  };
+  const FromDec = s => { const m = /^(-?)(\d+)\.?(\d*)(?:e([+-]\d+))?$/.exec(s); if (!m) return F(+s); const e = +(m[4] || 0) - m[3].length, n = BigInt(m[1] + m[2] + m[3]); return Math.abs(e) > 100 ? F(+s) : R(e >= 0 ? exRat(n * 10n ** BigInt(e), 1n) : exRat(n, 10n ** BigInt(-e))); };
+  const logB = (b, a) => {
+    if (isReal(a) && isReal(b) && a.re.f > 0 && b.re.f > 0) {
+      if (b.re.f === 1) mathErr('A log can’t have base 1.');
+      const v = b.re.f === 10 ? Math.log10(a.re.f) : Math.log(a.re.f) / Math.log(b.re.f);
+      const k = Math.round(v), x = exAsRat(a.re.x), y = exAsRat(b.re.x);
+      if (!FAST && x && y && Math.abs(v - k) < 1e-9 && Math.abs(k) < 1000) { const w = cpow(b, C(I(k))), z = exAsRat(w.re.x); if (z && z.p === x.p && z.q === x.q) return C(I(k)); }
+      return C(F(v));
+    }
+    return cdiv(cln(a), cln(b));
+  };
+  const FN2 = {
+    Pol: (a, e) => { const z = C(need(a[0]), need(a[1])); return { t: 'l', items: [{ n: 'r', v: C(cabs(z)), to: 'X' }, { n: 'θ', v: C(carg(z, e.angle)), to: 'Y' }] }; },
+    Rec: (a, e) => { const r = need(a[0]), th = need(a[1]); return { t: 'l', items: [{ n: 'x', v: C(rmul(r, rcos(th, e.angle))), to: 'X' }, { n: 'y', v: C(rmul(r, rsin(th, e.angle))), to: 'Y' }] }; },
+    'RanInt#': a => { const l = needInt(a[0]), h = needInt(a[1]); if (h < l) mathErr('The second number must be the larger.'); return big(l + BigInt(Math.floor(Math.random() * Number(h - l + 1n)))); },
+    GCD: a => big(a.map(v => needInt(v)).reduce(gcd)), LCM: a => big(a.map(v => babs(needInt(v))).reduce((x, y) => x && y ? x / gcd(x, y) * y : 0n)),
+    mod: a => { const x = need(a[0]), y = need(a[1]); return C(rsub(x, rmul(y, floorR(rdiv(x, y))))); },
+    log: a => logB(a[0], a[1])
+  };
+  const asM = v => isM(v) ? v : mathErr('This needs a matrix.');
+  const angV = (a, b, e) => C(racos(rdiv(dot(a, b).re, rmul(vlen(a), vlen(b))), e.angle));
+  const vlen = v => rsqrt(flat(v).reduce((s, c) => radd(s, rmul(c.re, c.re)), Z));
+  const FNM = {
+    det: a => mdet(asM(a[0])), Trn: a => trn(asM(a[0])), Rref: a => reduce(asM(a[0])).m, Rank: a => C(I(reduce(asM(a[0])).rank)),
+    Tr: a => { square(asM(a[0])); return a[0].rows.reduce((s, r, i) => cadd(s, r[i]), C(Z)); },
+    Identity: a => { const n = Number(needInt(a[0])); if (n < 1 || n > 6) mathErr('Pick a size from 1 to 6.'); return ident(n); },
+    Eig: a => ({ t: 'l', items: polyRoots(charPoly(asM(a[0]))).map((v, i) => ({ n: 'λ' + '₁₂₃₄₅₆'[i], v })) }),
+    Angle: (a, e) => angV(asM(a[0]), asM(a[1]), e), Unit: a => { const l = C(vlen(asM(a[0]))); return mapM(a[0], c => cdiv(c, l)); }
+  };
+  const bound = (env, on, f) => { // run f with its own X
+    const e = { ...env, vars: { ...env.vars }, step: false }; return withFast(on || FAST, () => f(e));
+  };
+  const realAt = (ast, e) => x => { e.vars.X = C({ f: x, x: null }); const v = ev(ast, e); if (!isC(v) || !isReal(v)) mathErr('The function isn’t real over this range.'); return v.re.f; };
+  const limit = v => { if (v === Infinity || v === -Infinity) return v; return need(v).f; };
+  const isInf = a => a.op === 'sym' && a.n === '∞' ? Infinity : a.op === 'neg' ? -isInf(a.a[0]) || 0 : 0;
+  function ev(n, env) {
+    const E = x => ev(x, env);
+    switch (n.op) {
+      case 'num': return n.v;
+      case 'var': return env.vars[n.n] || C(Z);
+      case 'sym': if (n.n === 'π') return C(PI); if (n.n === 'e') return C({ f: Math.E, x: null }); if (n.n === 'i') return IM;
+        if (n.n === 'Ran#') return C(FromDec((Math.floor(Math.random() * 1000) / 1000).toFixed(3)));
+        if (n.n === '∞') mathErr('∞ only works as a limit of an integral.');
+        return (n.n === 'Ans' ? env.ans : env.pre) || C(Z);
+      case 'const': return C(FromDec(CONST[n.n][2]));
+      case 'mat': { const v = env.mat && env.mat(n.n); return v || mathErr(`${n.n} is empty. Fill it in first.`); }
+      case 'neg': { const v = E(n.a[0]); return isM(v) ? mapM(v, cneg) : cneg(v); }
+      case 'add': return arith(E(n.a[0]), E(n.a[1]), cadd, (a, b) => zipM(a, b, cadd));
+      case 'sub': return arith(E(n.a[0]), E(n.a[1]), csub, (a, b) => zipM(a, b, csub));
+      case 'mul': { const a = E(n.a[0]), b = E(n.a[1]); return isC(a) && isC(b) ? cmul(a, b) : isC(a) ? mapM(b, v => cmul(a, v)) : isC(b) ? mapM(a, v => cmul(v, b)) : mmul(a, b); }
+      case 'frac': case 'div': { const a = E(n.a[0]), b = E(n.a[1]); if (isM(b)) mathErr('You can’t divide by a matrix. Multiply by its inverse.'); return isM(a) ? mapM(a, v => cdiv(v, b)) : cdiv(a, b); }
+      case 'mixed': { const [w, a, b] = n.a.map(E), f = cdiv(a, b); return need(w).f < 0 ? csub(w, f) : cadd(w, f); }
+      case 'pow': {
+        const a = E(n.a[0]), b = E(n.a[1]); if (isC(a)) return cpow(a, isC(b) ? b : mathErr('A power must be a number.'));
+        const k = needInt(b), s = square(a); if (babs(k) > 200n) mathErr('That power is too big.'); return powInt(k < 0n ? minv(a) : a, babs(k), mmul, ident(s));
+      }
+      case 'sqrt': return csqrt(isC(E(n.a[0])) ? E(n.a[0]) : mathErr('√ needs a number.'));
+      case 'root': return croot(E(n.a[0]), E(n.a[1]));
+      case 'logb': return logB(E(n.a[0]), E(n.a[1]));
+      case 'abs': { const v = E(n.a[0]); if (isM(v)) return v.vec ? C(vlen(v)) : mdet(v); if (env.step && !isReal(v)) return v.re.f < 0 ? cneg(v) : v; return C(cabs(v)); }
+      case '!': return fact(E(n.a[0]));
+      case '%': return cdiv(E(n.a[0]), C(I(100)));
+      case 'dms': return n.a.map(E).reduce((s, v, i) => cadd(s, cdiv(v, C(I(60 ** i)))), C(Z));
+      case 'dg': case 'rd': case 'gr': { const from = { dg: 'D', rd: 'R', gr: 'G' }[n.op], v = need(E(n.a[0])); if (from === env.angle) return C(v); const h = { D: I(180), R: PI, G: I(200) }; return C(rdiv(rmul(v, h[env.angle]), h[from])); }
+      case 'conv': { const [m, o] = CONV[n.n], v = E(n.a[0]); return cadd(cmul(v, C(m)), C(o)); }
+      case 'nPr': return nPr(E(n.a[0]), E(n.a[1]), false);
+      case 'nCr': return nPr(E(n.a[0]), E(n.a[1]), true);
+      case 'ang': { const r = need(E(n.a[0])), t = need(E(n.a[1])); return C(rmul(r, rcos(t, env.angle)), rmul(r, rsin(t, env.angle))); }
+      case 'dot': return dot(E(n.a[0]), E(n.a[1]));
+      case 'fn': {
+        if (FNM[n.f]) return FNM[n.f](n.a.map(E), env);
+        const a = n.a.map(E); if (!a.every(isC)) mathErr(`${n.f} needs numbers, not a matrix.`);
+        if (FN2[n.f] && a.length > 1) return FN2[n.f](a, env);
+        if (a.length !== 1 || !FN[n.f]) synErr(`${n.f}( ) needs ${FN[n.f] ? 'one value' : 'two values with a comma between'}.`);
+        return FN[n.f](a[0], env);
+      }
+      case 'int': { const lo = isInf(n.a[1]) || limit(E(n.a[1])), hi = isInf(n.a[2]) || limit(E(n.a[2])); return C(F(bound(env, true, e => integrate(realAt(n.a[0], e), lo, hi)))); }
+      case 'diff': {
+        const x = need(E(n.a[1])).f;
+        return C(F(bound(env, true, e => {
+          const f = realAt(n.a[0], e), sc = Math.max(1, Math.abs(x)), f0 = f(x), safe = g => { try { return g(); } catch (q) { return NaN; } };
+          const D = h => (f(x + h) - f(x - h)) / (2 * h), rich = safe(() => { const h = 2e-3 * sc, a = D(h), b = D(h / 2), c = D(h / 4), p = (4 * b - a) / 3, q = (4 * c - b) / 3; return (16 * q - p) / 15; });
+          const cs = safe(() => { e.step = true; e.vars.X = C({ f: x, x: null }, { f: 1e-20, x: null }); const v = ev(n.a[0], e); return v.im.f / 1e-20; }); e.step = false;
+          const d = 1e-6 * sc, l = safe(() => (f0 - f(x - d)) / d), r = safe(() => (f(x + d) - f0) / d);
+          if (!(Math.abs(l - r) <= 1e-2 * Math.max(1, Math.abs(l), Math.abs(r))) && !(Math.abs(cs - rich) < 1e-5 * Math.max(1, Math.abs(rich)))) mathErr('There is no derivative at this point.');
+          if (Math.abs(cs - rich) <= 1e-4 * Math.max(1, Math.abs(rich)) || Number.isNaN(rich) && Math.abs(cs - (l + r) / 2) < 1e-2 * Math.max(1, Math.abs(cs))) return cs;
+          if (Number.isNaN(rich)) mathErr('There is no derivative at this point.'); return +rich.toPrecision(11);
+        })));
+      }
+      case 'sum': case 'prod': {
+        const lo = needInt(E(n.a[1])), hi = needInt(E(n.a[2])); if (hi - lo > 200000n) mathErr('That is too many terms (200,000 at most).');
+        const mul = n.op === 'prod'; let s = C(mul ? ONE : Z);
+        return bound(env, hi - lo > 1500n, e => { for (let i = lo; i <= hi; i++) { e.vars.X = big(i); const v = ev(n.a[0], e); s = isC(v) ? (mul ? cmul : cadd)(s, v) : mathErr('Terms must be numbers.'); } return s; });
+      }
+    }
+    synErr('Check the expression.');
+  }
+  const uses = (n, set = new Set(), bnd = false) => { if (n.op === 'var' && !(bnd && n.n === 'X')) set.add(n.n); const b = n.op in { int: 1, diff: 1, sum: 1, prod: 1 }; (n.a || []).forEach((c, i) => uses(c, set, bnd || (b && i === 0))); return set; };
+  const hasTrig = n => (n.op === 'fn' && /^(sin|cos|tan)$/.test(n.f)) || (n.a || []).some(hasTrig);
+  const compile = (ast, env, v = 'X') => { const e = { ...env, vars: { ...env.vars } }; return x => { try { return withFast(true, () => { e.vars[v] = C({ f: x, x: null }); const r = ast.op === 'eq' ? csub(ev(ast.a[0], e), ev(ast.a[1], e)) : ev(ast, e); return isC(r) && isReal(r) ? r.re.f : NaN; }); } catch (q) { return NaN; } }; };
+
+  /* ---------- Base-N ---------- */
+  function evBase(n, base, bits) {
+    const W = BigInt(bits), wrap = v => BigInt.asIntN(bits, v), PFX = { 2: '0b', 8: '0o', 10: '', 16: '0x' };
+    const lim = v => { if (v !== wrap(v)) mathErr(`That doesn’t fit in ${bits} bits.`); return v; };
+    const E = n => {
+      const a = n.a || [], f = i => E(a[i]);
+      switch (n.op) {
+        case 'big': { const v = BigInt(PFX[base] + n.s); if (v >= 1n << W || (base === 10 && v > 1n << (W - 1n))) mathErr(`That doesn’t fit in ${bits} bits.`); return base === 10 ? v : wrap(v); }
+        case 'var': return E({ op: 'big', s: n.n });
+        case 'neg': return lim(-f(0)); case 'not': return ~f(0);
+        case 'add': return lim(f(0) + f(1)); case 'sub': return lim(f(0) - f(1)); case 'mul': return lim(f(0) * f(1));
+        case 'div': case 'frac': { const d = f(1); if (d === 0n) mathErr('You can’t divide by zero.'); return lim(f(0) / d); }
+        case 'pow': { const e = f(1); if (e < 0n || e > 64n) mathErr('Use a power from 0 to 64.'); return lim(f(0) ** e); }
+        case 'and': return f(0) & f(1); case 'or': return f(0) | f(1); case 'xor': return f(0) ^ f(1); case 'xnor': return ~(f(0) ^ f(1));
+      }
+      synErr('That isn’t available in Base-N.');
+    };
+    const v = E(n); if (v !== wrap(v)) mathErr(`That doesn’t fit in ${bits} bits.`); return v;
+  }
+  const toBase = (v, b, bits) => b === 10 ? v.toString() : BigInt.asUintN(bits, v).toString(b).toUpperCase();
+
+  /* ---------- constants (CODATA 2018) and conversions ---------- */
+  const CONST = {
+    mp: ['Proton mass', 'mₚ', '1.67262192369e-27', 'kg'], mn: ['Neutron mass', 'mₙ', '1.67492749804e-27', 'kg'], me: ['Electron mass', 'mₑ', '9.1093837015e-31', 'kg'], mu: ['Muon mass', 'm_μ', '1.883531627e-28', 'kg'],
+    a0: ['Bohr radius', 'a₀', '5.29177210903e-11', 'm'], h: ['Planck constant', 'h', '6.62607015e-34', 'J s'], muN: ['Nuclear magneton', 'μ_N', '5.0507837461e-27', 'J T⁻¹'], muB: ['Bohr magneton', 'μ_B', '9.2740100783e-24', 'J T⁻¹'],
+    hbar: ['Reduced Planck constant', 'ħ', '1.054571817e-34', 'J s'], alpha: ['Fine-structure constant', 'α', '7.2973525693e-3', ''], re: ['Classical electron radius', 'rₑ', '2.8179403262e-15', 'm'], lc: ['Compton wavelength', 'λ_c', '2.42631023867e-12', 'm'],
+    gp: ['Proton gyromagnetic ratio', 'γₚ', '2.6752218744e8', 's⁻¹ T⁻¹'], lcp: ['Proton Compton wavelength', 'λ_cp', '1.32140985539e-15', 'm'], lcn: ['Neutron Compton wavelength', 'λ_cn', '1.31959090581e-15', 'm'], Rinf: ['Rydberg constant', 'R∞', '1.0973731568160e7', 'm⁻¹'],
+    u: ['Atomic mass unit', 'u', '1.66053906660e-27', 'kg'], mup: ['Proton magnetic moment', 'μₚ', '1.41060679736e-26', 'J T⁻¹'], mue: ['Electron magnetic moment', 'μₑ', '-9.2847647043e-24', 'J T⁻¹'], mun: ['Neutron magnetic moment', 'μₙ', '-9.6623651e-27', 'J T⁻¹'],
+    mumu: ['Muon magnetic moment', 'μ_μ', '-4.49044830e-26', 'J T⁻¹'], F: ['Faraday constant', 'F', '96485.33212', 'C mol⁻¹'], q: ['Elementary charge', 'q', '1.602176634e-19', 'C'], NA: ['Avogadro constant', 'N_A', '6.02214076e23', 'mol⁻¹'],
+    kB: ['Boltzmann constant', 'k', '1.380649e-23', 'J K⁻¹'], Vm: ['Molar volume, ideal gas (0 °C, 100 kPa)', 'V_m', '0.02271095464', 'm³ mol⁻¹'], Rg: ['Molar gas constant', 'R', '8.314462618', 'J mol⁻¹ K⁻¹'], c: ['Speed of light', 'c', '299792458', 'm s⁻¹'],
+    c1: ['First radiation constant', 'c₁', '3.741771852e-16', 'W m²'], c2: ['Second radiation constant', 'c₂', '1.438776877e-2', 'm K'], sig: ['Stefan–Boltzmann constant', 'σ', '5.670374419e-8', 'W m⁻² K⁻⁴'], eps0: ['Electric constant', 'ε₀', '8.8541878128e-12', 'F m⁻¹'],
+    mu0: ['Magnetic constant', 'μ₀', '1.25663706212e-6', 'N A⁻²'], phi0: ['Magnetic flux quantum', 'Φ₀', '2.067833848e-15', 'Wb'], g: ['Standard gravity', 'g', '9.80665', 'm s⁻²'], G0: ['Conductance quantum', 'G₀', '7.748091729e-5', 'S'],
+    Z0: ['Impedance of vacuum', 'Z₀', '376.730313668', 'Ω'], t0: ['Celsius zero', 't₀', '273.15', 'K'], G: ['Gravitational constant', 'G', '6.67430e-11', 'm³ kg⁻¹ s⁻²'], atm: ['Standard atmosphere', 'atm', '101325', 'Pa']
+  };
+  const CONV = {};
+  const cv = (a, b, f, o) => { const m = FromDec(f); CONV[a + '▸' + b] = [m, Z]; CONV[b + '▸' + a] = [rdiv(ONE, m), Z]; };
+  [['in', 'cm', '2.54'], ['ft', 'm', '0.3048'], ['yd', 'm', '0.9144'], ['mile', 'km', '1.609344'], ['n mile', 'm', '1852'], ['acre', 'm²', '4046.8564224'], ['gal (US)', 'L', '3.785411784'], ['gal (UK)', 'L', '4.54609'], ['pc', 'km', '3.0856775814914e13'],
+    ['km/h', 'm/s', null], ['oz', 'g', '28.349523125'], ['lb', 'kg', '0.45359237'], ['atm', 'Pa', '101325'], ['mmHg', 'Pa', '133.322387415'], ['bar', 'Pa', '100000'], ['hp', 'kW', '0.745699871582'], ['kgf/cm²', 'Pa', '98066.5'], ['kgf·m', 'J', '9.80665'], ['lbf/in²', 'kPa', '6.894757293168'],
+    ['lbf', 'N', '4.4482216152605'], ['J', 'cal', null], ['kWh', 'MJ', '3.6'], ['eV', 'J', '1.602176634e-19'], ['rpm', 'rad/s', null]].forEach(([a, b, f]) => { if (f) cv(a, b, f); });
+  const cvR = (a, b, m) => { CONV[a + '▸' + b] = [m, Z]; CONV[b + '▸' + a] = [rdiv(ONE, m), Z]; };
+  cvR('km/h', 'm/s', R(exRat(5n, 18n))); cvR('cal', 'J', FromDec('4.184')); cvR('rpm', 'rad/s', rdiv(PI, I(30)));
+  CONV['°F▸°C'] = [R(exRat(5n, 9n)), R(exRat(-160n, 9n))]; CONV['°C▸°F'] = [R(exRat(9n, 5n)), I(32)]; CONV['°C▸K'] = [ONE, FromDec('273.15')]; CONV['K▸°C'] = [ONE, FromDec('-273.15')];
+
+  /* ---------- showing results ---------- */
+  const minus = s => s.replace('-', '−');
+  const sci = (m, e) => `${minus(m)}×10<sup>${minus(String(e))}</sup>`;
+  const trim = s => s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+  function dec(f, s = { t: 'norm' }) {
+    if (f === 0) return s.t === 'fix' ? (0).toFixed(s.n) : '0';
+    const a = Math.abs(f), pr = s.t === 'long' ? 14 : 10;
+    if (s.t === 'sci') { const [m, e] = f.toExponential((s.n || 10) - 1).split('e'); return sci(m, +e); }
+    if (s.t === 'fix' && a < 1e10) { const v = f.toFixed(s.n); return minus(+v === 0 ? v.replace('-', '') : v); }
+    const [m, e] = f.toExponential(pr - 1).split('e');
+    if (+e >= pr || +e < (s.t === 'norm1' ? -2 : -9)) return sci(trim(m), +e);
+    return minus(trim(f.toFixed(Math.max(0, pr - 1 - +e))));
+  }
+  const guess = f => { // spot the exact value behind a float
+    const a = Math.abs(f); if (!a || a > 1e9 || a < 1e-6) return null; const sg = f < 0 ? -1n : 1n;
+    const near = (v, maxQ) => { let h0 = 0, h1 = 1, k0 = 1, k1 = 0, x = v; for (let i = 0; i < 20; i++) { const t = Math.floor(x); [h0, h1] = [h1, t * h1 + h0]; [k0, k1] = [k1, t * k1 + k0]; if (k1 > maxQ || h1 > 1e9) return null; if (Math.abs(h1 / k1 - v) <= 2e-14 * v) return [BigInt(h1), BigInt(k1)]; x = 1 / (x - t); if (!Number.isFinite(x)) return null; } return null; };
+    let r = near(a, 1000); if (r) return exRat(sg * r[0], r[1]);
+    r = near(a / Math.PI, 200); if (r && r[0] < 2000n) return [{ n: 1n, k: 1, a: rat(sg * r[0], r[1]) }];
+    r = near(a * a, 200); if (r && r[0] < 5000n) { const s = ratSqrt(rat(r[0], r[1])); return s && (sg < 0n ? exNeg(s) : s); }
+    return null;
+  };
+  const exOf = r => r.x || guess(r.f);
+  const fracH = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+  const rootH = n => `<span class="rt"><i>√</i><span>${n}</span></span>`;
+  const piH = k => k === 0 ? '' : k === 1 ? 'π' : `π<sup>${k}</sup>`;
+  function exH(x) { // null when it would be unwieldy
+    if (!x) return null; if (!x.length) return '0';
+    let L = 1n; for (const t of x) L = L / gcd(L, t.a.q) * t.a.q;
+    const kmin = Math.min(0, ...x.map(t => t.k)), ts = x.map(t => ({ c: t.a.p * (L / t.a.q), n: t.n, k: t.k - kmin })).sort((a, b) => (a.c < 0n) - (b.c < 0n) || a.k - b.k || Number(a.n - b.n));
+    const len = ts.reduce((s, t) => s + String(babs(t.c)).length + (t.n > 1n ? String(t.n).length : 0), 0) + (L > 1n ? String(L).length : 0);
+    if (ts.length > 3 || len > 12 || x.some(t => Math.abs(t.k) > 4)) return null;
+    const allNeg = L > 1n || kmin ? ts.every(t => t.c < 0n) : false;
+    const body = ts.map((t, i) => { const c = allNeg ? -t.c : t.c, a = babs(c), r = (t.n > 1n ? rootH(t.n) : '') + piH(t.k); return (c < 0n ? '−' : i ? '+' : '') + (a === 1n && r ? '' : a) + r; }).join('');
+    return L === 1n && !kmin ? body : (allNeg ? '−' : '') + fracH(body, (L > 1n ? L : '') + piH(-kmin));
+  }
+  const recur = r => { // 1/7 -> 0.[142857]
+    if (r.q === 1n || r.q > 5000n) return null; const w = babs(r.p) / r.q; let m = babs(r.p) % r.q, s = ''; const seen = new Map();
+    while (m && !seen.has(m)) { seen.set(m, s.length); m *= 10n; s += m / r.q; m %= r.q; if (s.length > 40) return null; }
+    if (!m) return null; const i = seen.get(m); return `${r.p < 0n ? '−' : ''}${w}.${s.slice(0, i)}<span class="ov">${s.slice(i)}</span>`;
+  };
+  const dms = f => { let s = Math.round(Math.abs(f) * 360000) / 100, d = Math.floor(s / 3600); s -= d * 3600; const m = Math.floor(s / 60); return `${f < 0 ? '−' : ''}${d}°${m}′${trim((s - m * 60).toFixed(2))}″`; };
+  const eng = (f, sh) => { if (!f) return '0'; let e = Math.floor(Math.floor(Math.log10(Math.abs(f)) + 1e-12) / 3) * 3 + 3 * sh; return sci(trim((f / 10 ** e).toPrecision(10).replace(/e.*/, m => m)), e); };
+  const cH = (re, im) => { const n = im.startsWith('−'), a = n ? im.slice(1) : im; return (re === '0' ? (n ? '−' : '') : re + (n ? '−' : '+')) + (a === '1' ? '' : a) + '<em>i</em>'; };
+  function forms(v, set = {}) { // every way to show a value, best first
+    const s = set.fmt || { t: 'norm' }, u = set.angle || 'D', out = [], add = (n, h) => { if (h && !out.some(o => o.h === h)) out.push({ n, h }); };
+    if (v.t === 'l') { const f = k => v.items.map(i => { const q = forms(i.v, set); return `<span class="li"><b>${i.n}</b> = ${(q.find(o => o.n === k) || q[0]).h}</span>`; }).join(''); add('exact', f('exact')); add('decimal', f('decimal')); return out; }
+    if (isM(v)) { const f = k => `<span class="mx" style="--c:${v.rows[0].length}">${v.rows.flat().map(c => { const q = forms(c, set); return `<span>${(q.find(o => o.n === k) || q[q.length > 1 && k === 'decimal' ? 1 : 0]).h}</span>`; }).join('')}</span>`; add('exact', f('exact')); add('decimal', f('decimal')); return out; }
+    if (isReal(v)) {
+      const x = exOf(v.re), r = exAsRat(x), d = dec(v.re.f, s);
+      if (r && r.q === 1n) { const full = minus(String(r.p)); if (s.t === 'fix' || s.t === 'sci') add('decimal', d); add(babs(r.p) < 10n ** 10n ? 'exact' : 'decimal', babs(r.p) < 10n ** 10n ? full : d); if (full.length < 320) add('all digits', full); }
+      else { add('exact', exH(x)); add('decimal', d); if (r) { if (babs(r.p) > r.q && String(r.p).length + String(r.q).length < 13) { const w = babs(r.p) / r.q; add('mixed', (r.p < 0n ? '−' : '') + w + fracH(babs(r.p) % r.q, r.q)); } add('recurring', recur(r)); } }
+      return out;
+    }
+    const a = exH(exOf(v.re)), b = exH(exOf(v.im)); add('exact', a && b && cH(a, b)); add('decimal', cH(dec(v.re.f, s), dec(v.im.f, s)));
+    const m = cabs(v), t = carg(v, u), z = u === 'D' ? '°' : '', mh = exH(exOf(m)), th = exH(exOf(t)); add('polar', mh && th && `${mh}∠${th}${z}`); add('polar, decimal', `${dec(m.f, s)}∠${dec(t.f, s)}${z}`);
+    return out;
+  }
+
+  /* ---------- text shorthand used for defaults and tests ---------- */
+  const FNAMES = ['sin⁻¹', 'cos⁻¹', 'tan⁻¹', 'sinh⁻¹', 'cosh⁻¹', 'tanh⁻¹', 'sinh', 'cosh', 'tanh', 'sin', 'cos', 'tan', 'ln', 'log', 'exp', 'Arg', 'Conjg', 'Re', 'Im', 'Intg', 'Int', 'Rnd', 'Pol', 'Rec', 'RanInt#', 'GCD', 'LCM', 'mod', 'det', 'Trn', 'Rref', 'Rank', 'Tr', 'Identity', 'Eig', 'Angle', 'Unit', 'not'];
+  const WORDS = [...FNAMES.map(f => f + '('), 'PreAns', 'Ans', 'Ran#', 'nPr', 'nCr', 'xnor', 'xor', 'and', 'or', 'EE', 'MatA', 'MatB', 'MatC', 'MatD', 'VctA', 'VctB', 'VctC', 'VctD'].sort((a, b) => b.length - a.length);
+  function txt(s) {
+    let i = 0; const go = end => {
+      const row = []; while (i < s.length && s[i] !== end) {
+        const st = Object.keys(STRUCT).find(k => s.startsWith(k + '{', i));
+        if (st || s[i] === '^') { i += st ? st.length : 1; const it = { k: st || 'pow', s: [] }; for (let n = STRUCT[it.k]; n--;) { if (s[i] === '{') { i++; it.s.push(go('}')); i++; } else it.s.push([{ k: s[i++] }]); } row.push(it); continue; }
+        if (s[i] === '[') { const e = s.indexOf(']', i); row.push({ k: s.slice(i + 1, e) }); i = e + 1; continue; }
+        const w = WORDS.find(k => s.startsWith(k, i)); const k = w || s[i]; i += k.length; if (k !== ' ') row.push({ k: { '-': '−', '*': '×', '/': '÷' }[k] || k });
+      } return row;
+    }; return go();
+  }
+  const numRow = f => { const [m, e] = String(+f.toPrecision(15)).split('e'); return [...txt(m), ...(e ? [{ k: 'EE' }, ...txt(e.replace('+', ''))] : [])]; };
+  const valRow = v => { if (!isC(v) || !isReal(v)) return []; const r = exAsRat(v.re.x); if (r && babs(r.p) < 10n ** 15n && r.q < 10n ** 12n) { if (r.q === 1n) return txt(String(r.p)); if (Number.isFinite(ratF(r)) && String(+ratF(r)).length < 12) return numRow(ratF(r)); return [...(r.p < 0n ? txt('-') : []), { k: 'frac', s: [txt(String(babs(r.p))), txt(String(r.q))] }]; } return numRow(v.re.f); };
+  return { CalcError, parse, ev, evBase, toBase, forms, dec, dms, eng, txt, numRow, valRow, uses, hasTrig, compile, findRoots, solveGrid, polyRoots, linSolve, factorise, isReal, isC, isM, C, F, I, Z, M, cadd, csub, cmul, cneg, rint, exAsRat, normP, normRange, normInv, binPdf, poiPdf, CONST, CONV, VARS, STRUCT, guess, exOf };
+})();
+if (typeof module !== 'undefined') module.exports = CalcEngine;
+
+</script>
+<script>
+{
+const E = CalcEngine, $ = i => document.getElementById(i), txt = E.txt;
+const el = (tag, p = {}, ...kids) => { const e = document.createElement(tag); for (const k in p) k === 'html' ? e.innerHTML = p[k] : k.startsWith('on') ? e.addEventListener(k.slice(2), p[k]) : e.setAttribute(k, p[k]); e.append(...kids.flat(9).filter(k => k != null && k !== false)); return e; };
+const toJ = o => JSON.stringify(o, (k, v) => typeof v === 'bigint' ? { $b: String(v) } : v), unJ = s => JSON.parse(s, (k, v) => v && v.$b !== undefined ? BigInt(v.$b) : v);
+const copy = r => unJ(toJ(r));
+const MODES = [['calc', 'Calculate'], ['eq', 'Equation'], ['table', 'Table'], ['graph', 'Graph'], ['stat', 'Statistics'], ['mat', 'Matrix'], ['vec', 'Vector'], ['base', 'Base-N'], ['prob', 'Probability']];
+let St = { mode: 'calc', angle: 'D', fmt: { t: 'norm' }, rows: { calc: [] }, vars: {}, ans: null, pre: null, hist: [], res: null, eq: { k: 'poly', n: 2 }, st: { k: 1, n: 5, reg: 'lin' }, dim: {}, mt: 'MatA', vt: 'VctA', base: 10, bits: 32, pr: 'norm', win: { x0: -10, x1: 10, y0: -10, y1: 10 }, keys: true };
+let cur = { id: 'calc', row: null, i: 0 }, shift = false, alpha = false, hypm = false, panel = null, hi = -1, auto = null, undo = [], update = () => {}, trace = null;
+
+/* ---------- drawing the expression ---------- */
+const LAB = { EE: '×10', nPr: '<b>P</b>', nCr: '<b>C</b>', X: '<em>x</em>', Y: '<em>y</em>', x: '<em>x</em>', y: '<em>y</em>', e: '<em>e</em>', i: '<em>i</em>', dg: '°', rd: 'ʳ', gr: 'ᵍ', and: ' and ', or: ' or ', xor: ' xor ', xnor: ' xnor ' };
+const lab = k => LAB[k] || (k.startsWith('k:') ? `<b>${E.CONST[k.slice(2)][1]}</b>` : k.startsWith('cv:') ? `<small>${k.slice(3)}</small>` : /^[A-FM]$/.test(k) && St.mode !== 'base' ? `<em>${k}</em>` : k);
+function rowEl(row) {
+  const r = el('span', { class: 'row' + (row.length ? '' : ' e') }); r._row = row;
+  row.forEach((it, i) => { if (cur.row === row && cur.i === i) r.append(el('span', { class: 'car' })); const e = itemEl(it); e._row = row; e._i = i; r.append(e); });
+  if (cur.row === row && cur.i === row.length) r.append(el('span', { class: 'car' })); return r;
+}
+function itemEl(it) {
+  const s = it.s && it.s.map(rowEl), sp = (c, ...k) => el('span', { class: c }, ...k);
+  switch (it.k) {
+    case 'frac': return sp('fr', ...s); case 'mixed': return sp('row', s[0], sp('fr', s[1], s[2])); case 'sqrt': return sp('rt', el('i'), s[0]);
+    case 'root': return sp('row', sp('idx', s[0]), sp('rt', el('i'), s[1])); case 'pow': return sp('sup', s[0]); case 'logb': return sp('row', 'log', sp('sub', s[0]), '(', s[1], ')');
+    case 'abs': return sp('row', sp('bar'), s[0], sp('bar'));
+    case 'int': return sp('row', sp('big', s[2], el('i', {}, '∫'), s[1]), s[0], el('span', { html: '&thinsp;d<em>x</em>' }));
+    case 'diff': return sp('row', sp('fr', el('span', {}, 'd'), el('span', { html: 'd<em>x</em>' })), '(', s[0], ')', sp('bar'), sp('sub', el('span', { class: 'row' }, el('span', { html: '<em>x</em>=' }), s[1])));
+    case 'sum': case 'prod': return sp('row', sp('big', s[2], el('i', {}, it.k === 'sum' ? 'Σ' : 'Π'), el('span', {}, el('span', { html: '<em>x</em>=' }), s[1])), '(', s[0], ')');
+  }
+  return el('span', { class: /^[+−×÷=•∠]$/.test(it.k) ? 'op' : '', html: lab(it.k) });
+}
+const mEl = (html, c = '') => el('div', { class: 'm ' + c, html });
+const rowM = row => { const c = cur; cur = {}; const m = el('div', { class: 'm' }, rowEl(row)); cur = c; return m; };
+
+/* ---------- fields and cursor ---------- */
+const root = () => St.rows[cur.id];
+function field(id, def = '', name = id) {
+  if (!St.rows[id]) St.rows[id] = txt(def);
+  const f = el('div', { class: 'f', id: 'f-' + id, tabindex: 0, role: 'textbox', 'aria-label': name }); f._id = id; f.append(rowEl(St.rows[id]));
+  f.addEventListener('focus', () => { if (cur.id !== id) focusF(id); }); return f;
+}
+const line = (label, id, def, tail) => el('div', { class: 'ln' }, el('label', { html: label }), field(id, def, label.replace(/<[^>]+>/g, '')), tail && el('span', { html: tail }));
+const draw = id => { const f = $('f-' + id); if (!f) return; f.replaceChildren(rowEl(St.rows[id])); f.classList.toggle('on', cur.id === id); if (cur.id === id) keep(f); };
+const keep = f => { const c = f.querySelector('.car'); if (!c) return; const a = c.getBoundingClientRect(), b = f.getBoundingClientRect(); if (a.right > b.right - 14) f.scrollLeft += a.right - b.right + 24; else if (a.left < b.left + 14) f.scrollLeft -= b.left - a.left + 24; };
+function focusF(id, at) { const o = cur.id; cur = { id, row: St.rows[id], i: at ?? St.rows[id].length }; auto = null; if (o !== id) draw(o); draw(id); const f = $('f-' + id); if (f && id !== 'calc') f.scrollIntoView({ block: 'nearest' }); }
+const fields = () => [...(panel ? $('panel') : $('view')).querySelectorAll('.f')];
+function step(d) { const l = fields(), i = l.findIndex(f => f._id === cur.id), n = l[i + d]; if (n) { focusF(n._id); return true; } return false; }
+const locate = (row, r = root(), par = null) => { if (r === row) return par || { top: true }; for (let i = 0; i < r.length; i++) if (r[i].s) for (let j = 0; j < r[i].s.length; j++) { const f = locate(row, r[i].s[j], { row: r, i, it: r[i], j }); if (f) return f; } return null; };
+const go = (row, i) => { cur.row = row; cur.i = i; auto = null; };
+function right() { const it = cur.row[cur.i]; if (it) return it.s ? go(it.s[0], 0) : go(cur.row, cur.i + 1); const p = locate(cur.row); if (!p.top) { const s = p.it.s[p.j + 1]; return s ? go(s, 0) : go(p.row, p.i + 1); } if (cur.id !== 'calc') step(1); }
+function left() { if (cur.i) { const it = cur.row[cur.i - 1]; if (it.s) { const s = it.s[it.s.length - 1]; return go(s, s.length); } return go(cur.row, cur.i - 1); } const p = locate(cur.row); if (!p.top) { const s = p.it.s[p.j - 1]; return s ? go(s, s.length) : go(p.row, p.i); } if (cur.id !== 'calc') step(-1); }
+const VERT = { frac: { '01': 1, '1-1': 0 }, mixed: { '01': 2, '0-1': 1, '11': 2, '2-1': 1 }, int: { '0-1': 2, '01': 1, '1-1': 2, '21': 1 }, diff: { '01': 1, '1-1': 0 }, root: { '0-1': null, '01': 1, '1-1': 0 }, logb: { '01': 1, '1-1': 0 } }; VERT.sum = VERT.prod = VERT.int;
+function vert(d) {
+  let r = cur.row; for (;;) { const p = locate(r); if (p.top) break; if (p.it.k === 'pow' && d === 1) return go(p.row, p.i + 1), true; const t = (VERT[p.it.k] || {})[p.j + '' + d]; if (t != null) { const s = p.it.s[t]; return go(s, Math.min(cur.i, s.length)), true; } r = p.row; }
+  return false;
+}
+const snap = () => { undo.push([cur.id, toJ(root())]); if (undo.length > 80) undo.shift(); };
+function leave() { // the result on show becomes history
+  if (!St.res) return; if (St.res.v) { St.hist.push({ row: copy(St.rows.calc), v: St.res.v, a: St.angle }); if (St.hist.length > 40) St.hist.shift(); } St.res = null; hi = -1;
+}
+const CONT = /^([+−×÷!%•∠]|nPr|nCr|EE|dg|rd|gr|cv:.*)$/;
+function ready(k) { if (panel && !panel.f) closeP(); snap(); if (cur.id === 'calc' && St.res) { const had = St.res.v; leave(); St.rows.calc = had && (CONT.test(k) || k === 'pow') ? [{ k: 'Ans' }] : []; go(St.rows.calc, St.rows.calc.length); } }
+function put(...ks) { ready(ks[0].k || ks[0]); const its = ks.map(k => k.k ? k : { k }); cur.row.splice(cur.i, 0, ...its); cur.i += its.length; auto = null; changed(); }
+const slots = n => Array.from({ length: n }, () => []);
+function struct(k, pre) {
+  ready(k); const s = pre || slots(E.STRUCT[k]);
+  if (k === 'frac' && !pre) { // take the number or bracket just typed as the top
+    let j = cur.i, d = 0; const R = cur.row; while (j > 0) { const c = R[j - 1].k; if (c === ')') d++; else if (c === '(' || c.endsWith('(')) { if (!d) break; d--; } else if (!d && !/^([0-9.!π°a-zA-Z]|EE|Ans|PreAns|pow|sqrt|root|abs|k:.*)$/.test(c)) break; j--; if (!d && c === '(' && !(j > 0 && R[j - 1].k === 'pow')) break; }
+    s[0] = R.splice(j, cur.i - j); cur.i = j; if (s[0].length > 1 && s[0][0].k === '(' && s[0][s[0].length - 1].k === ')') { let q = 0, whole = true; s[0].forEach((c, i) => { if (c.k.endsWith('(')) q++; if (c.k === ')') q--; if (!q && i < s[0].length - 1) whole = false; }); if (whole) s[0] = s[0].slice(1, -1); }
+  }
+  cur.row.splice(cur.i, 0, { k, s }); const e = s.find(x => !x.length); e ? go(e, 0) : go(cur.row, cur.i + 1); changed();
+}
+function del() {
+  if (cur.id === 'calc' && St.res) { leave(); return changed(); } snap();
+  if (cur.i) { const it = cur.row[cur.i - 1]; if (it.s && it.s.some(s => s.length)) { const s = it.s[it.s.length - 1]; go(s, s.length); } else { cur.row.splice(cur.i - 1, 1); cur.i--; } }
+  else { const p = locate(cur.row); if (!p.top) { if (p.j && p.it.s[p.j - 1]) { const s = p.it.s[p.j - 1]; go(s, s.length); } else { const all = p.it.s.flat(); p.row.splice(p.i, 1, ...all); go(p.row, p.i); } } }
+  auto = null; changed();
+}
+let tick; function changed() { draw(cur.id); if (cur.id === 'calc' && !panel) drawRes(); else { clearTimeout(tick); tick = setTimeout(() => update(), 60); } save(); }
+
+/* ---------- working things out ---------- */
+const cell = id => { const r = St.rows[id]; return r && r.length ? E.ev(E.parse(r), { ...env(), mat: () => null }) : null; };
+const grid = n => { const [r, c] = St.dim[n] || (n[0] === 'M' ? [3, 3] : [3, 1]); let any = false; const m = Array.from({ length: r }, (_, i) => Array.from({ length: c }, (_, j) => { const v = cell(`${n}.${i}.${j}`); if (v) any = true; return v || E.C(E.Z); })); return any ? E.M(m, n[0] === 'V') : null; };
+const env = () => ({ angle: St.angle, vars: St.vars, ans: St.ans, pre: St.pre, fmt: St.fmt, mat: grid });
+const val = (id, d) => { const v = cell(id); if (!v) { if (d !== undefined) return d; throw new E.CalcError('Waiting', 'Fill in every box.'); } if (!E.isC(v)) throw new E.CalcError('Math error', 'Use a number here.'); return v; };
+const num = (id, d) => { const v = val(id, d); if (typeof v === 'number') return v; if (!E.isReal(v)) throw new E.CalcError('Math error', 'Use a real number here.'); return v.re.f; };
+const forms = v => E.forms(v, St), isErr = e => e.kind ? e : e instanceof RangeError ? { kind: 'Math error', message: 'That is too big to work out.' } : (() => { throw e; })();
+const errEl = e => el('div', { class: 'err' }, e.kind, el('small', {}, e.message));
+const both = (name, v) => { const f = forms(v), d = f.find(x => x.n === 'decimal'); return el('div', { class: 'kv' }, el('span', { html: name }), mEl(f[0].h), d && d !== f[0] && mEl('≈ ' + d.h)); };
+const kv = (name, x) => both(name, typeof x === 'number' ? E.C(E.F(x)) : x);
+const outP = f => { const o = $(panel ? 'pout' : 'out'); if (!o) return; try { o.replaceChildren(...[f()].flat().filter(Boolean)); } catch (e) { o.replaceChildren(errEl(isErr(e))); } };
+function run() {
+  if (!St.rows.calc.length && !St.res) return;
+  const again = St.res && St.res.v; if (again) { const r = copy(St.rows.calc); leave(); St.rows.calc = r; go(r, r.length); }
+  try {
+    const ast = E.parse(St.rows.calc, { eq: true }); if (ast.op === 'eq') return openP('solve');
+    const v = E.ev(ast, env()); if (v.t === 'l') v.items.forEach(i => { if (i.to) St.vars[i.to] = i.v; });
+    St.pre = St.ans; St.ans = v.t === 'l' ? v.items[0].v : v; St.res = { v, n: 0 };
+  } catch (e) { const q = isErr(e); St.res = { err: { kind: q.kind, message: q.message } }; }
+  go(St.rows.calc, St.rows.calc.length); drawCalc(); save();
+}
+function drawRes() {
+  const o = $('res'); if (!o) return; const r = St.res, alt = el('div', { id: 'alt' });
+  if (r && r.err) return o.replaceChildren(errEl(r.err));
+  if (r) { const f = forms(r.v), c = r.x ? { n: r.x.n, h: r.x.h } : f[r.n % f.length], o2 = f.find(x => x.h !== c.h && x.n === (c.n === 'decimal' ? 'exact' : 'decimal')); if (o2) alt.append(mEl((c.n === 'decimal' ? '= ' : '≈ ') + o2.h)); if (f.length > 2 || r.x) alt.append(el('span', {}, c.n)); return o.replaceChildren(mEl(c.h), alt); }
+  let pre = null; if (St.rows.calc.length > 1) try { const a = E.parse(St.rows.calc); if (!/"(int|sum|prod|diff)"|Ran/.test(JSON.stringify(St.rows.calc))) pre = mEl(forms(E.ev(a, env()))[0].h, 'pre'); } catch (e) { isErr(e); }
+  o.replaceChildren(...(pre ? [pre] : []));
+}
+
+/* ---------- mode screens ---------- */
+const chips = (list, on, pick) => el('div', { class: 'chips pick' }, list.map(([k, t]) => el('button', { 'aria-pressed': String(k === on), onclick: () => pick(k), html: t })));
+const re = () => { drawView(); save(); };
+function drawCalc() {
+  if (St.mode !== 'calc') return; const v = $('view'), f = field('calc', '', 'Expression'); f.className = 'f'; f.style.cssText = 'background:none;border:0;box-shadow:none;padding:0;font-size:26px;min-height:46px;flex:none';
+  v.replaceChildren(el('div', { id: 'calc' }, St.hist.slice(-25).map(h => el('button', { class: 'h', 'aria-label': 'Use this calculation again', onclick: () => { snap(); leave(); St.rows.calc = copy(h.row); go(St.rows.calc, h.row.length); drawCalc(); } }, rowM(h.row), mEl(forms(h.v)[0].h))), f, el('div', { id: 'res', 'aria-live': 'polite' })));
+  drawRes(); v.scrollTop = v.scrollHeight; keep(f);
+}
+const SUB = '₀₁₂₃₄₅₆₇₈₉', pw = n => n === 0 ? '' : n === 1 ? '<em>x</em>' : `<em>x</em><sup>${n}</sup>`;
+const VIEW = {
+  eq(v) {
+    const { k, n } = St.eq, kinds = [['poly2', 'Quadratic'], ['poly3', 'Cubic'], ['poly4', 'Quartic'], ['poly5', 'Degree 5'], ['poly6', 'Degree 6'], ['sys2', '2 unknowns'], ['sys3', '3 unknowns'], ['sys4', '4 unknowns']];
+    v.append(chips(kinds, k + n, q => { St.eq = { k: q.slice(0, -1), n: +q.slice(-1) }; re(); }));
+    if (k === 'poly') {
+      const D = { 2: [2, -4, -3], 3: [1, -6, 11, -6] }[n] || [];
+      v.append(el('div', { class: 'g', style: `--c:${Math.min(n + 1, 4)}` }, Array.from({ length: n + 1 }, (_, i) => el('div', {}, el('div', { class: 'm', style: 'font-size:18px', html: n - i ? `${pw(n - i)}` : 'constant' }), field(`p${n}.${i}`, String(D[i] ?? ''), 'Coefficient ' + (n - i))))));
+      update = () => outP(() => {
+        const c = Array.from({ length: n + 1 }, (_, i) => val(`p${n}.${i}`, i ? E.C(E.Z) : undefined)), r = E.polyRoots(c);
+        const o = r.map((x, i) => both(`<em>x</em>${SUB[i + 1]} =`, x));
+        if (n === 2 && c.every(E.isReal)) { const q = k => E.C(E.I(k)); const h = E.ev(E.parse(txt('-B/(2A)')), { angle: 'R', vars: { A: c[0], B: c[1] } }), y = E.cadd(E.cmul(E.cadd(E.cmul(c[0], h), c[1]), h), c[2]); o.push(both(c[0].re.f > 0 ? 'Minimum at <em>x</em> =' : 'Maximum at <em>x</em> =', h), both('where <em>y</em> =', y), both('Discriminant', E.csub(E.cmul(c[1], c[1]), E.cmul(q(4), E.cmul(c[0], c[2]))))); }
+        if (c.every(E.isReal)) { const R = [...new Map(r.filter(E.isReal).map(x => [x.re.f.toPrecision(9), x])).values()], f = x => c.reduce((s, a) => s * x + a.re.f, 0), P = [], M = []; for (let i = 0; i <= R.length; i++) { const a = R[i - 1], b = R[i], t = a && b ? (a.re.f + b.re.f) / 2 : a ? a.re.f + 1 : b ? b.re.f - 1 : 0, s = a && b ? `${forms(a)[0].h} &lt; <em>x</em> &lt; ${forms(b)[0].h}` : a ? `<em>x</em> &gt; ${forms(a)[0].h}` : b ? `<em>x</em> &lt; ${forms(b)[0].h}` : 'all real <em>x</em>'; (f(t) > 0 ? P : M).push(s); } const w = l => mEl(l.join(' &nbsp;or&nbsp; ') || 'never'); o.push(el('div', { class: 'kv' }, el('span', {}, 'Above 0 when'), w(P)), el('div', { class: 'kv' }, el('span', {}, 'Below 0 when'), w(M))); }
+        return o;
+      });
+    } else {
+      const N = ['x', 'y', 'z', 'w'].slice(0, n), D = n === 2 ? [[2, 3, 8], [1, -1, -1]] : [];
+      v.append(el('div', { class: 'g', style: `--c:${n + 1}` }, [...N.map(x => el('small', { html: `<em>${x}</em>` })), el('small', {}, '= value'), ...Array.from({ length: n }, (_, i) => Array.from({ length: n + 1 }, (_, j) => field(`s${n}.${i}.${j}`, String((D[i] || [])[j] ?? ''), `Row ${i + 1}, ${N[j] || 'value'}`)))].flat()));
+      update = () => outP(() => { const g = (i, j) => val(`s${n}.${i}.${j}`, E.C(E.Z)), ix = [...N.keys()]; if (!ix.some(i => St.rows[`s${n}.${i}.0`].length)) return el('p', {}, 'Type the numbers in front of each letter. Empty boxes count as 0.'); const r = E.linSolve(ix.map(i => ix.map(j => g(i, j))), ix.map(i => g(i, n))); return r.kind === 'one' ? r.x.map((x, i) => both(`<em>${N[i]}</em> =`, x)) : el('p', {}, r.kind === 'none' ? 'No solution: the equations contradict each other.' : 'Infinitely many solutions: the equations are not independent.'); });
+    }
+    v.append(el('div', { id: 'out', class: 'out' }), el('p', {}, (k === 'poly' ? 'Solves the expression = 0. ' : '') + 'Any box can hold a fraction, root or whole expression.'));
+  },
+  table(v) {
+    v.append(line('<em>f</em>(<em>x</em>) =', 'fx', 'x^2-3x+1'), line('<em>g</em>(<em>x</em>) =', 'gx', ''), el('div', { class: 'g', style: '--c:3' }, el('small', {}, 'Start'), el('small', {}, 'End'), el('small', {}, 'Step'), field('t.a', '-3', 'Start'), field('t.b', '5', 'End'), field('t.s', '1', 'Step')), el('div', { id: 'out', class: 'out' }));
+    update = () => outP(() => {
+      const a = val('t.a'), n0 = num('t.a'), b = num('t.b'), s = val('t.s'), sf = num('t.s'); if (!sf || (b - n0) / sf < 0) throw new E.CalcError('Range', 'The step has to lead from start to end.');
+      const n = Math.floor((b - n0) / sf + 1e-9) + 1; if (n > 500) throw new E.CalcError('Range', `That makes ${n} rows. 500 is the most.`);
+      const F = ['fx', 'gx'].filter(k => St.rows[k].length).map(k => [k, E.parse(St.rows[k])]), e = env();
+      const rows = []; let x = a; for (let i = 0; i < n; i++) { const w = { ...e, vars: { ...e.vars, X: x } }; rows.push(el('tr', {}, el('td', { html: forms(x)[0].h }), F.map(([, t]) => { let h; try { h = forms(E.ev(t, w)); h = (h.find(q => q.n === 'decimal') || h[0]).h; } catch (q) { isErr(q); h = 'Error'; } return el('td', { html: h }); }))); x = E.cadd(x, s); }
+      return el('table', {}, el('thead', {}, el('tr', {}, el('th', { html: '<em>x</em>' }), F.map(([k]) => el('th', { html: `<em>${k[0]}</em>(<em>x</em>)` })))), el('tbody', {}, rows));
+    });
+  },
+  graph(v) {
+    v.append(line('<em>f</em>(<em>x</em>) =', 'fx', 'x^2-3x+1'), line('<em>g</em>(<em>x</em>) =', 'gx', ''), el('canvas', { id: 'cv', 'aria-label': 'Graph of f and g. Drag to move, pinch or scroll to zoom, tap to read a point.' }),
+      el('div', { class: 'chips' }, [['Zoom in', () => zoom(.6)], ['Zoom out', () => zoom(1 / .6)], ['Fit', fit], ['Reset', () => { St.win = { x0: -10, x1: 10, y0: -10, y1: 10 }; trace = null; update(); }]].map(([t, f]) => el('button', { onclick: f }, t))), el('div', { id: 'out', class: 'out' }));
+    const c = $('cv'), pts = new Map(); let moved = 0; const U = () => { const w = St.win, b = c.getBoundingClientRect(); return { w, b, X: p => w.x0 + (p - b.left) / b.width * (w.x1 - w.x0), Y: p => w.y1 - (p - b.top) / b.height * (w.y1 - w.y0) }; };
+    c.addEventListener('pointerdown', e => { c.setPointerCapture(e.pointerId); if (!pts.size) moved = 0; pts.set(e.pointerId, [e.clientX, e.clientY]); });
+    c.addEventListener('pointermove', e => {
+      const p = pts.get(e.pointerId); if (!p) return; const u = U(), o = [...pts.values()].map(q => q.slice()); const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 1) { const a = dx / u.b.width * (u.w.x1 - u.w.x0), b = dy / u.b.height * (u.w.y1 - u.w.y0); u.w.x0 -= a; u.w.x1 -= a; u.w.y0 += b; u.w.y1 += b; }
+      else { const n = [...pts.values()], d = q => Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1; zoomAt(d(o) / d(n), u.X((n[0][0] + n[1][0]) / 2), u.Y((n[0][1] + n[1][1]) / 2)); } plot(false);
+    });
+    const up = e => { if (!pts.delete(e.pointerId)) return; if (moved < 6 && e.type === 'pointerup') trace = U().X(e.clientX); if (!pts.size) update(); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    c.addEventListener('wheel', e => { e.preventDefault(); const u = U(); zoomAt(e.deltaY > 0 ? 1.15 : 1 / 1.15, u.X(e.clientX), u.Y(e.clientY)); update(); }, { passive: false });
+    update = () => plot(true);
+  },
+  stat(v) {
+    const S = St.st, two = S.k === 2, D = two ? [[1, 2.1], [2, 3.9], [3, 6.2], [4, 7.8], [5, 10.1]] : [[12, 2], [15, 5], [18, 4], [21, 3], [30, 1]], id = c => `d${S.k}.${c}.`;
+    const cols = two ? [['x', 0], ['y', 1], ['f', 2]] : [['x', 0], ['f', 1]];
+    v.append(chips([[1, 'One variable'], [2, 'Paired (<em>x</em>, <em>y</em>)']], S.k, k => { S.k = k; re(); }));
+    if (!St.rows[id('x') + 0]) v.append(el('p', {}, 'Sample numbers to start with. Clear them to enter your own.'));
+    v.append(el('div', { class: 'g', style: `--c:${cols.length}` }, cols.map(([c]) => el('small', { html: c === 'f' ? 'Frequency (empty = 1)' : `<em>${c}</em>` })), Array.from({ length: S.n }, (_, i) => cols.map(([c, j]) => field(id(c) + i, D[i] && D[i][j] !== undefined ? String(D[i][j]) : '', `${c} ${i + 1}`)))),
+      el('div', { class: 'chips' }, el('button', { onclick: () => { S.n = Math.min(200, S.n + 5); re(); } }, 'Add 5 rows'), el('button', { onclick: () => { for (let i = 0; i < 200; i++) for (const [c] of cols) if (St.rows[id(c) + i] || i < 5) St.rows[id(c) + i] = []; S.n = 5; re(); focusF(id('x') + 0); } }, 'Clear data')));
+    if (two) v.append(chips(REG.map(r => [r[0], r[1]]), S.reg, k => { S.reg = k; re(); }), el('div', { class: 'g', style: '--c:2' }, el('small', { html: 'Predict <em>y</em> from <em>x</em> =' }), el('small', { html: 'Predict <em>x</em> from <em>y</em> =' }), field('d.px', '6', 'Predict from x'), field('d.py', '', 'Predict from y')));
+    v.append(el('div', { id: 'out', class: 'out' }));
+    update = () => outP(() => stats(id, two));
+  },
+  mat(v) { gridView(v, 'Mat'); }, vec(v) { gridView(v, 'Vct'); },
+  base(v) {
+    v.append(chips([[10, 'Decimal'], [16, 'Hex'], [2, 'Binary'], [8, 'Octal']], St.base, b => { try { const x = E.evBase(E.parse(St.rows['b.x'], { base: St.base }), St.base, St.bits); St.rows['b.x'] = txt(E.toBase(x, b, St.bits)); } catch (e) { St.rows['b.x'] = []; } St.base = b; re(); }), field('b.x', '45+18', 'Expression'),
+      el('div', { class: 'chips' }, ['and', 'or', 'xor', 'xnor', 'not('].map(k => el('button', { onclick: () => put(k) }, k.replace('(', '')))), el('div', { id: 'out', class: 'out' }), chips([[8, '8-bit'], [16, '16-bit'], [32, '32-bit'], [64, '64-bit']], St.bits, b => { St.bits = b; re(); }));
+    update = () => outP(() => { const x = E.evBase(E.parse(St.rows['b.x'], { base: St.base }), St.base, St.bits); return [[10, 'Decimal'], [16, 'Hex'], [2, 'Binary'], [8, 'Octal']].map(([b, n]) => { const s = E.toBase(x, b, St.bits); return el('div', { class: 'kv' }, el('span', {}, n), mEl(b === 2 ? s.replace(/\B(?=(.{4})+$)/g, ' ') : s.replace('-', '−'))); }); });
+  },
+  prob(v) {
+    const T = { norm: [['a', 'Lower', '-1'], ['b', 'Upper', '1'], ['m', 'Mean μ', '0'], ['s', 'Std dev σ', '1']], inv: [['p', 'Area to the left', '0.975'], ['m', 'Mean μ', '0'], ['s', 'Std dev σ', '1']], bin: [['k', 'Successes <em>x</em>', '3'], ['n', 'Trials <em>n</em>', '10'], ['p', 'Chance <em>p</em>', '0.5']], poi: [['k', 'Events <em>x</em>', '2'], ['m', 'Mean λ', '3']] }, k = St.pr;
+    v.append(chips([['norm', 'Normal'], ['inv', 'Inverse normal'], ['bin', 'Binomial'], ['poi', 'Poisson']], k, q => { St.pr = q; re(); }), el('div', { class: 'g', style: '--c:2' }, T[k].map(([i, n, d]) => el('div', {}, el('small', { html: n }), field(`${k}.${i}`, d, n.replace(/<[^>]+>/g, ''))))), el('div', { id: 'out', class: 'out' }));
+    update = () => outP(() => {
+      const g = i => num(`${k}.${i}`), bad = m => { throw new E.CalcError('Math error', m); }, whole = (x, n) => Number.isInteger(x) && x >= 0 ? x : bad(`${n} must be a whole number, 0 or more.`);
+      if (k === 'norm') { const m = g('m'), s = g('s'), a = num('norm.a', -Infinity), b = num('norm.b', Infinity); if (s <= 0) bad('σ must be more than 0.'); if (b < a) bad('Upper must be at least lower.'); const t = [a, b].map(x => (x - m) / s); return [kv('P(lower ≤ X ≤ upper)', E.normRange(...t)), ...t.flatMap((z, i) => Number.isFinite(z) ? [kv(`<em>z</em>, ${i ? 'upper' : 'lower'}`, z), kv(`P(${z < 0 ? '−' : ''}${Math.abs(+z.toPrecision(5))}), area to the left`, E.normP(z)), kv('R, area to the right', E.normP(-z)), kv('Q, area from the mean', Math.abs(E.normP(z) - .5))] : [])]; }
+      if (k === 'inv') { const p = g('p'); if (!(p > 0 && p < 1)) bad('The area must be between 0 and 1.'); if (g('s') <= 0) bad('σ must be more than 0.'); const z = E.normInv(p); return [kv('<em>x</em> =', +(g('m') + z * g('s')).toPrecision(13)), kv('<em>z</em> =', +z.toPrecision(13))]; }
+      const x = whole(g('k'), 'x'), n = k === 'bin' ? whole(g('n'), 'n') : 0, p = k === 'bin' ? g('p') : g('m'); if (k === 'bin' && !(p >= 0 && p <= 1)) bad('p must be from 0 to 1.'); if (k === 'poi' && !(p > 0)) bad('λ must be more than 0.'); if (Math.max(n, x) > 1e6) bad('Use 1,000,000 or less.');
+      const f = i => k === 'bin' ? E.binPdf(i, n, p) : E.poiPdf(i, p); let s = 0; for (let i = 0; i <= x; i++) s += f(i); s = Math.min(1, s); const r = q => +q.toPrecision(12);
+      return [kv(`P(X = ${x})`, r(f(x))), kv(`P(X ≤ ${x})`, r(s)), kv(`P(X &lt; ${x})`, r(Math.max(0, s - f(x)))), kv(`P(X &gt; ${x})`, r(1 - s) < 1e-14 ? 0 : r(1 - s)), kv('Mean', k === 'bin' ? r(n * p) : p), kv('Std dev', Math.sqrt(k === 'bin' ? n * p * (1 - p) : p))];
+    });
+  }
+};
+function gridView(v, T) {
+  const vec = T === 'Vct', key = vec ? 'vt' : 'mt', n = St[key], id = vec ? 've' : 'me', other = l => T + l, S = 'ABCD'.split('').map(l => [T + l, T + l]);
+  const D = { MatA: [[2, 1, 0], [1, 3, 1], [0, 1, 2]], MatB: [[1, 0, 2], [0, 1, 1], [1, 1, 0]], VctA: [[1], [2], [3]], VctB: [[4], [5], [6]] };
+  for (const k in D) if (k[0] === T[0]) D[k].forEach((r, i) => r.forEach((x, j) => { if (!St.rows[`${k}.${i}.${j}`]) St.rows[`${k}.${i}.${j}`] = txt(String(x)); }));
+  const [r, c] = St.dim[n] || (St.dim[n] = vec ? [3, 1] : [3, 3]), size = (i, d) => { const s = St.dim[n].slice(); s[i] = Math.max(vec ? 2 : 1, Math.min(vec ? 3 : 4, s[i] + d)); St.dim[n] = s; re(); };
+  const sz = (t, i) => el('span', { class: 'ln', style: 'margin:0;font-size:15px' }, t, el('button', { class: 'b', 'aria-label': 'Fewer ' + t, onclick: () => size(i, -1) }, '−'), String(St.dim[n][i]), el('button', { class: 'b', 'aria-label': 'More ' + t, onclick: () => size(i, 1) }, '+'));
+  v.append(chips(S, n, k => { St[key] = k; re(); }), el('div', { class: 'chips', style: 'gap:6px 18px' }, sz(vec ? 'Size' : 'Rows', 0), !vec && sz('Columns', 1), el('button', { onclick: () => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) St.rows[`${n}.${i}.${j}`] = []; re(); focusF(`${n}.0.0`); } }, 'Clear')),
+    el('div', { class: 'g', style: `--c:${vec ? r : c}` }, Array.from({ length: r }, (_, i) => Array.from({ length: c }, (_, j) => field(`${n}.${i}.${j}`, '', `${n} row ${i + 1} column ${j + 1}`)))),
+    el('div', { class: 'ln' }, el('label', {}, 'Work out'), field(id, vec ? 'VctA•VctB' : 'det(MatA)', 'Work out')),
+    el('div', { class: 'chips' }, (vec ? ['VctA', 'VctB', 'VctC', 'VctD', '•', '×', 'abs', 'Angle(', 'Unit(', ','] : ['MatA', 'MatB', 'MatC', 'MatD', '×', 'det(', 'inv', 'Trn(', 'Rref(', 'Rank(', 'Eig(', 'Tr(', 'Identity(']).map(k => el('button', { onclick: () => { if (cur.id !== id) { focusF(id); if (!['×', '•', ',', 'inv'].includes(k)) { snap(); St.rows[id] = []; go(St.rows[id], 0); } } k === 'inv' ? struct('pow', [txt('-1')]) : k === 'abs' ? struct('abs') : put(k); } }, { '•': 'dot •', '×': vec ? 'cross ×' : '×', inv: 'inverse', abs: 'length | |', 'Trn(': 'transpose', 'Eig(': 'eigenvalues', 'Tr(': 'trace', 'Rref(': 'row reduce', 'Rank(': 'rank', 'Angle(': 'angle', 'Unit(': 'unit' }[k] || k.replace('(', '')))),
+    el('div', { id: 'out', class: 'out' }));
+  update = () => outP(() => { const x = E.ev(E.parse(St.rows[id]), env()); if (E.isC(x)) return both('Answer', x); const f = forms(x); return [mEl(f[0].h), f[1] && mEl('≈ ' + f[1].h)]; });
+}
+
+/* ---------- statistics ---------- */
+const REG = [['lin', '<em>A</em>+<em>Bx</em>'], ['quad', '<em>A</em>+<em>Bx</em>+<em>Cx</em>²'], ['log', '<em>A</em>+<em>B</em> ln <em>x</em>'], ['exp', '<em>Ae</em><sup><em>Bx</em></sup>'], ['ab', '<em>AB</em><sup><em>x</em></sup>'], ['pow', '<em>Ax</em><sup><em>B</em></sup>'], ['inv', '<em>A</em>+<em>B</em>/<em>x</em>']];
+function stats(id, two) {
+  const P = []; for (let i = 0; i < St.st.n; i++) { const g = c => St.rows[id(c) + i] && St.rows[id(c) + i].length ? num(id(c) + i) : null, x = g('x'), y = two ? g('y') : 0, f = g('f') ?? 1; if (x === null || y === null) continue; if (f < 0) throw new E.CalcError('Math error', 'A frequency can’t be negative.'); if (f) P.push([x, y, f]); }
+  if (!P.length) return el('p', {}, 'Type your data above.');
+  const S = f => P.reduce((s, p) => s + f(...p), 0), t = x => +x.toPrecision(13), n = S((x, y, f) => f);
+  const side = (j, c) => { const m = S((...p) => p[j] * p[2]) / n, ss = S((...p) => p[2] * (p[j] - m) ** 2); return { m, ss, rows: [kv(`Mean <em>${c}</em>̄`, t(m)), kv(`Σ<em>${c}</em>`, t(m * n)), kv(`Σ<em>${c}</em>²`, t(S((...p) => p[2] * p[j] ** 2))), kv(`σ<em>${c}</em> (population)`, t(Math.sqrt(ss / n))), n > 1 && kv(`s<em>${c}</em> (sample)`, t(Math.sqrt(ss / (n - 1)))), kv(`σ<em>${c}</em>² variance`, t(ss / n))] }; };
+  const X = side(0, 'x'), o = [kv('<em>n</em>', n)];
+  if (!two) {
+    o.push(...X.rows); const q = P.slice().sort((a, b) => a[0] - b[0]);
+    if (P.every(p => Number.isInteger(p[2]))) { const at = k => { let c = 0; for (const p of q) { c += p[2]; if (k < c) return p[0]; } }, med = (a, l) => l % 2 ? at(a + (l - 1) / 2) : (at(a + l / 2 - 1) + at(a + l / 2)) / 2, h = Math.floor(n / 2), mx = Math.max(...P.map(p => 0 + P.reduce((s, r) => s + (r[0] === p[0] ? r[2] : 0), 0))), mode = [...new Set(P.filter(p => P.reduce((s, r) => s + (r[0] === p[0] ? r[2] : 0), 0) === mx).map(p => p[0]))]; o.push(kv('Minimum', q[0][0]), n > 1 && kv('Q₁', med(0, h)), kv('Median', med(0, n)), n > 1 && kv('Q₃', med(n - h, h)), kv('Maximum', q[q.length - 1][0]), mx > 1 && mode.length < 4 && el('div', { class: 'kv' }, el('span', {}, 'Mode'), mEl(mode.map(v => E.dec(v)).join(', ')))); }
+    return o;
+  }
+  const k = St.st.reg, need = (c, m) => { if (!c) throw new E.CalcError('Math error', m); }, Y = side(1, 'y'), sxy = S((x, y, f) => f * x * y), more = [...X.rows, ...Y.rows, kv('Σ<em>xy</em>', t(sxy))];
+  const L = Math.log, tx = { log: L, pow: L, inv: x => 1 / x }[k] || (x => x), ty = { exp: L, ab: L, pow: L }[k] || (y => y);
+  try {
+    if (k === 'log' || k === 'pow') need(P.every(p => p[0] > 0), 'This curve needs every x above 0.'); if (k === 'inv') need(P.every(p => p[0]), 'This curve needs every x other than 0.'); if (['exp', 'ab', 'pow'].includes(k)) need(P.every(p => p[1] > 0), 'This curve needs every y above 0.');
+    let A, B, C = 0, F, G, r;
+    if (k === 'quad') {
+      need(new Set(P.map(p => p[0])).size > 2, 'This curve needs three different x values.'); const u = x => x - X.m, s = d => S((x, y, f) => f * u(x) ** d), w = d => S((x, y, f) => f * u(x) ** d * y), q = v => E.C(E.F(v)), z = E.linSolve([[s(0), s(1), s(2)], [s(1), s(2), s(3)], [s(2), s(3), s(4)]].map(r => r.map(q)), [w(0), w(1), w(2)].map(q)).x.map(v => v.re.f);
+      C = z[2]; B = z[1] - 2 * C * X.m; A = z[0] - z[1] * X.m + C * X.m ** 2; F = x => A + B * x + C * x * x; G = y => { const d = B * B - 4 * C * (A - y); return d < 0 ? [] : [(-B + Math.sqrt(d)) / 2 / C, (-B - Math.sqrt(d)) / 2 / C]; };
+    } else {
+      const mx = S((x, y, f) => f * tx(x)) / n, my = S((x, y, f) => f * ty(y)) / n, sxx = S((x, y, f) => f * (tx(x) - mx) ** 2), syy = S((x, y, f) => f * (ty(y) - my) ** 2), sx = S((x, y, f) => f * (tx(x) - mx) * (ty(y) - my)); need(sxx > 0, 'This needs at least two different x values.');
+      B = sx / sxx; A = my - B * mx; r = syy ? sx / Math.sqrt(sxx * syy) : NaN; const a0 = A, b0 = B; if (ty === L) A = Math.exp(A); if (k === 'ab') B = Math.exp(B);
+      F = x => { const v = a0 + b0 * tx(x); return ty === L ? Math.exp(v) : v; }; G = y => { const v = (ty(y) - a0) / b0; return [k === 'log' || k === 'pow' ? Math.exp(v) : k === 'inv' ? 1 / v : v]; };
+    }
+    o.push(kv('<em>A</em>', t(A)), kv('<em>B</em>', t(B)), k === 'quad' && kv('<em>C</em>', t(C)), Number.isFinite(r) && kv('<em>r</em> correlation', t(r)), Number.isFinite(r) && kv('<em>r</em>²', t(r * r)));
+    const px = num('d.px', NaN), py = num('d.py', NaN); if (!Number.isNaN(px)) { const y = F(px); o.push(Number.isFinite(y) ? kv(`<em>ŷ</em> at <em>x</em> = ${E.dec(px)}`, t(y)) : el('p', {}, 'No prediction for that x.')); } if (!Number.isNaN(py)) { const x = G(py).filter(Number.isFinite); x.length ? x.forEach(v => o.push(kv(`<em>x̂</em> at <em>y</em> = ${E.dec(py)}`, t(v)))) : o.push(el('p', {}, 'No prediction for that y.')); }
+  } catch (e) { o.push(errEl(isErr(e))); }
+  return [...o, ...more];
+}
+
+/* ---------- graph ---------- */
+const zoomAt = (k, x, y) => { const w = St.win, s = w.x1 - w.x0; if (s * k > 1e8 || s * k < 1e-8) return; w.x0 = x + (w.x0 - x) * k; w.x1 = x + (w.x1 - x) * k; w.y0 = y + (w.y0 - y) * k; w.y1 = y + (w.y1 - y) * k; };
+const zoom = k => { const w = St.win; zoomAt(k, (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2); update(); };
+const curves = () => ['fx', 'gx'].filter(k => St.rows[k].length).map((k, i) => { const a = E.parse(St.rows[k]); return { n: k[0], a, f: E.compile(a, env()), c: k === 'fx' ? '#b3241c' : '#1f4fa3' }; });
+function fit() {
+  let C; try { C = curves(); } catch (e) { return update(); } const w = St.win; if (C.some(c => E.hasTrig(c.a))) { const u = { D: 360, R: 2 * Math.PI, G: 400 }[St.angle]; w.x0 = -u; w.x1 = u; }
+  const ys = C.flatMap(c => Array.from({ length: 300 }, (_, i) => c.f(w.x0 + (w.x1 - w.x0) * i / 299))).filter(Number.isFinite).sort((a, b) => a - b); if (ys.length) { let a = ys[Math.floor(ys.length * .04)], b = ys[Math.ceil(ys.length * .96) - 1]; const p = (b - a) * .15 || 1; w.y0 = a - p; w.y1 = b + p; } update();
+}
+function plot(full) {
+  const c = $('cv'); if (!c) return; let C; try { C = curves(); } catch (e) { C = []; $('out').replaceChildren(errEl(isErr(e))); full = false; }
+  const d = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight, g = c.getContext('2d'), w = St.win; if (!W) return; c.width = W * d; c.height = H * d; g.scale(d, d);
+  const X = x => (x - w.x0) / (w.x1 - w.x0) * W, Y = y => H - (y - w.y0) / (w.y1 - w.y0) * H, nice = s => { const p = 10 ** Math.floor(Math.log10(s)), m = s / p; return (m < 2 ? 2 : m < 5 ? 5 : 10) * p; };
+  const sx = E.hasTrig && St.angle === 'D' && C.some(q => E.hasTrig(q.a)) && w.x1 - w.x0 > 200 ? Math.ceil((w.x1 - w.x0) / 8 / 90) * 90 : nice((w.x1 - w.x0) / 8), sy = nice((w.y1 - w.y0) / 7), cl = (v, a, b) => Math.max(a, Math.min(b, v)), lb = v => minusN(+v.toPrecision(6));
+  g.font = '13px ' + getComputedStyle(document.body).fontFamily; g.fillStyle = '#55634a'; g.lineWidth = 1;
+  for (let i = Math.ceil(w.x0 / sx); i * sx <= w.x1; i++) { g.strokeStyle = i ? '#cfdaba' : '#1c2618'; g.beginPath(); g.moveTo(X(i * sx), 0); g.lineTo(X(i * sx), H); g.stroke(); if (i) { g.textAlign = 'center'; g.fillText(lb(i * sx), X(i * sx), cl(Y(0) + 15, 15, H - 5)); } }
+  for (let i = Math.ceil(w.y0 / sy); i * sy <= w.y1; i++) { g.strokeStyle = i ? '#cfdaba' : '#1c2618'; g.beginPath(); g.moveTo(0, Y(i * sy)); g.lineTo(W, Y(i * sy)); g.stroke(); if (i) { const r = X(0) > W - 50; g.textAlign = r ? 'right' : 'left'; g.fillText(lb(i * sy), cl(X(0), 0, W) + (r ? -5 : 5), Y(i * sy) + 4); } }
+  for (const q of C) { g.strokeStyle = q.c; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath(); let py = NaN; for (let i = 0; i <= W * 1.5; i++) { const x = w.x0 + (w.x1 - w.x0) * i / (W * 1.5), y = q.f(x), Py = Y(y); if (!Number.isFinite(y)) { py = NaN; continue; } let jump = Number.isNaN(py) || Math.abs(Py - py) > H * 3 || (Math.abs(Py - py) > H * .5 && (Py - H / 2) * (py - H / 2) < 0 && (() => { const h = (w.x1 - w.x0) / (W * 1.5), m = Y(q.f(x - h / 2)); return !(m >= Math.min(Py, py) && m <= Math.max(Py, py)); })()); jump ? g.moveTo(X(x), cl(Py, -1e4, 1e4)) : g.lineTo(X(x), cl(Py, -1e4, 1e4)); py = Py; } g.stroke(); }
+  const dot = (x, y, col) => { g.fillStyle = col; g.beginPath(); g.arc(X(x), Y(y), 5, 0, 7); g.fill(); g.strokeStyle = '#eef4e2'; g.lineWidth = 1.5; g.stroke(); };
+  if (full && C.length) {
+    const N = 700, xs = Array.from({ length: N + 1 }, (_, i) => w.x0 + (w.x1 - w.x0) * i / N), o = [], one = r => forms(E.C(E.F(r)))[0].h, two = (x, y) => `(${one(x)}, ${one(Math.abs(y) < 1e-10 ? 0 : +y.toPrecision(11))})`, add = (n, l) => { if (l.length) o.push(el('div', { class: 'kv' }, el('span', { html: n }), mEl(l.slice(0, 8).join(', &nbsp;') + (l.length > 8 ? ' …' : '')))); };
+    if (trace !== null && trace >= w.x0 && trace <= w.x1) { const s = 10 ** Math.floor(Math.log10((w.x1 - w.x0) / 200)), x = +(Math.round(trace / s) * s).toPrecision(8); C.forEach(q => { const y = q.f(x); if (Number.isFinite(y)) { dot(x, y, q.c); add(`<em>${q.n}</em>, tapped`, [`(${E.dec(x)}, ${E.dec(y)})`]); } }); }
+    for (const q of C) {
+      const r = E.findRoots(q.f, xs); r.roots.slice(0, 40).forEach(x => dot(x, 0, q.c)); add(`<em>${q.n}</em>(<em>x</em>) = 0 at`, r.all ? ['every <em>x</em>'] : r.roots.map(one));
+      const y0 = q.f(0); if (Number.isFinite(y0)) add(`<em>${q.n}</em>(0)`, [one(y0)]);
+      const ys = xs.map(q.f), hi = [], lo = []; for (let i = 1; i < N; i++) { const a = ys[i - 1], b = ys[i], z = ys[i + 1], mx = b > a && b >= z, mn = b < a && b <= z; if (!mx && !mn) continue; let p = xs[i - 1], t = xs[i + 1]; for (let k = 0; k < 70; k++) { const u = p + (t - p) / 3, v = t - (t - p) / 3; (mx ? q.f(u) < q.f(v) : q.f(u) > q.f(v)) ? p = u : t = v; } let x = (p + t) / 2; for (let k = 1; k < 7; k++) { const e = +x.toPrecision(k); if (Math.abs(e - x) < 1e-6 * Math.max(1, Math.abs(x))) { x = e; break; } } if (Math.abs(x) < 1e-6 * (w.x1 - w.x0)) x = 0; const y = q.f(x); if (!Number.isFinite(y) || Math.abs(y) > 20 * Math.max(Math.abs(a), Math.abs(z), w.y1 - w.y0)) continue; (mx ? hi : lo).push(two(x, y)); dot(x, y, q.c); }
+      add(`<em>${q.n}</em> peaks`, hi); add(`<em>${q.n}</em> lows`, lo);
+    }
+    if (C.length === 2) { const r = E.findRoots(x => C[0].f(x) - C[1].f(x), xs); r.roots.slice(0, 40).forEach(x => dot(x, C[0].f(x), '#1c2618')); add('<em>f</em> meets <em>g</em>', r.roots.map(x => two(x, C[0].f(x)))); }
+    if (St.angle === 'D' && C.some(q => E.hasTrig(q.a)) && w.x1 - w.x0 < 100) o.unshift(el('p', {}, 'Angles are in degrees, so this curve looks flat. Press Fit, or switch to radians in Setup.')); o.push(el('small', {}, 'Points found inside the visible window.')); $('out').replaceChildren(...o);
+  } else if (full) $('out').replaceChildren(el('p', {}, 'Type a function of x above.'));
+}
+const minusN = v => String(v).replace('-', '−');
+
+/* ---------- panels over the screen ---------- */
+function openP(k, o = {}) { panel = { k, f: k === 'solve' || k === 'calc', back: cur, ...o }; drawP(); }
+function closeP() { if (!panel) return; cur = panel.f && !St.rows[panel.back.id] ? cur : panel.back; panel = null; $('panel').hidden = true; $('panel').replaceChildren(); drawView(true); }
+const ins = k => () => { closeP(); k.s ? struct(k.s) : put(...[].concat(k)); };
+const PANEL = {
+  vars(p) { // recall or store
+    const names = [...E.VARS, 'Ans', 'PreAns'].slice(0, panel.sto ? 9 : 11); p.append(panel.sto ? el('p', {}, 'Tap a letter to store the answer in it.') : '', ...names.map(n => { const v = n === 'Ans' ? St.ans : n === 'PreAns' ? St.pre : St.vars[n]; return el('button', { class: 'li2', onclick: () => { if (panel.sto) { if (E.isC(St.ans)) St.vars[n] = St.ans; closeP(); } else ins(n)(); } }, el('b', { html: lab(n) }), mEl(v ? forms(v)[0].h : '0')); }), el('div', { class: 'chips' }, el('button', { onclick: () => { St.vars = {}; drawP(); save(); } }, 'Clear all letters')));
+    return panel.sto ? 'Store answer' : 'Recall';
+  },
+  fn(p) {
+    const G = [['Complex', ['i', '∠', 'Arg(', 'Conjg(', 'Re(', 'Im(']], ['Whole numbers', ['GCD(', 'LCM(', 'mod(', 'Int(', 'Intg(', 'Rnd(', 'Ran#', 'RanInt#(']], ['Hyperbolic', ['sinh(', 'cosh(', 'tanh(', 'sinh⁻¹(', 'cosh⁻¹(', 'tanh⁻¹(']], ['Coordinates and angles', ['Pol(', 'Rec(', 'dg', 'rd', 'gr']], ['Calculus and sums', [{ s: 'int' }, { s: 'diff' }, { s: 'sum' }, { s: 'prod' }, '∞']], ['Matrix and vector', ['MatA', 'MatB', 'MatC', 'MatD', 'VctA', 'VctB', 'VctC', 'VctD', 'det(', 'Trn(', 'Rref(', 'Rank(', 'Eig(', '•']]];
+    const T = { i: 'i (√−1)', '∠': 'r∠θ', dg: '° as degrees', rd: 'ʳ as radians', gr: 'ᵍ as gradians', 'Intg(': 'Intg (floor)', 'Int(': 'Int (whole part)', 'Rnd(': 'Rnd (round)', 'mod(': 'mod(a, b)', 'Pol(': 'Pol(x, y)', 'Rec(': 'Rec(r, θ)', 'Trn(': 'Transpose', 'Rref(': 'Row reduce', 'Eig(': 'Eigenvalues', '•': 'dot •', int: '∫ integral', diff: 'd/dx derivative', sum: 'Σ sum', prod: 'Π product' };
+    p.append(...G.flatMap(([h, l]) => [el('h2', {}, h), el('div', { class: 'gr' }, l.map(k => el('button', { onclick: ins(k) }, T[k.s || k] || (k.s || k).replace('(', ''))))])); return 'Functions';
+  },
+  const(p) { p.append(el('p', {}, 'CODATA 2018 values, in SI units.'), ...Object.entries(E.CONST).map(([k, c]) => el('button', { class: 'li2', onclick: ins('k:' + k) }, el('span', {}, el('b', {}, c[1] + '  '), c[0]), mEl(c[2].replace(/-/g, '−').replace(/e(.*)/, '×10<sup>$1</sup>') + ' ' + c[3])))); return 'Constants'; },
+  conv(p) { p.append(el('p', {}, 'Type the number first, then pick a conversion.'), el('div', { class: 'gr' }, Object.keys(E.CONV).map(k => el('button', { onclick: ins('cv:' + k) }, k.replace('▸', ' ▸ '))))); return 'Convert units'; },
+  calc(p) {
+    let ast; try { ast = E.parse(St.rows.calc, { eq: true }); } catch (e) { p.append(errEl(isErr(e))); return 'CALC'; }
+    const V = [...E.uses(ast)]; if (!V.length) { p.append(el('p', {}, 'CALC tries values in an expression with letters, such as 3x + A. This one has none.')); return 'CALC'; }
+    V.forEach(n => { St.rows['c.' + n] = St.vars[n] ? E.valRow(St.vars[n]) : []; }); p.append(rowM(St.rows.calc), ...V.map(n => line(lab(n) + ' =', 'c.' + n)), el('div', { id: 'pout', class: 'out' }));
+    const vals = () => Object.fromEntries(V.map(n => [n, val('c.' + n, E.C(E.Z))]));
+    update = () => outP(() => { const v = { ...env(), vars: { ...St.vars, ...vals() } }; return ast.op === 'eq' ? [both('Left side', E.ev(ast.a[0], v)), both('Right side', E.ev(ast.a[1], v))] : both('Answer', E.ev(ast, v)); });
+    panel.done = () => { let v; try { v = vals(); } catch (e) { return; } Object.assign(St.vars, v); if (ast.op === 'eq') return; if (St.res) { leave(); } panel.back = { id: 'calc', row: St.rows.calc, i: St.rows.calc.length }; closeP(); run(); };
+    panel.first = 'c.' + V[0]; return 'CALC: try values';
+  },
+  solve(p) {
+    if (!panel.kept) { St.rows['sv.e'] = St.mode === 'calc' ? copy(St.rows.calc) : []; panel.kept = 1; }
+    let V = ['X']; try { V = [...E.uses(E.parse(St.rows['sv.e'], { eq: true }))]; } catch (e) { isErr(e); } if (!V.length) V = ['X']; if (!V.includes(panel.v)) panel.v = V.includes('X') ? 'X' : V[0];
+    p.append(line('Equation', 'sv.e'), V.length > 1 ? chips(V.map(n => [n, 'Solve for ' + lab(n)]), panel.v, n => { panel.v = n; drawP(); }) : '', line('Search near', 'sv.g', '0'), el('div', { id: 'pout', class: 'out' }));
+    update = () => outP(() => {
+      const a = E.parse(St.rows['sv.e'], { eq: true }), u = [...E.uses(a)]; if (u.length && !u.includes(panel.v)) panel.v = u.includes('X') ? 'X' : u[0]; const g = num('sv.g', 0), f = E.compile(a, env(), panel.v), r = E.findRoots(f, E.solveGrid(g, St.angle !== 'R' && E.hasTrig(a)));
+      if (r.all) return el('p', {}, 'True for every value.'); if (!r.roots.length) return el('p', {}, 'No real solution found. If you expect one, change “Search near”.');
+      const near = r.roots.slice().sort((x, y) => Math.abs(x - g) - Math.abs(y - g)).slice(0, 12).sort((x, y) => x - y), oth = u.filter(n => n !== panel.v);
+      return [...near.map(x => { const v = E.C(E.F(x)), o = both(lab(panel.v) + ' =', v); o.append(el('button', { class: 'b', onclick: () => { St.vars[panel.v] = v; St.pre = St.ans; St.ans = v; save(); o.lastChild.textContent = 'Stored'; } }, 'Store')); return o; }), r.roots.length > 12 && el('p', {}, `The 12 nearest of ${r.roots.length} found.`), oth.length ? el('p', { html: 'Using ' + oth.map(n => `${lab(n)} = ${St.vars[n] ? forms(St.vars[n])[0].h : 0}`).join(', ') + '.' }) : null];
+    });
+    panel.first = St.rows['sv.e'].length ? 'sv.g' : 'sv.e'; return 'SOLVE: find solutions';
+  },
+  setup(p) {
+    const f = St.fmt, F = [['norm', '10 digits'], ['norm1', '10 digits, small as ×10ⁿ'], ['long', '14 digits'], ['fix', 'Fixed decimals'], ['sci', 'Scientific']];
+    p.append(el('h2', {}, 'Angles'), chips([['D', 'Degrees'], ['R', 'Radians'], ['G', 'Gradians']], St.angle, k => { St.angle = k; drawP(); stat(); save(); }), el('h2', {}, 'Decimals'), chips(F, f.t, k => { St.fmt = { t: k, n: k === 'fix' ? 2 : 4 }; drawP(); stat(); save(); }),
+      f.t === 'fix' || f.t === 'sci' ? chips(Array.from({ length: 10 }, (_, i) => f.t === 'fix' ? i : i + 1).map(n => [n, String(n)]), f.n, n => { f.n = n; drawP(); stat(); save(); }) : '', el('h2', {}, 'How to use it'), el('p', {}, 'Yellow labels need SHIFT, red labels need ALPHA. Arrow keys move in and out of fractions, powers and roots. After an answer, S⇔D switches between exact, decimal, mixed and recurring forms.'),
+      el('p', {}, 'Like the Casio, a hidden multiply goes before ÷, so 1÷2π means 1÷(2π), and 6÷2(1+2) gives 1. Use the fraction key when you want no doubt.'), el('p', {}, 'On a computer, just type: sqrt, sin, asin, pi, ln, ^ for powers, / for fractions, Enter for the answer, Ctrl+Z to undo.'), el('h2', {}, 'Start over'), el('div', { class: 'chips' }, el('button', { onclick: () => { St.hist = []; closeP(); save(); } }, 'Clear history'), el('button', { onclick: e => { if (e.target.dataset.s) { try { localStorage.removeItem(KEY); } catch (q) {} St = unJ(FRESH); panel = null; $('panel').hidden = true; boot(); save(); } else { e.target.dataset.s = 1; e.target.textContent = 'Tap again to erase everything'; } } }, 'Erase everything'))); return 'Setup';
+  }
+};
+function drawP() { const p = $('panel'), body = el('div'), y = p.scrollTop; p.hidden = false; const t = PANEL[panel.k](body); p.replaceChildren(el('div', { class: 'phead' }, el('button', { class: 'b go', onclick: closeP }, 'Back'), t), body); p.scrollTop = panel.seen ? y : 0; panel.seen = 1; if (panel.first && $('f-' + panel.first)) { focusF(panel.first); update(); } }
+
+/* ---------- keypad ---------- */
+const S = (k, p) => () => struct(k, p && p.map(x => txt(x))), P = (...k) => () => put(...k);
+const trigK = f => () => { const n = f + (hypm ? 'h' : '') + (shift ? '⁻¹' : ''); hypm = false; put(n + '('); };
+const calcOnly = f => () => { if (panel) closeP(); if (St.mode !== 'calc') setMode('calc'); f(); };
+const view = f => calcOnly(() => { if (!St.res) run(); const r = St.res; if (r && r.v && E.isC(r.v) && E.isReal(r.v)) { r.x = f(r.v.re, r.x); drawRes(); save(); } });
+const memo = sg => calcOnly(() => { if (!St.res) run(); if (St.res && St.res.v && E.isC(St.res.v)) { try { St.vars.M = (sg > 0 ? E.cadd : E.csub)(St.vars.M || E.C(E.Z), St.res.v); } catch (e) { isErr(e); } stat(); save(); } });
+const sd = () => { if (St.res && St.res.v) { if (St.res.x) St.res.x = null; else St.res.n++; drawRes(); save(); } };
+const doEng = d => view((r, x) => { const sh = x && x.n === 'engineering' ? x.s + d : d > 0 ? 1 : 0; return { n: 'engineering', s: sh, h: E.eng(r.f, sh) }; });
+const equals = () => {
+  if (panel) { if (panel.f) { if (panel.k === 'calc' && !step(1) && panel.done) panel.done(); else update(); } else closeP(); return; }
+  if (St.mode === 'calc') return run(); if (!step(1)) { update(); ($('cv') || $('out')).scrollIntoView({ block: 'nearest' }); }
+};
+const act = {
+  shift: () => { shift = !shift; alpha = false; }, alpha: () => { alpha = !alpha; shift = false; },
+  l: () => { if (cur.id === 'calc' && St.res) { const r = copy(St.rows.calc); leave(); St.rows.calc = r; go(r, r.length); drawRes(); } else left(); draw(cur.id); }, r: () => { if (cur.id === 'calc' && St.res) { const r = copy(St.rows.calc); leave(); St.rows.calc = r; go(r, 0); drawRes(); } else right(); draw(cur.id); },
+  u: () => { if (cur.id === 'calc' && St.res || !vert(-1)) { if (cur.id === 'calc') recall(-1); else step(-1); } draw(cur.id); }, d: () => { if (cur.id === 'calc' && St.res || !vert(1)) { if (cur.id === 'calc') recall(1); else step(1); } draw(cur.id); },
+  undo: () => { const u = undo.pop(); if (!u || !St.rows[u[0]]) return; if (u[0] === 'calc') St.res = null; St.rows[u[0]] = unJ(u[1]); if ($('f-' + u[0])) focusF(u[0]); changed(); },
+  ac: () => { if (panel && !panel.f) return closeP(); snap(); if (cur.id === 'calc') leave(); St.rows[cur.id] = []; go(root(), 0); hypm = false; cur.id === 'calc' ? drawCalc() : changed(); save(); },
+  sto: calcOnly(() => { if (!St.res) run(); if (St.res && St.res.v) openP('vars', { sto: 1 }); })
+};
+function recall(d) { const n = St.hist.length; if (St.res) { leave(); hi = St.hist.length - 1; if (d < 0) hi--; } else hi = hi < 0 ? (d < 0 ? n - 1 : -1) : hi + d; if (hi < 0 || hi >= St.hist.length) { hi = d < 0 && St.hist.length ? 0 : -1; if (hi < 0) return; } const h = hi; St.rows.calc = copy(St.hist[h].row); go(St.rows.calc, St.rows.calc.length); drawCalc(); hi = h; }
+// [label, action, shift label, shift action, alpha label, alpha action, class, spoken name]
+const K = [
+  [['SHIFT', act.shift, , , , , 'sh'], ['ALPHA', act.alpha, , , , , 'al'], ['◀', act.l, , , , , 'ar', 'Left'], ['▲', act.u, , , , , 'ar', 'Up'], ['▼', act.d, , , , , 'ar', 'Down'], ['▶', act.r, , , , , 'ar', 'Right']],
+  [['CALC', calcOnly(() => openP('calc')), 'SOLVE', () => openP('solve'), '=', P('=')], ['∫', S('int'), 'd/dx', S('diff'), , , , 'Integral'], ['<em>x</em>', P('X'), '=', P('='), , , , 'x'], ['FUNC', () => openP('fn'), 'Π', S('prod')], ['<em>x</em>⁻¹', S('pow', ['-1']), '<em>x</em>!', P('!'), , , , 'Reciprocal'], ['log<sub>□</sub>', S('logb'), 'Σ', S('sum'), , , , 'Log with base']],
+  [['<span class="fr"><span>□</span><span>□</span></span>', S('frac'), '□ᵇ⁄c', S('mixed'), , , , 'Fraction'], ['√', S('sqrt'), '³√', () => struct('root', [txt('3'), []]), , , , 'Square root'], ['<em>x</em>²', S('pow', ['2']), '<em>x</em>³', S('pow', ['3']), , , , 'Squared'], ['<em>x</em>ⁿ', S('pow'), 'ⁿ√', S('root'), , , , 'Power'], ['log', P('log('), '10ⁿ', () => { put('1', '0'); struct('pow'); }], ['ln', P('ln('), '<em>e</em>ⁿ', () => { put('e'); struct('pow'); }]],
+  [['(−)', P('−'), '∠', P('∠'), 'A', P('A'), , 'Negative'], ['°′″', () => cur.id === 'calc' && St.res ? view((r, x) => x && x.n === 'degrees' ? null : { n: 'degrees', h: E.dms(r.f) })() : put('°'), 'FACT', view(r => { const n = E.rint(r), f = n !== null && E.factorise(n < 0n ? -n : n); return f ? { n: 'prime factors', h: (n < 0n ? '−' : '') + f.map(([p, e]) => p + (e > 1 ? `<sup>${e}</sup>` : '')).join('×') } : { n: 'no prime factors', h: E.dec(r.f) }; }), 'B', P('B'), , 'Degrees minutes seconds'], ['hyp', () => { hypm = !hypm; }, 'Abs', S('abs'), 'C', P('C')], ['sin', trigK('sin'), 'sin⁻¹', trigK('sin'), 'D', P('D')], ['cos', trigK('cos'), 'cos⁻¹', trigK('cos'), 'E', P('E')], ['tan', trigK('tan'), 'tan⁻¹', trigK('tan'), 'F', P('F')]],
+  [['RCL', () => openP('vars'), 'STO', act.sto], ['ENG', doEng(-1), '<em>i</em>', P('i'), '←', doEng(1)], ['(', P('('), '%', P('%')], [')', P(')'), ',', P(','), 'X', P('X')], ['S⇔D', sd, 'a<sup>b</sup>⁄c', () => { if (St.res && St.res.v) { const f = forms(St.res.v), i = f.findIndex(x => x.n === 'mixed'); St.res.x = null; if (i >= 0) St.res.n = St.res.n % f.length === i ? 0 : i; drawRes(); } }, 'Y', P('Y'), , 'Switch exact and decimal'], ['M+', memo(1), 'M−', memo(-1), 'M', P('M')]],
+  [['7', P('7'), 'CONST', () => openP('const'), , , 'n'], ['8', P('8'), 'CONV', () => openP('conv'), , , 'n'], ['9', P('9'), , , , , 'n'], ['DEL', del, 'UNDO', act.undo, , , 'n dl', 'Delete'], ['AC', act.ac, , , , , 'n dl', 'Clear']],
+  [['4', P('4'), 'MAT', () => setMode('mat'), , , 'n'], ['5', P('5'), 'VCT', () => setMode('vec'), , , 'n'], ['6', P('6'), , , , , 'n'], ['×', P('×'), 'nPr', P('nPr'), , , 'n', 'Times'], ['÷', P('÷'), 'nCr', P('nCr'), , , 'n', 'Divide']],
+  [['1', P('1'), 'STAT', () => setMode('stat'), , , 'n'], ['2', P('2'), 'CMPLX', () => openP('fn'), , , 'n'], ['3', P('3'), 'BASE', () => setMode('base'), , , 'n'], ['+', P('+'), 'Pol', P('Pol('), , , 'n', 'Plus'], ['−', P('−'), 'Rec', P('Rec('), , , 'n', 'Minus']],
+  [['0', P('0'), 'Rnd', P('Rnd('), , , 'n'], ['.', P('.'), 'Ran#', P('Ran#'), 'RanInt', P('RanInt#('), 'n', 'Point'], ['×10ⁿ', P('EE'), 'π', P('π'), '<em>e</em>', P('e'), 'n', 'Times ten to the power'], ['Ans', P('Ans'), 'DRG', () => { act.drg(); }, 'Pre', P('PreAns'), 'n'], ['=', equals, , , , , 'n eq', 'Equals']]
+];
+act.drg = () => { St.angle = { D: 'R', R: 'G', G: 'D' }[St.angle]; save(); drawView(true); };
+const plain = h => h.replace(/<[^>]+>/g, '');
+function drawPad() {
+  const hex = St.mode === 'base' && !panel; $('pad').hidden = !St.keys; $('app').classList.toggle('nokeys', !St.keys); $('bkeys').setAttribute('aria-pressed', St.keys);
+  $('pad').replaceChildren(...K.map((r, ri) => el('div', { class: 'r' }, r.map((k, i) => {
+    const [t, f, sl, sf, al, af, c = '', name] = k, hx = hex && ri === 3, a = shift && sf ? sf : alpha && af ? af : hx ? P('ABCDEF'[i]) : f, spoken = shift && sf ? plain(sl) : alpha && af ? plain(al) : hx ? 'ABCDEF'[i] : name || plain(t);
+    const b = el('button', { class: `k ${c}${(t === 'SHIFT' && shift) || (t === 'ALPHA' && alpha) || (t === 'hyp' && hypm) ? ' hot' : ''}`, 'aria-label': spoken, html: (/sh|al|ar/.test(c) ? '' : `<small><i>${hx ? '' : sl || ''}</i><u>${hx ? '' : al || ''}</u></small>`) + `<span>${hx ? 'ABCDEF'[i] : t}</span>` });
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => press(a, t)); if (t === 'DEL') { let h; const off = () => clearInterval(h); b.addEventListener('pointerdown', () => { off(); let n = 0; h = setInterval(() => { if (n++ > 4 && !shift) del(); }, 90); }); for (const x of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(x, off); } return b;
+  }))));
+}
+let padSig = ''; const sig = () => [shift, alpha, hypm, St.mode, !!panel, St.keys].join();
+function press(a, t) { const s = shift || alpha; a(); if (s && t !== 'SHIFT' && t !== 'ALPHA') shift = alpha = false; refresh(); }
+function refresh() { if (sig() !== padSig) { padSig = sig(); drawPad(); } stat(); }
+function stat() { const m = St.vars.M, f = St.fmt; $('stat').replaceChildren(...[el('b', {}, { D: 'Degrees', R: 'Radians', G: 'Gradians' }[St.angle]), f.t === 'fix' ? 'Fix ' + f.n : f.t === 'sci' ? 'Sci ' + f.n : '', m && (m.re.f || m.im.f) ? el('span', { html: '<b>M</b> stored' }) : '', shift ? 'Shift' : alpha ? 'Alpha' : '', hypm ? 'Hyperbolic' : ''].filter(Boolean)); }
+
+/* ---------- typing on a real keyboard ---------- */
+const NAMES = [['asin', 'sin⁻¹('], ['acos', 'cos⁻¹('], ['atan', 'tan⁻¹('], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['sqrt', { s: 'sqrt' }], ['cbrt', { s: 'cbrt' }], ['abs', { s: 'abs' }], ['int', { s: 'int' }], ['log', 'log('], ['ln', 'ln('], ['exp', 'exp('], ['pi', 'π'], ['inf', '∞'], ['ans', 'Ans'], ['gcd', 'GCD('], ['lcm', 'LCM('], ['mod', 'mod('], ['det', 'det('], ['xnor', 'xnor'], ['xor', 'xor'], ['and', 'and'], ['or', 'or'], ['not', 'not(']];
+function typeKey(c) {
+  if (St.mode === 'base' && cur.id === 'b.x' && St.base === 16 && /^[a-f]$/i.test(c)) return put(c.toUpperCase());
+  if (c === 'h' && auto && /^(sin|cos|tan)(⁻¹)?\($/.test(auto.k)) { auto.k = auto.k.replace(/^(...)/, '$1h'); auto = null; return changed(); }
+  if (c === '(' && auto && auto.k.endsWith('(')) { auto = null; return; }
+  if (/^[A-FXYM]$/.test(c)) return put(c); if (!/^[a-z]$/.test(c)) return;
+  put(c); let s = ''; for (let i = cur.i - 1; i >= 0 && /^[a-z]$/.test(cur.row[i].k); i--) s = cur.row[i].k + s;
+  const m = NAMES.find(([n]) => s.endsWith(n) && (St.mode === 'base' || !/^(x?n?or|and|not)$/.test(n))); if (!m) return;
+  undo.pop(); cur.i -= m[0].length; cur.row.splice(cur.i, m[0].length); if (m[1].s) m[1].s === 'cbrt' ? struct('root', [txt('3'), []]) : struct(m[1].s); else { put(m[1]); auto = cur.row[cur.i - 1]; }
+}
+const KEYS = { ArrowLeft: act.l, ArrowRight: act.r, ArrowUp: act.u, ArrowDown: act.d, Backspace: del, Escape: act.ac, Enter: equals, '*': P('×'), '-': P('−'), '+': P('+'), '/': () => St.mode === 'base' ? put('÷') : struct('frac'), '^': S('pow'), '!': P('!'), '%': P('%'), ',': P(','), ')': P(')'), '|': S('abs') };
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); act.undo(); return; } if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const onBtn = document.activeElement && document.activeElement.tagName === 'BUTTON'; if (onBtn && (e.key === 'Enter' || e.key === ' ')) return;
+  let f = KEYS[e.key]; if (e.key === '=') f = JSON.stringify(cur.row || []).match(/"k":"[xyXY]"/) && !(root() || []).some(t => t.k === '=') && (cur.id === 'calc' || cur.id === 'sv.e') && !St.res ? P('=') : equals; else if (/^[0-9.]$/.test(e.key)) f = P(e.key);
+  if (e.key === '(' && !(auto && auto.k.endsWith('('))) f = P('('); if (!f && e.key.length === 1 && /[a-zA-Z(]/.test(e.key)) f = () => typeKey(e.key);
+  if (!f) return; e.preventDefault(); if (onBtn) document.activeElement.blur(); f(); refresh();
+});
+$('lcd').addEventListener('click', e => {
+  const f = e.target.closest('.f'); if (!f) return; if (f._id === 'calc' && St.res) { const r = copy(St.rows.calc); leave(); St.rows.calc = r; go(r, r.length); drawCalc(); return; }
+  let n = e.target; while (n !== f && n._row === undefined) n = n.parentNode; cur.id !== f._id && focusF(f._id);
+  if (n !== f) { if (n._i === undefined) { const b = n.getBoundingClientRect(); go(n._row, e.clientX > b.left + b.width / 2 ? n._row.length : 0); } else { const b = n.getBoundingClientRect(); go(n._row, n._i + (e.clientX > b.left + b.width / 2 ? 1 : 0)); } } else go(St.rows[f._id], St.rows[f._id].length);
+  draw(f._id); refresh();
+});
+
+/* ---------- starting up and remembering ---------- */
+const KEY = 'sci-calc-1', FRESH = toJ(St); let sv;
+function save() { clearTimeout(sv); sv = setTimeout(() => { try { localStorage.setItem(KEY, toJ(St)); } catch (e) {} window.claude?.hot?.snapshot?.(() => ({ s: toJ(St) })); }, 250); }
+function setMode(m) { if (panel) { panel = null; $('panel').hidden = true; } St.mode = m; trace = null; drawView(); save(); refresh(); }
+function drawView(stay) {
+  document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.m === St.mode; b.setAttribute('aria-selected', on); if (on && !stay) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  const v = $('view'), y = v.scrollTop, was = cur.id, at = cur; update = () => {};
+  if (St.mode === 'calc') { if (cur.id !== 'calc' || !cur.row || !stay) cur = { id: 'calc', row: St.rows.calc, i: St.rows.calc.length }; drawCalc(); }
+  else { v.replaceChildren(); VIEW[St.mode](v); if (stay) v.scrollTop = y; const l = fields(); const hit = l.find(f => f._id === was); if (hit) { if (stay) { cur = at; draw(was); } else focusF(was); } else if (l[0]) { cur.id = ''; focusF((l.find(f => ['me', 've'].includes(f._id)) || l[0])._id); if (!stay) v.scrollTop = 0; } update(); }
+  refresh();
+}
+function boot() { cur = { id: '', row: null, i: 0 }; undo = []; drawView(); }
+$('tabs').append(...MODES.map(([k, t]) => el('button', { role: 'tab', 'data-m': k, onclick: () => setMode(k) }, t)));
+$('bset').addEventListener('click', () => { panel && panel.k === 'setup' ? closeP() : (panel && closeP(), openP('setup')); refresh(); });
+$('bkeys').addEventListener('click', () => { St.keys = !St.keys; refresh(); update(); save(); });
+const start = d => {
+  let s = d && d.s; if (!s) try { s = localStorage.getItem(KEY); } catch (e) {}
+  if (s) try { St = { ...unJ(FRESH), ...unJ(s) }; } catch (e) {}
+  else { St.rows.calc = txt('frac{1}{2}+sqrt{8}'); try { St.res = { v: E.ev(E.parse(St.rows.calc), env()), n: 0 }; St.ans = St.res.v; } catch (e) {} }
+  try { boot(); } catch (e) { St = unJ(FRESH); boot(); }
+};
+const roG = new ResizeObserver(() => { if (St.mode === 'graph') update(); }); roG.observe($('lcd'));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
