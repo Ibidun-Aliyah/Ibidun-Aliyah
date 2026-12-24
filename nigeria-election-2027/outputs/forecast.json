@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2950,9 +2950,32 @@
    },
    "runoff": 0.2031,
    "atiku_off_prob": 0.25
+  },
+  {
+   "date": "2026-12-24",
+   "win": {
+    "tinubu": 0.7009,
+    "atiku": 0.1527,
+    "obi": 0.1463
+   },
+   "share": {
+    "tinubu": 0.3844,
+    "atiku": 0.221,
+    "obi": 0.332
+   },
+   "runoff": 0.2031,
+   "atiku_off_prob": 0.25
   }
  ],
  "news": [
+  {
+   "date": "2026-12-24",
+   "headline": "774 Elections state map: Obi leads in 13 states, Tinubu 12, Atiku 6, with 6 too close to call",
+   "source": "Guardian / Legit.ng",
+   "url": "https://legit.ng/politics/1748079-poll-predicts-number-states-tinubu-atiku-peter-obi-win-2027-presidential-election",
+   "impact": "low",
+   "model_change": "None. Same poll already logged on 18 Dec. Its state map is close to the model's most-likely state winners (Obi 16, Tinubu 15, Atiku 6 of 37)."
+  },
   {
    "date": "2026-12-23",
    "headline": "APC campaign council says Atiku and Obi have 'no path to victory', citing a Stuurman report giving Tinubu an 80% first-round chance; Atiku warns against a repeat of 2023's result-transmission disputes",
