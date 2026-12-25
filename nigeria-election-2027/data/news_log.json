@@ -502,5 +502,21 @@
   "url": "https://legit.ng/politics/1748079-poll-predicts-number-states-tinubu-atiku-peter-obi-win-2027-presidential-election",
   "impact": "low",
   "model_change": "None. Same poll already logged on 18 Dec. Its state map is close to the model's most-likely state winners (Obi 16, Tinubu 15, Atiku 6 of 37)."
+ },
+ {
+  "date": "2026-12-25",
+  "headline": "Court of Appeal (2-1, 23 Dec) upholds Justice Lifu's judgment voiding the David Mark-led ADC leadership and its decisions; reports split on whether this voids Atiku's nomination. ADC says candidacies were not before the court and heads to the Supreme Court with a stay request; INEC is studying the certified copy and still lists Atiku; Gombe faction will ask INEC to remove him",
+  "source": "Vanguard / TheCable / TheNigeriaLawyer / Daily Trust",
+  "url": "https://www.vanguardngr.com/2026/12/breaking-appeal-court-upholds-nullification-of-atikus-candidacy/",
+  "impact": "high",
+  "model_change": "ATIKU_OFF_BALLOT_PROB 0.25 -> 0.45. An appellate loss on the leadership that nominated him, but no clear order removing him and INEC has not acted, so set below the playbook's ~0.6 'removed, appeal pending' anchor. Next: 0.6 if INEC treats the nomination as void, 0.95 if INEC removes him, ~0.02 if the Supreme Court reverses."
+ },
+ {
+  "date": "2026-12-25",
+  "headline": "CTC of the Appeal Court judgment reportedly states Atiku and other ADC candidates were neither parties nor heard in the leadership dispute",
+  "source": "TheNigeriaLawyer / Advocate",
+  "url": "https://thenigerialawyer.com/atikus-candidacy-ctc-reveals-appeal-court-held-adc-presidential-nominee-others-were-neither-parties-nor-heard-in-leadership-dispute/",
+  "impact": "medium",
+  "model_change": "Reason the off-ballot chance was not raised to 0.6."
  }
 ]

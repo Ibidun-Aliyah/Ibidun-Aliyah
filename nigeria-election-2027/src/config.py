@@ -28,7 +28,13 @@ ENSEMBLE_ML_WEIGHT = 0.5
 # On 5 Nov 2026 the Federal High Court (Abuja) voided the ADC executive's acts,
 # including Atiku's nomination. ADC filed a 17-ground appeal and a stay of
 # execution; INEC says his name stays on the list pending appeal.
-ATIKU_OFF_BALLOT_PROB = 0.25
+# 23 Dec 2026: Court of Appeal (2-1) upheld the voiding of the Mark-led leadership
+# that nominated him; whether that voids the nomination itself is disputed (the
+# certified copy reportedly says candidacies were not before the court). INEC is
+# studying the judgment and still lists him; ADC is appealing to the Supreme Court.
+# Playbook anchors: 0.02 confirmed / ~0.6 removed with appeal pending / 0.95 removed
+# and INEC acts. Set between the old 0.25 and 0.6 because removal is not yet clear.
+ATIKU_OFF_BALLOT_PROB = 0.45
 
 # --- Economy / incumbency ----------------------------------------------------
 # The regression learns an "incumbent party" effect from 2019 and 2023, both
