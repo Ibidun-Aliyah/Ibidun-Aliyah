@@ -508,5 +508,20 @@
   },
   "runoff": 0.1489,
   "atiku_off_prob": 0.45
+ },
+ {
+  "date": "2026-12-26",
+  "win": {
+   "tinubu": 0.7138,
+   "atiku": 0.1109,
+   "obi": 0.1754
+  },
+  "share": {
+   "tinubu": 0.4089,
+   "atiku": 0.1622,
+   "obi": 0.3585
+  },
+  "runoff": 0.1489,
+  "atiku_off_prob": 0.45
  }
 ]

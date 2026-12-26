@@ -518,5 +518,13 @@
   "url": "https://thenigerialawyer.com/atikus-candidacy-ctc-reveals-appeal-court-held-adc-presidential-nominee-others-were-neither-parties-nor-heard-in-leadership-dispute/",
   "impact": "medium",
   "model_change": "Reason the off-ballot chance was not raised to 0.6."
+ },
+ {
+  "date": "2026-12-26",
+  "headline": "Atiku's ballot status unresolved: Appeal Court reportedly says its ADC leadership judgment did not decide the validity of Atiku's or other candidates' nominations; ADC's Supreme Court appeal and stay request announced but not yet confirmed as filed; INEC has issued no new position and still lists him; ADC Abuja rally set for 30 Dec",
+  "source": "Channels TV / BusinessDay / Naija News",
+  "url": "https://www.channelstv.com/2026/12/25/adc-ruling-leaves-atikus-ballot-status-unresolved/",
+  "impact": "medium",
+  "model_change": "None. Off-ballot chance stays at 0.45. The clarification argues against raising it, but the leadership that nominated him is still void and no stay has been granted, so it is not cut either."
  }
 ]

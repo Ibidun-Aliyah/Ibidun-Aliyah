@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "election_date": "2027-01-16",
  "n_simulations": 20000,
  "candidates_meta": {
@@ -2980,9 +2980,32 @@
    },
    "runoff": 0.1489,
    "atiku_off_prob": 0.45
+  },
+  {
+   "date": "2026-12-26",
+   "win": {
+    "tinubu": 0.7138,
+    "atiku": 0.1109,
+    "obi": 0.1754
+   },
+   "share": {
+    "tinubu": 0.4089,
+    "atiku": 0.1622,
+    "obi": 0.3585
+   },
+   "runoff": 0.1489,
+   "atiku_off_prob": 0.45
   }
  ],
  "news": [
+  {
+   "date": "2026-12-26",
+   "headline": "Atiku's ballot status unresolved: Appeal Court reportedly says its ADC leadership judgment did not decide the validity of Atiku's or other candidates' nominations; ADC's Supreme Court appeal and stay request announced but not yet confirmed as filed; INEC has issued no new position and still lists him; ADC Abuja rally set for 30 Dec",
+   "source": "Channels TV / BusinessDay / Naija News",
+   "url": "https://www.channelstv.com/2026/12/25/adc-ruling-leaves-atikus-ballot-status-unresolved/",
+   "impact": "medium",
+   "model_change": "None. Off-ballot chance stays at 0.45. The clarification argues against raising it, but the leadership that nominated him is still void and no stay has been granted, so it is not cut either."
+  },
   {
    "date": "2026-12-25",
    "headline": "Court of Appeal (2-1, 23 Dec) upholds Justice Lifu's judgment voiding the David Mark-led ADC leadership and its decisions; reports split on whether this voids Atiku's nomination. ADC says candidacies were not before the court and heads to the Supreme Court with a stay request; INEC is studying the certified copy and still lists Atiku; Gombe faction will ask INEC to remove him",
